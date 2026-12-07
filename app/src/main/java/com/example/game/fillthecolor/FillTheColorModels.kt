@@ -7,7 +7,8 @@ enum class DrawingTool {
     FILL,
     BRUSH,
     RAINBOW_BRUSH,
-    ERASER
+    ERASER,
+    ERASE_OBJECT
 }
 
 enum class BrushSize(val label: String, val strokePx: Float, val dotDp: Int) {
@@ -29,6 +30,7 @@ data class FillTheColorPlayerState(
     val selectedPresetIndex: Int? = 0,
     val activeColor: Color = DefaultFivePresets[0],
     val brushSize: BrushSize = BrushSize.MEDIUM,
+    val isBackgroundUnlocked: Boolean = false,
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
     val canvasRevision: Int = 0,

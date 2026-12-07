@@ -33,12 +33,14 @@ import com.example.ui.components.ClassroomTimerDialog
 import com.example.ui.components.ConfettiShowcaseOverlay
 import com.example.ui.components.ImportNameDialog
 import com.example.ui.components.ProcessingImportOverlay
+import com.example.ui.components.StartupUpdateDialog
 import com.example.ui.components.StudentNameEditDialog
 import com.example.ui.screens.DrawingSelectScreen
 import com.example.ui.screens.FillTheColorStageScreen
 import com.example.ui.screens.GalleryScreen
 import com.example.ui.screens.GameSelectScreen
 import com.example.ui.screens.ModeSelectScreen
+import com.example.ui.screens.PackagesScreen
 import com.example.ui.screens.PlayerCountSelectScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.DrawableTheme
@@ -108,8 +110,10 @@ private fun DrawableAppRoot(
                     ModeSelectScreen(
                         selectedMultiplayerCount = uiState.lastMultiplayerCount,
                         savedArtworkCount = savedArtworks.size,
+                        installedBundleDrawingCount = bundleTemplates.size,
                         onStartSinglePlayer = viewModel::selectSinglePlayerMode,
                         onOpenMultiplayerCountSelect = viewModel::openMultiplayerCountSelect,
+                        onOpenPackages = viewModel::navigateToPackages,
                         onOpenGallery = viewModel::navigateToGallery,
                         onOpenSettings = viewModel::navigateToSettings
                     )
@@ -182,6 +186,8 @@ private fun DrawableAppRoot(
                                     onPlayerRedo = viewModel::redoPlayer,
                                     onPlayerClearLane = viewModel::clearPlayerLane,
                                     onPlayerMarkDone = viewModel::markPlayerDone,
+                                    onPlayerToggleBackgroundLock = viewModel::togglePlayerBackgroundLock,
+                                    onToggleAllBackgroundLock = viewModel::toggleAllBackgroundLock,
                                     onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
                                     onPlayNewRound = viewModel::playNewRound
                                 )
@@ -283,6 +289,32 @@ private fun DrawableAppRoot(
                     }
                 }
 
+                DrawableScreen.PACKAGES -> {
+                    PackagesScreen(
+                        bundleTemplates = bundleTemplates,
+                        selectedTemplateId = uiState.selectedTemplate?.id,
+                        catalogState = bundleCatalogState,
+                        onRefreshCatalog = viewModel::refreshBundleCatalog,
+                        onInstallBundle = viewModel::installBundle,
+                        onRemoveBundle = viewModel::removeBundle,
+                        onSelectTemplateAndPlay = viewModel::openTemplateFromPackages,
+                        onNavigateBack = viewModel::navigateToModeSelect
+                    )
+                }
+
+                DrawableScreen.PACKAGES -> {
+                    PackagesScreen(
+                        bundleTemplates = bundleTemplates,
+                        selectedTemplateId = uiState.selectedTemplate?.id,
+                        catalogState = bundleCatalogState,
+                        onRefreshCatalog = viewModel::refreshBundleCatalog,
+                        onInstallBundle = viewModel::installBundle,
+                        onRemoveBundle = viewModel::removeBundle,
+                        onSelectTemplateAndPlay = viewModel::openTemplateFromPackages,
+                        onNavigateBack = viewModel::navigateToModeSelect
+                    )
+                }
+
                 DrawableScreen.GALLERY -> {
                     GalleryScreen(
                         artworks = savedArtworks,
@@ -306,7 +338,7 @@ private fun DrawableAppRoot(
                         onPreviewCelebrationSound = viewModel::previewCelebrationSound,
                         onSetAutoStartMultiplayerTimer = viewModel::setAutoStartMultiplayerTimer,
                         onSetDefaultTimerMinutes = viewModel::setDefaultTimerMinutes,
-                        onCheckForUpdate = viewModel::checkForGitHubUpdate,
+                        onCheckForUpdate = { viewModel.checkForGitHubUpdate() },
                         onDownloadUpdate = viewModel::downloadGitHubUpdate,
                         onNavigateBack = viewModel::navigateToModeSelect
                     )
@@ -360,6 +392,14 @@ private fun DrawableAppRoot(
 
             if (uiState.isImportingImage) {
                 ProcessingImportOverlay()
+            }
+
+            if (uiState.showStartupUpdatePopup) {
+                StartupUpdateDialog(
+                    updateState = updateState,
+                    onDownloadUpdate = viewModel::downloadGitHubUpdate,
+                    onDismiss = viewModel::dismissStartupUpdatePopup
+                )
             }
         }
     }

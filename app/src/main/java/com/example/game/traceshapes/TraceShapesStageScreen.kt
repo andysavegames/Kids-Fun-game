@@ -8,6 +8,7 @@ import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import android.graphics.Rect
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -558,11 +559,14 @@ private fun TraceLane(
         }
 
         // Tracing Canvas
-        Box(
+        ZoomableGameCanvasBox(
+            resetKey = bundleGuide?.templateId ?: guide.id,
+            accentColor = laneTheme.accent,
+            isBoardLocked = isBoardLocked,
+            tagPrefix = "trace_$playerIndex",
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
+                .weight(1f)
         ) {
             Box(
                 modifier = Modifier

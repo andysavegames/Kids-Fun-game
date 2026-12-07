@@ -92,10 +92,11 @@ fun PackagesTabContent(
     onRefreshCatalog: () -> Unit,
     onInstallBundle: (RemoteBundleInfo) -> Unit,
     onRemoveBundle: (String) -> Unit,
-    onSelectTemplateAndPlay: (ColoringTemplateEntity) -> Unit
+    onSelectTemplateAndPlay: (ColoringTemplateEntity) -> Unit,
+    initialSubTab: Int = if (bundleTemplates.isEmpty()) 1 else 0
 ) {
-    // Default to Install sub-tab if no bundles are downloaded yet so teachers see Bundle 1 right away!
-    var subTab by remember { mutableIntStateOf(if (bundleTemplates.isEmpty()) 1 else 0) }
+    // Default to Install sub-tab if no bundles are downloaded yet so teachers see available bundles right away!
+    var subTab by remember { mutableIntStateOf(initialSubTab) }
     var selectedCategory by remember { mutableStateOf("All") }
     var confirmRemoveBundleId by remember { mutableStateOf<String?>(null) }
 

@@ -28,7 +28,8 @@ data class GitHubVersionInfo(
     val apkFileName: String,
     val apkUrl: String,
     val releaseNotes: String,
-    val publishedAt: String
+    val publishedAt: String,
+    val highlights: List<String> = emptyList()
 )
 
 data class DownloadedApkResult(
@@ -158,6 +159,21 @@ object GitHubUpdateManager {
                 val apkUrl = json.optString("apkUrl", "").trim()
                 val notes = json.optString("releaseNotes", "New update available from GitHub.")
                 val publishedAt = json.optString("publishedAt", "")
+                val highlightsJson = json.optJSONArray("highlights")
+                val parsedHighlights = buildList {
+                    if (highlightsJson != null) {
+                        for (i in 0 until highlightsJson.length()) {
+                            val item = highlightsJson.optString(i).trim()
+                            if (item.isNotEmpty()) add(item)
+                        }
+                    }
+                    if (isEmpty() && notes.isNotBlank()) {
+                        notes.split("\n", ";", "•")
+                            .map { it.trim().removePrefix("-").removePrefix("*").trim() }
+                            .filter { it.isNotBlank() }
+                            .forEach { add(it) }
+                    }
+                }
 
                 if (apkUrl.isBlank()) {
                     return@withContext UpdateUiState.Error("version.json is missing apkUrl.")
@@ -170,7 +186,8 @@ object GitHubUpdateManager {
                     apkFileName = fileName,
                     apkUrl = apkUrl,
                     releaseNotes = notes,
-                    publishedAt = publishedAt
+                    publishedAt = publishedAt,
+                    highlights = parsedHighlights
                 )
 
                 val isNewer = remoteCode > currentVersionCode ||

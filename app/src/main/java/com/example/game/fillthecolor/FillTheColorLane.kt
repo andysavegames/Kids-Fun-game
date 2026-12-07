@@ -32,10 +32,13 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoFixNormal
 import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.ColorLens
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.FormatColorFill
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.OpenWith
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.CircularProgressIndicator
@@ -110,6 +113,7 @@ fun FillTheColorLane(
     onRedo: () -> Unit,
     onClearLane: () -> Unit,
     onMarkDone: () -> Unit,
+    onToggleBackgroundLock: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (isSinglePlayer) {
@@ -150,6 +154,7 @@ fun FillTheColorLane(
                         onBeginStroke = onBeginStroke,
                         onDrawSegment = onDrawSegment,
                         onEndStroke = onEndStroke,
+                        onToggleBackgroundLock = onToggleBackgroundLock,
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(8.dp)
@@ -202,6 +207,7 @@ fun FillTheColorLane(
                     onBeginStroke = onBeginStroke,
                     onDrawSegment = onDrawSegment,
                     onEndStroke = onEndStroke,
+                    onToggleBackgroundLock = onToggleBackgroundLock,
                     modifier = Modifier
                         .fillMaxSize()
                         .clip(RoundedCornerShape(12.dp))
@@ -239,6 +245,7 @@ private fun DrawingCanvasArea(
     onBeginStroke: () -> Unit,
     onDrawSegment: (Float, Float, Float, Float) -> Unit,
     onEndStroke: () -> Unit,
+    onToggleBackgroundLock: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val currentTool by rememberUpdatedState(playerState.tool)
@@ -349,7 +356,7 @@ private fun DrawingCanvasArea(
                                     if (change.pressed && !change.previousPressed) {
                                         val norm = toNormalizedPoint(pos, dstRect)
                                         if (norm != null) {
-                                            if (currentTool == DrawingTool.FILL) {
+                                            if (currentTool == DrawingTool.FILL || currentTool == DrawingTool.ERASE_OBJECT) {
                                                 currentTapFill(norm.x, norm.y)
                                             } else {
                                                 if (activePointers.isEmpty()) {
@@ -362,7 +369,7 @@ private fun DrawingCanvasArea(
                                         }
                                     } else if (change.pressed && change.previousPressed) {
                                         val prev = activePointers[change.id]
-                                        if (prev != null && currentTool != DrawingTool.FILL) {
+                                        if (prev != null && currentTool != DrawingTool.FILL && currentTool != DrawingTool.ERASE_OBJECT) {
                                             if ((pos - prev).getDistanceSquared() >= 2f) {
                                                 val n1 = toClampedNormalizedPoint(prev, dstRect)
                                                 val n2 = toClampedNormalizedPoint(pos, dstRect)
@@ -403,10 +410,10 @@ private fun DrawingCanvasArea(
                 }
             }
 
-            // Floating - / 1x / + Zoom & Pan Icon Control Pill (Top-Left of Canvas)
+            // Floating - / 1x / + Zoom & Pan Icon Control Pill (Bottom-Left of Canvas for child reach!)
             Row(
                 modifier = Modifier
-                    .align(Alignment.TopStart)
+                    .align(Alignment.BottomStart)
                     .padding(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -542,7 +549,48 @@ private fun DrawingCanvasArea(
                 }
             }
 
-            // Live Progress Badge + Background Unlocked Badge (Top-Right of Canvas)
+            // Per-Lane BG Lock / BG Unlock Toggle Pill (Bottom-Right of Canvas)
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = if (playerState.isBackgroundUnlocked) Color(0xFF16A34A)
+                else MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
+                shadowElevation = 3.dp,
+                border = BorderStroke(
+                    1.dp,
+                    if (playerState.isBackgroundUnlocked) Color(0xFF15803D)
+                    else MaterialTheme.colorScheme.outlineVariant
+                ),
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(6.dp)
+                    .clip(RoundedCornerShape(50))
+                    .clickable(enabled = !isBoardLocked, onClick = onToggleBackgroundLock)
+                    .testTag("lane_${playerIndex}_bg_lock_toggle")
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = if (playerState.isBackgroundUnlocked) Icons.Rounded.LockOpen
+                        else Icons.Rounded.Lock,
+                        contentDescription = if (playerState.isBackgroundUnlocked) "BG Unlocked" else "BG Locked",
+                        tint = if (playerState.isBackgroundUnlocked) Color.White
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Text(
+                        text = if (playerState.isBackgroundUnlocked) "BG On" else "BG Lock",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = if (playerState.isBackgroundUnlocked) Color.White
+                        else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            // Live Progress Badge (Top-Right of Canvas)
             Row(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -550,22 +598,6 @@ private fun DrawingCanvasArea(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
-                if (playerState.completionPercent >= 80) {
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = Color(0xFF16A34A),
-                        shadowElevation = 2.dp
-                    ) {
-                        Text(
-                            text = "BG Ready",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
-                        )
-                    }
-                }
-
                 Surface(
                     shape = RoundedCornerShape(50),
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
@@ -701,6 +733,16 @@ private fun SinglePlayerSideDock(
                     )
                 }
 
+                LabeledToolButton(
+                    icon = Icons.Rounded.CleaningServices,
+                    label = "Erase Object",
+                    isSelected = playerState.tool == DrawingTool.ERASE_OBJECT,
+                    accent = Color(0xFFDC2626),
+                    testTag = "lane_${playerIndex}_tool_erase_object",
+                    onClick = { onSelectTool(DrawingTool.ERASE_OBJECT) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -777,7 +819,8 @@ private fun SinglePlayerSideDock(
                             number = slotIdx + 1,
                             color = playerState.presetColors[slotIdx],
                             isSelected = playerState.selectedPresetIndex == slotIdx &&
-                                playerState.tool != DrawingTool.ERASER,
+                                playerState.tool != DrawingTool.ERASER &&
+                                playerState.tool != DrawingTool.ERASE_OBJECT,
                             sizeDp = 50.dp,
                             testTag = "lane_${playerIndex}_preset_${slotIdx + 1}",
                             onClick = { onSelectPreset(slotIdx) }
@@ -796,7 +839,8 @@ private fun SinglePlayerSideDock(
                             number = slotIdx + 1,
                             color = playerState.presetColors[slotIdx],
                             isSelected = playerState.selectedPresetIndex == slotIdx &&
-                                playerState.tool != DrawingTool.ERASER,
+                                playerState.tool != DrawingTool.ERASER &&
+                                playerState.tool != DrawingTool.ERASE_OBJECT,
                             sizeDp = 50.dp,
                             testTag = "lane_${playerIndex}_preset_${slotIdx + 1}",
                             onClick = { onSelectPreset(slotIdx) }
@@ -805,7 +849,8 @@ private fun SinglePlayerSideDock(
                     CustomColorWheelButton(
                         activeColor = playerState.activeColor,
                         isCustomSelected = playerState.selectedPresetIndex == null &&
-                            playerState.tool != DrawingTool.ERASER,
+                            playerState.tool != DrawingTool.ERASER &&
+                            playerState.tool != DrawingTool.ERASE_OBJECT,
                         sizeDp = 50.dp,
                         testTag = "lane_${playerIndex}_custom_color_button",
                         onClick = onOpenCustomColorPicker
@@ -965,6 +1010,17 @@ private fun MultiplayerBottomDock(
                     onClick = { onSelectTool(DrawingTool.ERASER) },
                     modifier = Modifier.weight(1f)
                 )
+                ToolToggleButton(
+                    icon = Icons.Rounded.CleaningServices,
+                    contentDesc = "Erase Object",
+                    isSelected = playerState.tool == DrawingTool.ERASE_OBJECT,
+                    accent = Color(0xFFDC2626),
+                    badge = "Obj",
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_tool_erase_object",
+                    onClick = { onSelectTool(DrawingTool.ERASE_OBJECT) },
+                    modifier = Modifier.weight(1f)
+                )
                 ActionIconButton(
                     icon = Icons.AutoMirrored.Rounded.Undo,
                     contentDesc = stringResource(R.string.tool_undo),
@@ -1043,7 +1099,8 @@ private fun MultiplayerBottomDock(
                             number = slotIdx + 1,
                             color = presetColor,
                             isSelected = playerState.selectedPresetIndex == slotIdx &&
-                                playerState.tool != DrawingTool.ERASER,
+                                playerState.tool != DrawingTool.ERASER &&
+                                playerState.tool != DrawingTool.ERASE_OBJECT,
                             sizeDp = swatchSize,
                             testTag = "lane_${playerIndex}_preset_${slotIdx + 1}",
                             onClick = { onSelectPreset(slotIdx) }
@@ -1057,7 +1114,8 @@ private fun MultiplayerBottomDock(
                     CustomColorWheelButton(
                         activeColor = playerState.activeColor,
                         isCustomSelected = playerState.selectedPresetIndex == null &&
-                            playerState.tool != DrawingTool.ERASER,
+                            playerState.tool != DrawingTool.ERASER &&
+                            playerState.tool != DrawingTool.ERASE_OBJECT,
                         sizeDp = swatchSize,
                         testTag = "lane_${playerIndex}_custom_color_button",
                         onClick = onOpenCustomColorPicker

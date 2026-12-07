@@ -126,4 +126,9 @@
     <string name="tab_packages">Packages</string>
     <string name="packages_downloaded">Downloaded</string>
     <string name="packages_install">Install</string>
+    <string name="packages_screen_title">Drawing Packages</string>
+    <string name="packages_screen_subtitle">Browse and download themed classroom drawing bundles for all coloring games.</string>
+    <string name="about_creator_name">Badrinath Choudhary</string>
+    <string name="about_creator_email">badri9th@gmail.com</string>
+    <string name="about_creator_instagram">@badri9th</string>
 </resources>

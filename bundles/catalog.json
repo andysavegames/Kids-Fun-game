@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 5,
   "bundles": [
     {
       "id": "color-fill-bundle-1",
@@ -93,18 +93,18 @@
     },
     {
       "id": "color-fill-bundle-7",
-      "title": "Color Fill Bundle 7: Underwater & Marine Adventures",
-      "subtitle": "100 Ocean Drawings \u2022 10 Marine Themes",
-      "description": "Coral Reef Fish, Whales & Dolphins, Sea Turtles, Sharks & Octopuses, Crabs, Jellyfish, Submarines, Sunken Ships, Tide Pools, and Polar Sea Life! Ready for all 4 color-fill games.",
+      "title": "Color Fill Bundle 7: Sea Creatures (100 Species)",
+      "subtitle": "100 Truly Unique Marine Species \u2022 Complete Ocean Collection",
+      "description": "Complete 100-species ocean encyclopedia \u2014 Clownfish, Blue Whale, Hammerhead Shark, Octopus, Sea Turtle, Seahorse, Manta Ray, Narwhal, Jellyfish, Lobster, Pufferfish, Anglerfish, Humpback & Sperm Whales, Whale Shark, Thresher & Goblin Sharks, Dumbo Octopus, Cuttlefish, Sailfish, Electric Eel, Fiddler & Yeti Crabs, Mantis Shrimp, Albatross & 75 more!",
       "itemCount": 100,
-      "version": 1,
-      "status": "placeholder",
+      "version": 3,
+      "status": "ready",
       "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/manifest.json",
       "previewUrls": [
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_001.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_026.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_051.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_076.png"
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_003.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_059.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_077.png"
       ]
     },
     {

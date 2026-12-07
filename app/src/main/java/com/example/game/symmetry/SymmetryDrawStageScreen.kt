@@ -7,6 +7,7 @@ import android.graphics.DashPathEffect
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -344,11 +345,14 @@ private fun SymmetryLane(
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         // Mirror Drawing Canvas
-        Box(
+        ZoomableGameCanvasBox(
+            resetKey = template,
+            accentColor = laneTheme.accent,
+            isBoardLocked = isBoardLocked,
+            tagPrefix = "sym_$playerIndex",
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
+                .weight(1f)
         ) {
             Box(
                 modifier = Modifier

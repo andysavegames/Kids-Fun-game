@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import com.example.bundles.BundleCrossGameAdapter
 import com.example.bundles.BundleDrawingPickerDialog
 import com.example.bundles.BundleSegmentedPuzzle
+import com.example.ui.components.ZoomableGameCanvasBox
 import com.example.data.ColoringTemplateEntity
 import com.example.game.shared.VectorArtPuzzleCatalog
 import com.example.game.shared.drawVectorColorPuzzle
@@ -543,11 +544,14 @@ private fun SpeedColorLane(
         }
 
         // Canvas
-        Box(
+        ZoomableGameCanvasBox(
+            resetKey = bundleBitmap ?: playerIndex,
+            accentColor = laneTheme.accent,
+            isBoardLocked = isBoardLocked,
+            tagPrefix = "speed_$playerIndex",
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
+                .weight(1f)
         ) {
             Box(
                 modifier = Modifier

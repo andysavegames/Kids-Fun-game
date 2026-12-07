@@ -14,7 +14,8 @@ import kotlinx.coroutines.withContext
 enum class FloodFillResult {
     CHANGED,
     NO_CHANGE,
-    BACKGROUND_LOCKED
+    BACKGROUND_LOCKED,
+    ALREADY_COLORED
 }
 
 data class CompletionEvaluation(
@@ -122,30 +123,56 @@ class LaneCanvasSession(
         }
     }
 
+    private fun isNearWhite(argb: Int): Boolean {
+        val r = (argb shr 16) and 0xFF
+        val g = (argb shr 8) and 0xFF
+        val b = argb and 0xFF
+        return r >= 235 && g >= 235 && b >= 235
+    }
+
     suspend fun applyFloodFill(
         normX: Float,
         normY: Float,
         fillColorArgb: Int,
         barrierMask: BooleanArray,
         exteriorMask: BooleanArray,
-        allowBackgroundFill: Boolean
+        allowBackgroundFill: Boolean,
+        isEraseObject: Boolean = false,
+        lockColoredRegions: Boolean = true
     ): FloodFillResult = withContext(Dispatchers.Default) {
         val px = (normX * width).toInt().coerceIn(0, width - 1)
         val py = (normY * height).toInt().coerceIn(0, height - 1)
         val seedIdx = py * width + px
 
-        if (seedIdx in exteriorMask.indices && exteriorMask[seedIdx] && !allowBackgroundFill) {
+        if (seedIdx !in barrierMask.indices || barrierMask[seedIdx]) {
+            return@withContext FloodFillResult.NO_CHANGE
+        }
+
+        if (!isEraseObject && seedIdx in exteriorMask.indices && exteriorMask[seedIdx] && !allowBackgroundFill) {
             return@withContext FloodFillResult.BACKGROUND_LOCKED
         }
 
         synchronized(lock) {
+            val tappedPixel = colorBitmap.getPixel(px, py)
+            val tappedIsWhite = isNearWhite(tappedPixel)
+
+            if (isEraseObject) {
+                if (tappedIsWhite) {
+                    return@withContext FloodFillResult.NO_CHANGE
+                }
+            } else if (lockColoredRegions && !tappedIsWhite) {
+                // Once a part is colored, tapping it with another color will not overwrite it.
+                return@withContext FloodFillResult.ALREADY_COLORED
+            }
+
             val beforeSnapshot = BitmapSnapshot.capture(colorBitmap)
+            val targetFillColor = if (isEraseObject) Color.WHITE else fillColorArgb
             val changed = FloodFillEngine.floodFill(
                 colorBitmap = colorBitmap,
                 barrierMask = barrierMask,
                 startX = px,
                 startY = py,
-                fillColor = fillColorArgb
+                fillColor = targetFillColor
             )
             if (changed) {
                 if (undoStack.size >= MAX_HISTORY_STEPS) {

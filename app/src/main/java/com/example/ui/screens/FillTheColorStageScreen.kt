@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.Collections
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Visibility
@@ -80,6 +82,8 @@ fun FillTheColorStageScreen(
     onPlayerRedo: (Int) -> Unit,
     onPlayerClearLane: (Int) -> Unit,
     onPlayerMarkDone: (Int) -> Unit,
+    onPlayerToggleBackgroundLock: (Int) -> Unit,
+    onToggleAllBackgroundLock: () -> Unit,
     onDismissWinnerCelebration: () -> Unit,
     onPlayNewRound: () -> Unit
 ) {
@@ -107,6 +111,32 @@ fun FillTheColorStageScreen(
             onTimerClick = onTimerClick,
             onNavigateBack = onNavigateBack,
             teacherActions = {
+                // Background Colour Lock / Unlock Toggle (unlock when all parts are colored)
+                val activePlayers = uiState.playerStates.take(uiState.playerCount)
+                val allBgUnlocked = activePlayers.isNotEmpty() && activePlayers.all { it.isBackgroundUnlocked }
+                FilledTonalButton(
+                    onClick = onToggleAllBackgroundLock,
+                    colors = if (allBgUnlocked) {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0xFF16A34A),
+                            contentColor = Color.White
+                        )
+                    } else {
+                        ButtonDefaults.filledTonalButtonColors()
+                    },
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .testTag("teacher_bg_lock_toggle")
+                ) {
+                    Icon(
+                        imageVector = if (allBgUnlocked) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
+                        contentDescription = if (allBgUnlocked) "Background Unlocked" else "Background Locked",
+                        modifier = Modifier.size(17.dp)
+                    )
+                    Spacer(modifier = Modifier.width(5.dp))
+                    Text(if (allBgUnlocked) "BG Unlocked" else "BG Locked")
+                }
+
                 // Reference Color Preview Toggle
                 FilledTonalIconButton(
                     onClick = onToggleReferencePreview,
@@ -220,6 +250,7 @@ fun FillTheColorStageScreen(
                 onRedo = { onPlayerRedo(playerIndex) },
                 onClearLane = { onPlayerClearLane(playerIndex) },
                 onMarkDone = { onPlayerMarkDone(playerIndex) },
+                onToggleBackgroundLock = { onPlayerToggleBackgroundLock(playerIndex) },
                 modifier = laneModifier
             )
         }

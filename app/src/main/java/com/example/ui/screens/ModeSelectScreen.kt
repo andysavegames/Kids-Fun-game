@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PhotoLibrary
@@ -57,8 +58,10 @@ import com.example.ui.theme.PlayerLaneThemes
 fun ModeSelectScreen(
     selectedMultiplayerCount: Int,
     savedArtworkCount: Int,
+    installedBundleDrawingCount: Int,
     onStartSinglePlayer: () -> Unit,
     onOpenMultiplayerCountSelect: () -> Unit,
+    onOpenPackages: () -> Unit,
     onOpenGallery: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
@@ -118,6 +121,31 @@ fun ModeSelectScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                FilledTonalButton(
+                    onClick = onOpenPackages,
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    ),
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .testTag("mode_packages_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Inventory2,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = if (installedBundleDrawingCount > 0) {
+                            "${stringResource(R.string.tab_packages)} ($installedBundleDrawingCount)"
+                        } else {
+                            stringResource(R.string.tab_packages)
+                        }
+                    )
+                }
+
                 FilledTonalButton(
                     onClick = onOpenGallery,
                     modifier = Modifier

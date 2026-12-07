@@ -40,7 +40,7 @@ object GitHubBundleManager {
         "color-fill-bundle-4" to listOf("b4_001", "b4_011", "b4_021", "b4_032"),
         "color-fill-bundle-5" to listOf("b5_001", "b5_011", "b5_021", "b5_041"),
         "color-fill-bundle-6" to listOf("b6_001", "b6_011", "b6_021", "b6_031"),
-        "color-fill-bundle-7" to listOf("b7_001", "b7_026", "b7_051", "b7_076"),
+        "color-fill-bundle-7" to listOf("b7_001", "b7_003", "b7_059", "b7_077"),
         "color-fill-bundle-8" to listOf("b8_001", "b8_026", "b8_051", "b8_076"),
         "color-fill-bundle-9" to listOf("b9_001", "b9_026", "b9_051", "b9_076"),
         "color-fill-bundle-10" to listOf("b10_001", "b10_026", "b10_051", "b10_076"),
@@ -168,17 +168,17 @@ object GitHubBundleManager {
         ),
         RemoteBundleInfo(
             id = "color-fill-bundle-7",
-            title = "Color Fill Bundle 7: Underwater & Marine Adventures",
-            subtitle = "100 Ocean Drawings • 10 Marine Themes",
-            description = "Coral Reef Fish, Whales & Dolphins, Sea Turtles, Sharks & Octopuses, Crabs, Jellyfish, Submarines, Sunken Ships, Tide Pools, and Polar Sea Life! Ready for all 4 color-fill games.",
+            title = "Color Fill Bundle 7: Sea Creatures (100 Species)",
+            subtitle = "100 Truly Unique Marine Species • Complete Ocean Collection",
+            description = "Complete 100-species ocean encyclopedia — Clownfish, Blue Whale, Hammerhead Shark, Octopus, Sea Turtle, Seahorse, Manta Ray, Narwhal, Jellyfish, Lobster, Pufferfish, Anglerfish, Humpback & Sperm Whales, Whale Shark, Thresher & Goblin Sharks, Dumbo Octopus, Cuttlefish, Sailfish, Electric Eel, Fiddler & Yeti Crabs, Mantis Shrimp, Albatross & 75 more!",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-7/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-7/images/b7_001.png",
-                "$RAW_BUNDLES_BASE/bundle-7/images/b7_026.png",
-                "$RAW_BUNDLES_BASE/bundle-7/images/b7_051.png",
-                "$RAW_BUNDLES_BASE/bundle-7/images/b7_076.png"
+                "$RAW_BUNDLES_BASE/bundle-7/images/b7_003.png",
+                "$RAW_BUNDLES_BASE/bundle-7/images/b7_059.png",
+                "$RAW_BUNDLES_BASE/bundle-7/images/b7_077.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-7"].orEmpty()
         ),

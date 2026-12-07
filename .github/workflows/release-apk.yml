@@ -55,13 +55,14 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > my-upload-key.jks
             echo "BUILD_TASK=assembleRelease" >> "$GITHUB_ENV"
             echo "APK_SRC=app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_ENV"
           else
             if [ -f debug.keystore.base64 ]; then
-              base64 -d debug.keystore.base64 > debug.keystore
+              tr -d '\r\n' < debug.keystore.base64 | base64 -d > debug.keystore
             elif [ ! -f debug.keystore ]; then
+              echo "::warning::Neither KEYSTORE_BASE64 secret nor debug.keystore.base64 found! Generating ephemeral debug.keystore (requires uninstalling older APK signed with a different key)."
               keytool -genkeypair -v -keystore debug.keystore -storepass android \
                 -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
                 -validity 10000 -dname "CN=Drawable,O=Classroom,C=US"
@@ -102,21 +103,49 @@ jobs:
 
       - name: Update version.json on main
         shell: bash
+        env:
+          REPO: ${{ github.repository }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          TAG: ${{ steps.version.outputs.tag }}
+          APK_NAME: ${{ steps.version.outputs.apk_name }}
+          COMMIT_MSG: ${{ steps.version.outputs.commit_msg }}
+          PUBLISHED_AT: ${{ steps.version.outputs.published_at }}
         run: |
-          REPO="${{ github.repository }}"
-          TAG="${{ steps.version.outputs.tag }}"
-          APK_NAME="${{ steps.version.outputs.apk_name }}"
-          cat > version.json <<EOF
-          {
-            "versionCode": ${{ steps.version.outputs.version_code }},
-            "versionName": "${{ steps.version.outputs.version_name }}",
-            "tag": "${TAG}",
-            "apkFileName": "${APK_NAME}",
-            "apkUrl": "https://github.com/${REPO}/releases/download/${TAG}/${APK_NAME}",
-            "releaseNotes": "${{ steps.version.outputs.commit_msg }}",
-            "publishedAt": "${{ steps.version.outputs.published_at }}"
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          prev_tag = subprocess.run(
+              ["git", "describe", "--tags", "--abbrev=0", "HEAD~1"],
+              capture_output=True, text=True
+          ).stdout.strip()
+          log_range = f"{prev_tag}..HEAD" if prev_tag else "-n 5"
+          raw_log = subprocess.run(
+              ["git", "log", log_range, "--pretty=%s"],
+              capture_output=True, text=True
+          ).stdout.splitlines()
+
+          highlights = [
+              line.strip() for line in raw_log
+              if line.strip() and "[skip ci]" not in line and not line.lower().startswith("merge ")
+          ][:6]
+          if not highlights:
+              highlights = [os.environ["COMMIT_MSG"]]
+
+          payload = {
+              "versionCode": int(os.environ["VERSION_CODE"]),
+              "versionName": os.environ["VERSION_NAME"],
+              "tag": os.environ["TAG"],
+              "apkFileName": os.environ["APK_NAME"],
+              "apkUrl": f"https://github.com/{os.environ['REPO']}/releases/download/{os.environ['TAG']}/{os.environ['APK_NAME']}",
+              "releaseNotes": os.environ["COMMIT_MSG"],
+              "highlights": highlights,
+              "publishedAt": os.environ["PUBLISHED_AT"]
           }
-          EOF
+          with open("version.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, indent=2)
+              f.write("\n")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add version.json

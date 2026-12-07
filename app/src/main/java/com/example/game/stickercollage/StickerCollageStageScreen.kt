@@ -7,6 +7,7 @@ import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import android.graphics.RectF
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -355,11 +356,14 @@ private fun StickerCollageLane(
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         // Scene Canvas
-        Box(
+        ZoomableGameCanvasBox(
+            resetKey = scene,
+            accentColor = laneTheme.accent,
+            isBoardLocked = isBoardLocked,
+            tagPrefix = "sticker_$playerIndex",
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
+                .weight(1f)
         ) {
             Box(
                 modifier = Modifier

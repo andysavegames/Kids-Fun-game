@@ -58,6 +58,7 @@ enum class DrawableScreen {
     GAME_SELECT,
     DRAWING_SELECT,
     GAME_STAGE,
+    PACKAGES,
     GALLERY,
     SETTINGS
 }
@@ -93,6 +94,7 @@ data class DrawableUiState(
     val showcaseProgressPercents: List<Int> = emptyList(),
     val showcaseWinnerIndices: List<Int> = emptyList(),
     val gameResetToken: Int = 0,
+    val showStartupUpdatePopup: Boolean = false,
     val playerStates: List<FillTheColorPlayerState> = createDefaultPlayerStates()
 ) {
     companion object {
@@ -176,6 +178,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     init {
         loadTemplate(repository.builtInTemplates.first(), resetCanvases = true)
+        checkForGitHubUpdate(isSilentStartup = true)
     }
 
     // --- Navigation ---
@@ -263,6 +266,27 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun navigateToGallery() {
         _uiState.update { it.copy(currentScreen = DrawableScreen.GALLERY) }
+    }
+
+    fun navigateToPackages() {
+        _uiState.update { it.copy(currentScreen = DrawableScreen.PACKAGES) }
+        refreshBundleCatalog()
+    }
+
+    fun openTemplateFromPackages(template: ColoringTemplateEntity) {
+        val currentTemplateId = _uiState.value.selectedTemplate?.id
+        resetClassroomTimer()
+        _uiState.update {
+            it.copy(
+                activeGame = DrawableGameRegistry.fillTheColor,
+                playerCount = 1,
+                currentScreen = DrawableScreen.GAME_STAGE,
+                winnerCelebration = null
+            )
+        }
+        if (currentTemplateId != template.id || _uiState.value.preparedLineArt == null) {
+            loadTemplate(template, resetCanvases = true)
+        }
     }
 
     fun openGameWithTemplate(template: ColoringTemplateEntity) {
@@ -602,18 +626,31 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     // --- GitHub In-App Update Checker & Downloader ---
 
-    fun checkForGitHubUpdate() {
+    fun checkForGitHubUpdate(isSilentStartup: Boolean = false) {
         if (_updateState.value is UpdateUiState.Checking || _updateState.value is UpdateUiState.Downloading) {
             return
         }
-        _updateState.value = UpdateUiState.Checking
+        if (!isSilentStartup) {
+            _updateState.value = UpdateUiState.Checking
+        }
         viewModelScope.launch {
             val result = GitHubUpdateManager.checkForUpdate(
                 currentVersionCode = BuildConfig.VERSION_CODE,
                 currentVersionName = BuildConfig.VERSION_NAME
             )
-            _updateState.value = result
+            if (isSilentStartup) {
+                if (result is UpdateUiState.UpdateAvailable) {
+                    _updateState.value = result
+                    _uiState.update { it.copy(showStartupUpdatePopup = true) }
+                }
+            } else {
+                _updateState.value = result
+            }
         }
+    }
+
+    fun dismissStartupUpdatePopup() {
+        _uiState.update { it.copy(showStartupUpdatePopup = false) }
     }
 
     fun downloadGitHubUpdate() {
@@ -840,6 +877,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                         winnerCelebration = if (resetCanvases) null else state.winnerCelebration,
                         playerStates = state.playerStates.map { ps ->
                             ps.copy(
+                                isBackgroundUnlocked = if (resetCanvases) false else ps.isBackgroundUnlocked,
                                 canUndo = if (resetCanvases) false else laneSessions[ps.playerIndex].hasUndo(),
                                 canRedo = if (resetCanvases) false else laneSessions[ps.playerIndex].hasRedo(),
                                 completionPercent = if (resetCanvases) 0 else ps.completionPercent,
@@ -919,10 +957,43 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun togglePlayerBackgroundLock(playerIndex: Int) {
+        if (_uiState.value.isBoardLocked) return
+        val currentlyUnlocked = _uiState.value.playerStates.getOrNull(playerIndex)?.isBackgroundUnlocked ?: false
+        val nextUnlocked = !currentlyUnlocked
+        updatePlayerState(playerIndex) { it.copy(isBackgroundUnlocked = nextUnlocked) }
+        val name = getPlayerDisplayName(playerIndex)
+        _snackbarMessages.tryEmit(
+            if (nextUnlocked) "$name: Background color unlocked!" else "$name: Background color locked."
+        )
+    }
+
+    fun toggleAllBackgroundLock() {
+        if (_uiState.value.isBoardLocked) return
+        val count = _uiState.value.playerCount
+        val activePlayers = _uiState.value.playerStates.take(count)
+        val shouldUnlock = activePlayers.any { !it.isBackgroundUnlocked }
+        _uiState.update { state ->
+            state.copy(
+                playerStates = state.playerStates.mapIndexed { idx, ps ->
+                    if (idx < count) ps.copy(isBackgroundUnlocked = shouldUnlock) else ps
+                }
+            )
+        }
+        _snackbarMessages.tryEmit(
+            if (shouldUnlock) "Background unlocked! Players can now color the background."
+            else "Background locked."
+        )
+    }
+
     fun selectPlayerPreset(playerIndex: Int, presetIndex: Int) {
         updatePlayerState(playerIndex) { current ->
             val safeIdx = presetIndex.coerceIn(0, current.presetColors.lastIndex)
-            val nextTool = if (current.tool == DrawingTool.ERASER || current.tool == DrawingTool.RAINBOW_BRUSH) {
+            val nextTool = if (
+                current.tool == DrawingTool.ERASER ||
+                current.tool == DrawingTool.ERASE_OBJECT ||
+                current.tool == DrawingTool.RAINBOW_BRUSH
+            ) {
                 DrawingTool.FILL
             } else current.tool
             current.copy(
@@ -935,7 +1006,11 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun applyPlayerCustomColor(playerIndex: Int, color: Color) {
         updatePlayerState(playerIndex) { current ->
-            val nextTool = if (current.tool == DrawingTool.ERASER || current.tool == DrawingTool.RAINBOW_BRUSH) {
+            val nextTool = if (
+                current.tool == DrawingTool.ERASER ||
+                current.tool == DrawingTool.ERASE_OBJECT ||
+                current.tool == DrawingTool.RAINBOW_BRUSH
+            ) {
                 DrawingTool.FILL
             } else current.tool
             current.copy(
@@ -952,7 +1027,11 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
             val updatedPresets = current.presetColors.toMutableList().apply {
                 this[safeIdx] = color
             }
-            val nextTool = if (current.tool == DrawingTool.ERASER || current.tool == DrawingTool.RAINBOW_BRUSH) {
+            val nextTool = if (
+                current.tool == DrawingTool.ERASER ||
+                current.tool == DrawingTool.ERASE_OBJECT ||
+                current.tool == DrawingTool.RAINBOW_BRUSH
+            ) {
                 DrawingTool.FILL
             } else current.tool
             current.copy(
@@ -970,8 +1049,9 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         val playerState = _uiState.value.playerStates.getOrNull(playerIndex) ?: return
         if (playerState.isFilling) return
 
-        val fillArgb = playerState.activeColor.toArgb()
-        val allowBackground = playerState.completionPercent >= BACKGROUND_UNLOCK_PERCENT
+        val isEraseObject = playerState.tool == DrawingTool.ERASE_OBJECT
+        val fillArgb = if (isEraseObject) AndroidColor.WHITE else playerState.activeColor.toArgb()
+        val allowBackground = playerState.isBackgroundUnlocked
         updatePlayerState(playerIndex) { it.copy(isFilling = true) }
 
         viewModelScope.launch {
@@ -981,7 +1061,9 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 fillColorArgb = fillArgb,
                 barrierMask = art.barrierMask,
                 exteriorMask = art.exteriorMask,
-                allowBackgroundFill = allowBackground
+                allowBackgroundFill = allowBackground,
+                isEraseObject = isEraseObject,
+                lockColoredRegions = true
             )
             val changed = result == FloodFillResult.CHANGED
             updatePlayerState(playerIndex) { current ->
@@ -1000,7 +1082,13 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 FloodFillResult.BACKGROUND_LOCKED -> {
                     celebrationAudioManager.playGentleNudgeSound(soundSettings.value)
                     _snackbarMessages.tryEmit(
-                        "Color at least $BACKGROUND_UNLOCK_PERCENT% of the drawing first to unlock background fill!"
+                        "Background is locked! Turn on BG Unlock once all parts are colored."
+                    )
+                }
+                FloodFillResult.ALREADY_COLORED -> {
+                    celebrationAudioManager.playGentleNudgeSound(soundSettings.value)
+                    _snackbarMessages.tryEmit(
+                        "Part already colored! Use Erase Object to clear it before recoloring."
                     )
                 }
                 FloodFillResult.NO_CHANGE -> Unit
@@ -1054,15 +1142,8 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     private suspend fun evaluatePlayerProgress(playerIndex: Int) {
         val art = _uiState.value.preparedLineArt ?: return
-        val prevPercent = _uiState.value.playerStates.getOrNull(playerIndex)?.completionPercent ?: 0
         val eval = laneSessions[playerIndex].evaluateCompletion(art)
         updatePlayerState(playerIndex) { it.copy(completionPercent = eval.progressPercent) }
-
-        // Notify once when the 80% background-fill milestone is crossed (no auto-win popup!)
-        if (prevPercent < BACKGROUND_UNLOCK_PERCENT && eval.progressPercent >= BACKGROUND_UNLOCK_PERCENT) {
-            val name = getPlayerDisplayName(playerIndex)
-            _snackbarMessages.tryEmit("$name unlocked background fill! Tap the background to color it.")
-        }
     }
 
     fun markPlayerDone(playerIndex: Int) {
@@ -1101,6 +1182,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 playerStates = state.playerStates.mapIndexed { idx, ps ->
                     if (idx < count) {
                         ps.copy(
+                            isBackgroundUnlocked = false,
                             canUndo = laneSessions[idx].hasUndo(),
                             canRedo = laneSessions[idx].hasRedo(),
                             completionPercent = 0,
@@ -1155,6 +1237,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         laneSessions[playerIndex].clearWithUndo()
         updatePlayerState(playerIndex) {
             it.copy(
+                isBackgroundUnlocked = false,
                 canUndo = laneSessions[playerIndex].hasUndo(),
                 canRedo = laneSessions[playerIndex].hasRedo(),
                 completionPercent = 0,
@@ -1179,6 +1262,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                         selectedPresetIndex = defaultIdx,
                         activeColor = DefaultFivePresets[defaultIdx],
                         tool = DrawingTool.FILL,
+                        isBackgroundUnlocked = false,
                         completionPercent = 0,
                         finishRank = null
                     )

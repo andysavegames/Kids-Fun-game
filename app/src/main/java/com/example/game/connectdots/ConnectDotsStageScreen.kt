@@ -7,6 +7,7 @@ import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import android.graphics.Typeface
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -402,11 +403,14 @@ private fun ConnectDotsLane(
         }
 
         // Dot-to-Dot + Color Canvas
-        Box(
+        ZoomableGameCanvasBox(
+            resetKey = puzzle.id,
+            accentColor = laneTheme.accent,
+            isBoardLocked = isBoardLocked,
+            tagPrefix = "dots_$playerIndex",
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
+                .weight(1f)
         ) {
             Box(
                 modifier = Modifier
