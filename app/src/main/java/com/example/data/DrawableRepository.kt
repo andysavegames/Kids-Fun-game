@@ -128,6 +128,7 @@ class DrawableRepository(
         templateTitle: String,
         playerIndex: Int,
         playerCount: Int,
+        studentName: String = "",
         colorBitmapCopy: Bitmap,
         outlineBitmap: Bitmap
     ): SavedArtworkEntity = withContext(Dispatchers.IO) {
@@ -157,7 +158,38 @@ class DrawableRepository(
             playerIndex = playerIndex,
             playerCount = playerCount,
             imageFilePath = file.absolutePath,
-            createdAt = System.currentTimeMillis()
+            createdAt = System.currentTimeMillis(),
+            studentName = studentName.trim()
+        )
+        val rowId = artworkDao.insertArtwork(entity)
+        entity.copy(id = rowId)
+    }
+
+    suspend fun saveRenderedBitmapArtwork(
+        gameId: String,
+        templateTitle: String,
+        playerIndex: Int,
+        playerCount: Int,
+        studentName: String = "",
+        renderedBitmap: Bitmap
+    ): SavedArtworkEntity = withContext(Dispatchers.IO) {
+        val file = File(artworksDir, "art_${System.currentTimeMillis()}_p${playerIndex + 1}_${UUID.randomUUID().toString().take(6)}.png")
+        try {
+            FileOutputStream(file).use { out ->
+                renderedBitmap.compress(Bitmap.CompressFormat.PNG, 95, out)
+            }
+        } finally {
+            if (!renderedBitmap.isRecycled) renderedBitmap.recycle()
+        }
+
+        val entity = SavedArtworkEntity(
+            gameId = gameId,
+            templateTitle = templateTitle,
+            playerIndex = playerIndex,
+            playerCount = playerCount,
+            imageFilePath = file.absolutePath,
+            createdAt = System.currentTimeMillis(),
+            studentName = studentName.trim()
         )
         val rowId = artworkDao.insertArtwork(entity)
         entity.copy(id = rowId)

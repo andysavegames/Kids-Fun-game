@@ -15,12 +15,25 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.game.colorbynumber.ColorByNumberStageScreen
+import com.example.game.connectdots.ConnectDotsStageScreen
+import com.example.game.speedcolor.SpeedColorStageScreen
+import com.example.game.stickercollage.StickerCollageStageScreen
+import com.example.game.symmetry.SymmetryDrawStageScreen
+import com.example.game.traceshapes.TraceShapesStageScreen
+import com.example.multiplayer.DrawableGameRegistry
+import com.example.ui.components.ClassroomTimerDialog
+import com.example.ui.components.ConfettiShowcaseOverlay
 import com.example.ui.components.ImportNameDialog
 import com.example.ui.components.ProcessingImportOverlay
+import com.example.ui.components.StudentNameEditDialog
 import com.example.ui.screens.DrawingSelectScreen
 import com.example.ui.screens.FillTheColorStageScreen
 import com.example.ui.screens.GalleryScreen
@@ -37,8 +50,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            DrawableTheme {
-                DrawableAppRoot()
+            val viewModel: DrawableViewModel = viewModel()
+            val soundSettings by viewModel.soundSettings.collectAsStateWithLifecycle()
+            DrawableTheme(themeMode = soundSettings.themeMode) {
+                DrawableAppRoot(viewModel = viewModel)
             }
         }
     }
@@ -46,7 +61,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun DrawableAppRoot(
-    viewModel: DrawableViewModel = viewModel()
+    viewModel: DrawableViewModel
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val templates by viewModel.templates.collectAsStateWithLifecycle()
@@ -55,6 +70,9 @@ private fun DrawableAppRoot(
     val soundSettings by viewModel.soundSettings.collectAsStateWithLifecycle()
     val searchState by viewModel.searchState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    var editingPlayerNameIndex by remember { mutableStateOf<Int?>(null) }
+    var showTimerDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.snackbarMessages.collect { message ->
@@ -129,31 +147,131 @@ private fun DrawableAppRoot(
                 }
 
                 DrawableScreen.GAME_STAGE -> {
-                    FillTheColorStageScreen(
-                        uiState = uiState,
-                        templates = templates,
-                        laneSessions = viewModel.laneSessions,
-                        onNavigateBack = viewModel::navigateBackToDrawingSelect,
-                        onPlayerCountChange = viewModel::setPlayerCount,
-                        onSelectTemplate = viewModel::selectTemplate,
-                        onDeleteImportedTemplate = viewModel::deleteImportedTemplate,
-                        onImportDrawingClick = launchImportPicker,
-                        onSaveAllClick = viewModel::saveAllActiveArtworks,
-                        onResetAllBoardsAndPresets = viewModel::clearAllActiveLanesAndResetPresets,
-                        onPlayerSelectTool = viewModel::selectPlayerTool,
-                        onPlayerSelectPreset = viewModel::selectPlayerPreset,
-                        onPlayerApplyCustomColor = viewModel::applyPlayerCustomColor,
-                        onPlayerAssignCustomColorToPreset = viewModel::assignCustomColorToPreset,
-                        onPlayerTapFill = viewModel::onPlayerTapFill,
-                        onPlayerBeginStroke = viewModel::onPlayerBeginStroke,
-                        onPlayerDrawSegment = viewModel::onPlayerDrawSegment,
-                        onPlayerEndStroke = viewModel::onPlayerEndStroke,
-                        onPlayerUndo = viewModel::undoPlayer,
-                        onPlayerClearLane = viewModel::clearPlayerLane,
-                        onPlayerMarkDone = viewModel::markPlayerDone,
-                        onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
-                        onPlayNewRound = viewModel::playNewRound
-                    )
+                    key(uiState.activeGame.id, uiState.gameResetToken) {
+                        when (uiState.activeGame.id) {
+                            DrawableGameRegistry.GAME_FILL_THE_COLOR -> {
+                                FillTheColorStageScreen(
+                                    uiState = uiState,
+                                    templates = templates,
+                                    laneSessions = viewModel.laneSessions,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onToggleReferencePreview = viewModel::toggleReferencePreview,
+                                    onSelectTemplate = viewModel::selectTemplate,
+                                    onDeleteImportedTemplate = viewModel::deleteImportedTemplate,
+                                    onImportDrawingClick = launchImportPicker,
+                                    onSaveAllClick = viewModel::saveAllActiveArtworks,
+                                    onResetAllBoardsAndPresets = viewModel::clearAllActiveLanesAndResetPresets,
+                                    onPlayerSelectTool = viewModel::selectPlayerTool,
+                                    onPlayerSelectPreset = viewModel::selectPlayerPreset,
+                                    onPlayerApplyCustomColor = viewModel::applyPlayerCustomColor,
+                                    onPlayerAssignCustomColorToPreset = viewModel::assignCustomColorToPreset,
+                                    onPlayerTapFill = viewModel::onPlayerTapFill,
+                                    onPlayerBeginStroke = viewModel::onPlayerBeginStroke,
+                                    onPlayerDrawSegment = viewModel::onPlayerDrawSegment,
+                                    onPlayerEndStroke = viewModel::onPlayerEndStroke,
+                                    onPlayerUndo = viewModel::undoPlayer,
+                                    onPlayerRedo = viewModel::redoPlayer,
+                                    onPlayerClearLane = viewModel::clearPlayerLane,
+                                    onPlayerMarkDone = viewModel::markPlayerDone,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onPlayNewRound = viewModel::playNewRound
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_COLOR_BY_NUMBER -> {
+                                ColorByNumberStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_SYMMETRY_DRAW -> {
+                                SymmetryDrawStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_CONNECT_DOTS -> {
+                                ConnectDotsStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_SPEED_COLOR -> {
+                                SpeedColorStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_TRACE_SHAPES -> {
+                                TraceShapesStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_STICKER_COLLAGE -> {
+                                StickerCollageStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider
+                                )
+                            }
+                        }
+                    }
                 }
 
                 DrawableScreen.GALLERY -> {
@@ -170,16 +288,58 @@ private fun DrawableAppRoot(
                         updateState = updateState,
                         soundSettings = soundSettings,
                         isPixabayConfigured = viewModel.isPixabayConfigured,
+                        onSetThemeMode = viewModel::setThemeMode,
                         onSetHurraySoundEnabled = viewModel::setHurraySoundEnabled,
                         onSetWinnerVoiceEnabled = viewModel::setWinnerVoiceEnabled,
                         onSetAutoCompleteEnabled = viewModel::setAutoCompleteEnabled,
+                        onSetTapPopSoundEnabled = viewModel::setTapPopSoundEnabled,
                         onSetCelebrationSoundStyle = viewModel::setCelebrationSoundStyle,
                         onPreviewCelebrationSound = viewModel::previewCelebrationSound,
+                        onSetAutoStartMultiplayerTimer = viewModel::setAutoStartMultiplayerTimer,
+                        onSetDefaultTimerMinutes = viewModel::setDefaultTimerMinutes,
                         onCheckForUpdate = viewModel::checkForGitHubUpdate,
                         onDownloadUpdate = viewModel::downloadGitHubUpdate,
                         onNavigateBack = viewModel::navigateToModeSelect
                     )
                 }
+            }
+
+            // Global Smart-Board Overlays (work across all 7 games)
+            if (uiState.showTimerShowcase) {
+                ConfettiShowcaseOverlay(
+                    playerCount = uiState.playerCount,
+                    playerNames = uiState.playerNames,
+                    snapshots = uiState.showcaseSnapshots,
+                    playerProgressPercents = uiState.showcaseProgressPercents,
+                    winnerPlayerIndices = uiState.showcaseWinnerIndices,
+                    onSaveAllToGallery = viewModel::saveShowcaseArtworksToGallery,
+                    onStartNewRound = viewModel::startNewRoundFromShowcase,
+                    onUnlockAndContinue = viewModel::dismissShowcaseAndUnlock
+                )
+            }
+
+            editingPlayerNameIndex?.let { idx ->
+                StudentNameEditDialog(
+                    playerIndex = idx,
+                    currentName = uiState.playerNames.getOrNull(idx).orEmpty(),
+                    onConfirmName = { newName ->
+                        viewModel.setPlayerName(idx, newName)
+                        editingPlayerNameIndex = null
+                    },
+                    onDismiss = { editingPlayerNameIndex = null }
+                )
+            }
+
+            if (showTimerDialog) {
+                ClassroomTimerDialog(
+                    remainingSeconds = uiState.timerRemainingSeconds,
+                    isRunning = uiState.isTimerRunning,
+                    defaultMinutes = soundSettings.defaultTimerMinutes,
+                    onStartTimer = viewModel::startClassroomTimer,
+                    onTogglePause = viewModel::toggleTimerPause,
+                    onResetTimer = viewModel::resetClassroomTimer,
+                    onDismiss = { showTimerDialog = false }
+                )
             }
 
             if (uiState.pendingImportUri != null) {

@@ -15,10 +15,19 @@ import java.io.FileOutputStream
 import kotlin.math.min
 import kotlin.math.roundToInt
 
+class LowQualityImageException(message: String) : IllegalArgumentException(message)
+
+data class FillableRegion(
+    val id: Int,
+    val pixelCount: Int
+)
+
 /**
  * Processed line-art asset ready for crisp two-layer coloring:
  * - [outlineOverlay] is drawn ON TOP of the student's Color Layer so black lines stay razor sharp.
  * - [barrierMask] marks dark line pixels so Scanline Flood-Fill stops cleanly at drawing boundaries.
+ * - [regionIds] & [fillableRegions] segment distinct enclosed fillable shapes so completion checks
+ *   never trigger "Congratulations!" while noticeable regions (eyes, spots, fins, windows) remain blank.
  */
 data class PreparedLineArt(
     val width: Int,
@@ -26,13 +35,18 @@ data class PreparedLineArt(
     val outlineOverlay: Bitmap,
     val barrierMask: BooleanArray,
     val interiorFillMask: BooleanArray,
-    val interiorPixelCount: Int
+    val interiorPixelCount: Int,
+    val regionIds: IntArray,
+    val fillableRegions: List<FillableRegion>
 )
 
 object LineArtProcessor {
     // 3:4 portrait aspect ratio designed to fit each of the 4 vertical smart-board lanes cleanly
     const val CANVAS_WIDTH = 600
     const val CANVAS_HEIGHT = 800
+    const val MIN_IMPORT_LONG_SIDE_PX = 420
+    const val MIN_IMPORT_SHORT_SIDE_PX = 300
+    private const val MIN_REGION_PIXELS = 120
 
     suspend fun loadFromDrawableRes(context: Context, resId: Int): PreparedLineArt =
         withContext(Dispatchers.Default) {
@@ -60,8 +74,8 @@ object LineArtProcessor {
         }
 
     /**
-     * Imports any blank drawing image picked via Android Photo Picker, normalizes it onto
-     * a crisp white 600x800 black-line PNG inside app internal storage, and returns the saved file.
+     * Imports any high-quality blank drawing image picked via Android Photo Picker, skipping
+     * blurry/low-resolution images, and normalizes it onto a crisp white 600x800 black-line PNG.
      */
     suspend fun importUriToNormalizedTemplateFile(
         context: Context,
@@ -72,7 +86,16 @@ object LineArtProcessor {
         context.contentResolver.openInputStream(uri)?.use { stream ->
             BitmapFactory.decodeStream(stream, null, boundsOpts)
         }
-        val maxDim = maxOf(boundsOpts.outWidth, boundsOpts.outHeight)
+        val origW = boundsOpts.outWidth
+        val origH = boundsOpts.outHeight
+        val maxDim = maxOf(origW, origH)
+        val minDim = minOf(origW, origH)
+        if (maxDim < MIN_IMPORT_LONG_SIDE_PX || minDim < MIN_IMPORT_SHORT_SIDE_PX) {
+            throw LowQualityImageException(
+                "Skipped low-quality image (${origW}x${origH}). Please choose a crisp HD drawing (${MIN_IMPORT_LONG_SIDE_PX}px+)."
+            )
+        }
+
         var sampleSize = 1
         while (maxDim / sampleSize > 1600) {
             sampleSize *= 2
@@ -110,13 +133,21 @@ object LineArtProcessor {
     }
 
     /**
-     * Normalizes any in-memory Bitmap (from Search Image)
+     * Normalizes any verified high-quality in-memory Bitmap (from HD Clip Art Search)
      * into a crisp white 600x800 black-line PNG saved to app internal storage.
      */
     suspend fun importBitmapToNormalizedTemplateFile(
         source: Bitmap,
         targetFile: File
     ): File = withContext(Dispatchers.IO) {
+        val maxDim = maxOf(source.width, source.height)
+        val minDim = minOf(source.width, source.height)
+        if (maxDim < MIN_IMPORT_LONG_SIDE_PX || minDim < MIN_IMPORT_SHORT_SIDE_PX) {
+            throw LowQualityImageException(
+                "Skipped low-quality image (${source.width}x${source.height}). Only crisp HD drawings are imported."
+            )
+        }
+
         val normalizedWhiteSheet = Bitmap.createBitmap(
             CANVAS_WIDTH,
             CANVAS_HEIGHT,
@@ -208,14 +239,91 @@ object LineArtProcessor {
             height = CANVAS_HEIGHT
         )
 
+        val (regionIds, fillableRegions) = segmentFillableRegions(
+            interiorMask = interiorMask,
+            barrierMask = barrierMask,
+            width = CANVAS_WIDTH,
+            height = CANVAS_HEIGHT
+        )
+
         return PreparedLineArt(
             width = CANVAS_WIDTH,
             height = CANVAS_HEIGHT,
             outlineOverlay = overlayBitmap,
             barrierMask = barrierMask,
             interiorFillMask = interiorMask,
-            interiorPixelCount = interiorCount
+            interiorPixelCount = interiorCount,
+            regionIds = regionIds,
+            fillableRegions = fillableRegions
         )
+    }
+
+    /**
+     * Segments all distinct connected enclosed regions inside [interiorMask] so every visible shape
+     * (eyes, spots, spikes, windows, fins) is tracked independently for accurate completion checks.
+     */
+    private fun segmentFillableRegions(
+        interiorMask: BooleanArray,
+        barrierMask: BooleanArray,
+        width: Int,
+        height: Int
+    ): Pair<IntArray, List<FillableRegion>> {
+        val total = width * height
+        val regionIds = IntArray(total) { -1 }
+        val visited = BooleanArray(total)
+        val queue = IntArray(total)
+        val regions = mutableListOf<FillableRegion>()
+
+        for (seed in 0 until total) {
+            if (!interiorMask[seed] || barrierMask[seed] || visited[seed]) continue
+            var head = 0
+            var tail = 0
+            visited[seed] = true
+            queue[tail++] = seed
+
+            while (head < tail) {
+                val cur = queue[head++]
+                val x = cur % width
+                val y = cur / width
+                if (x > 0) {
+                    val n = cur - 1
+                    if (interiorMask[n] && !barrierMask[n] && !visited[n]) {
+                        visited[n] = true
+                        queue[tail++] = n
+                    }
+                }
+                if (x + 1 < width) {
+                    val n = cur + 1
+                    if (interiorMask[n] && !barrierMask[n] && !visited[n]) {
+                        visited[n] = true
+                        queue[tail++] = n
+                    }
+                }
+                if (y > 0) {
+                    val n = cur - width
+                    if (interiorMask[n] && !barrierMask[n] && !visited[n]) {
+                        visited[n] = true
+                        queue[tail++] = n
+                    }
+                }
+                if (y + 1 < height) {
+                    val n = cur + width
+                    if (interiorMask[n] && !barrierMask[n] && !visited[n]) {
+                        visited[n] = true
+                        queue[tail++] = n
+                    }
+                }
+            }
+
+            if (tail >= MIN_REGION_PIXELS) {
+                val regionId = regions.size
+                for (i in 0 until tail) {
+                    regionIds[queue[i]] = regionId
+                }
+                regions.add(FillableRegion(id = regionId, pixelCount = tail))
+            }
+        }
+        return regionIds to regions
     }
 
     /**
@@ -303,4 +411,84 @@ object LineArtProcessor {
 
         return interiorMask to interiorCount.coerceAtLeast(1)
     }
+
+    /**
+     * Generates a cheerfully colored Reference Color Preview bitmap for any PreparedLineArt
+     * by flooding each distinct enclosed interior region with a kid-friendly palette color.
+     */
+    suspend fun buildColoredReferencePreview(art: PreparedLineArt): Bitmap =
+        withContext(Dispatchers.Default) {
+            val w = art.width
+            val h = art.height
+            val total = w * h
+            val visited = BooleanArray(total)
+            val pixels = IntArray(total) { Color.WHITE }
+            val palette = intArrayOf(
+                0xFFEF4444.toInt(),
+                0xFF38BDF8.toInt(),
+                0xFF22C55E.toInt(),
+                0xFFFACC15.toInt(),
+                0xFFF97316.toInt(),
+                0xFFA855F7.toInt(),
+                0xFFEC4899.toInt(),
+                0xFF14B8A6.toInt()
+            )
+            val queue = IntArray(total)
+            var colorIdx = 0
+
+            for (seed in 0 until total) {
+                if (!art.interiorFillMask[seed] || art.barrierMask[seed] || visited[seed]) continue
+                var head = 0
+                var tail = 0
+                visited[seed] = true
+                queue[tail++] = seed
+                val fillCol = palette[colorIdx % palette.size]
+
+                while (head < tail) {
+                    val cur = queue[head++]
+                    pixels[cur] = fillCol
+                    val x = cur % w
+                    val y = cur / w
+                    if (x > 0) {
+                        val n = cur - 1
+                        if (art.interiorFillMask[n] && !art.barrierMask[n] && !visited[n]) {
+                            visited[n] = true
+                            queue[tail++] = n
+                        }
+                    }
+                    if (x + 1 < w) {
+                        val n = cur + 1
+                        if (art.interiorFillMask[n] && !art.barrierMask[n] && !visited[n]) {
+                            visited[n] = true
+                            queue[tail++] = n
+                        }
+                    }
+                    if (y > 0) {
+                        val n = cur - w
+                        if (art.interiorFillMask[n] && !art.barrierMask[n] && !visited[n]) {
+                            visited[n] = true
+                            queue[tail++] = n
+                        }
+                    }
+                    if (y + 1 < h) {
+                        val n = cur + w
+                        if (art.interiorFillMask[n] && !art.barrierMask[n] && !visited[n]) {
+                            visited[n] = true
+                            queue[tail++] = n
+                        }
+                    }
+                }
+                if (tail > 80) colorIdx++
+            }
+
+            val base = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            base.setPixels(pixels, 0, w, 0, 0, w, h)
+            val canvas = Canvas(base)
+            if (!art.outlineOverlay.isRecycled) {
+                canvas.drawBitmap(art.outlineOverlay, 0f, 0f, null)
+            }
+            val scaled = Bitmap.createScaledBitmap(base, w / 2, h / 2, true)
+            base.recycle()
+            scaled
+        }
 }

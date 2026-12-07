@@ -4,10 +4,12 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [ColoringTemplateEntity::class, SavedArtworkEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class DrawableDatabase : RoomDatabase() {
@@ -18,13 +20,24 @@ abstract class DrawableDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: DrawableDatabase? = null
 
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE saved_artworks ADD COLUMN studentName TEXT NOT NULL DEFAULT ''"
+                )
+            }
+        }
+
         fun getInstance(context: Context): DrawableDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     DrawableDatabase::class.java,
                     "drawable_classroom.db"
-                ).build().also { INSTANCE = it }
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build()
+                    .also { INSTANCE = it }
             }
         }
     }

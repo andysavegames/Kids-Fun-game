@@ -1,6 +1,9 @@
 package com.example.viewmodel
 
 import android.app.Application
+import android.graphics.Bitmap
+import android.graphics.Canvas as AndroidCanvas
+import android.graphics.Color as AndroidColor
 import android.net.Uri
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -13,6 +16,8 @@ import com.example.data.ColoringTemplateEntity
 import com.example.data.DrawableDatabase
 import com.example.data.DrawableRepository
 import com.example.data.SavedArtworkEntity
+import com.example.engine.LineArtProcessor
+import com.example.engine.LowQualityImageException
 import com.example.engine.PreparedLineArt
 import com.example.game.fillthecolor.BrushSize
 import com.example.game.fillthecolor.DrawingTool
@@ -22,6 +27,7 @@ import com.example.multiplayer.DrawableGameDescriptor
 import com.example.multiplayer.DrawableGameRegistry
 import com.example.search.ColoringSearchRepository
 import com.example.search.SearchableDrawingResult
+import com.example.settings.AppThemeMode
 import com.example.settings.CelebrationSoundStyle
 import com.example.settings.SoundSettings
 import com.example.settings.SoundSettingsRepository
@@ -29,6 +35,9 @@ import com.example.ui.components.ImageSearchUiState
 import com.example.ui.theme.DefaultFivePresets
 import com.example.update.GitHubUpdateManager
 import com.example.update.UpdateUiState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -38,6 +47,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class DrawableScreen {
     MODE_SELECT,
@@ -51,6 +61,7 @@ enum class DrawableScreen {
 
 data class WinnerCelebrationState(
     val winnerPlayerIndex: Int,
+    val winnerDisplayName: String,
     val isMultiplayer: Boolean,
     val templateTitle: String,
     val isVisible: Boolean = true
@@ -61,13 +72,24 @@ data class DrawableUiState(
     val activeGame: DrawableGameDescriptor = DrawableGameRegistry.fillTheColor,
     val playerCount: Int = DrawableGameDescriptor.DEFAULT_SMART_BOARD_PLAYERS,
     val lastMultiplayerCount: Int = DrawableGameDescriptor.DEFAULT_SMART_BOARD_PLAYERS,
+    val playerNames: List<String> = List(DrawableGameDescriptor.MAX_SMART_BOARD_PLAYERS) { "" },
     val selectedTemplate: ColoringTemplateEntity? = null,
     val preparedLineArt: PreparedLineArt? = null,
+    val referencePreviewBitmap: Bitmap? = null,
+    val showReferencePreview: Boolean = false,
     val isLoadingTemplate: Boolean = false,
     val isImportingImage: Boolean = false,
     val isSavingArtworks: Boolean = false,
     val pendingImportUri: Uri? = null,
     val winnerCelebration: WinnerCelebrationState? = null,
+    val timerRemainingSeconds: Int? = null,
+    val isTimerRunning: Boolean = false,
+    val isBoardLocked: Boolean = false,
+    val showTimerShowcase: Boolean = false,
+    val showcaseSnapshots: List<Bitmap?> = emptyList(),
+    val showcaseProgressPercents: List<Int> = emptyList(),
+    val showcaseWinnerIndices: List<Int> = emptyList(),
+    val gameResetToken: Int = 0,
     val playerStates: List<FillTheColorPlayerState> = createDefaultPlayerStates()
 ) {
     companion object {
@@ -97,6 +119,10 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     private val searchRepository = ColoringSearchRepository()
     private val soundSettingsRepository = SoundSettingsRepository(application)
     private val celebrationAudioManager = CelebrationAudioManager(application, viewModelScope)
+
+    private var timerJob: Job? = null
+    private var activeGameSnapshotProvider: (() -> List<Bitmap>)? = null
+    private var activeGameProgressProvider: (() -> List<Int>)? = null
 
     val isPixabayConfigured: Boolean
         get() = searchRepository.isPixabayConfigured()
@@ -136,7 +162,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     private val _snackbarMessages = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val snackbarMessages = _snackbarMessages.asSharedFlow()
 
-    // 4 independent per-player drawing sessions so all 4 vertical lanes run concurrently
+    // 4 independent per-player drawing sessions for Fill the Color
     val laneSessions: List<LaneCanvasSession> =
         List(DrawableGameDescriptor.MAX_SMART_BOARD_PLAYERS) { LaneCanvasSession() }
 
@@ -147,7 +173,8 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     // --- Navigation ---
 
     fun navigateToModeSelect() {
-        _uiState.update { it.copy(currentScreen = DrawableScreen.MODE_SELECT) }
+        resetClassroomTimer()
+        _uiState.update { it.copy(currentScreen = DrawableScreen.MODE_SELECT, winnerCelebration = null) }
     }
 
     fun navigateToSettings() {
@@ -193,20 +220,37 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun selectGame(game: DrawableGameDescriptor) {
+        resetClassroomTimer()
         _uiState.update {
             it.copy(
                 activeGame = game,
-                currentScreen = DrawableScreen.DRAWING_SELECT
+                winnerCelebration = null,
+                showReferencePreview = false,
+                currentScreen = if (game.requiresDrawingPicker) {
+                    DrawableScreen.DRAWING_SELECT
+                } else {
+                    DrawableScreen.GAME_STAGE
+                }
             )
+        }
+        if (!game.requiresDrawingPicker) {
+            maybeAutoStartMultiplayerTimer()
         }
     }
 
     fun navigateBackToGameSelect() {
-        _uiState.update { it.copy(currentScreen = DrawableScreen.GAME_SELECT) }
+        resetClassroomTimer()
+        _uiState.update { it.copy(currentScreen = DrawableScreen.GAME_SELECT, winnerCelebration = null) }
     }
 
-    fun navigateBackToDrawingSelect() {
-        _uiState.update { it.copy(currentScreen = DrawableScreen.DRAWING_SELECT) }
+    fun navigateBackFromStage() {
+        resetClassroomTimer()
+        val backScreen = if (_uiState.value.activeGame.requiresDrawingPicker) {
+            DrawableScreen.DRAWING_SELECT
+        } else {
+            DrawableScreen.GAME_SELECT
+        }
+        _uiState.update { it.copy(currentScreen = backScreen, winnerCelebration = null) }
     }
 
     fun navigateToGallery() {
@@ -215,13 +259,16 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun openGameWithTemplate(template: ColoringTemplateEntity) {
         val currentTemplateId = _uiState.value.selectedTemplate?.id
-        _uiState.update { it.copy(currentScreen = DrawableScreen.GAME_STAGE) }
+        resetClassroomTimer()
+        _uiState.update { it.copy(currentScreen = DrawableScreen.GAME_STAGE, winnerCelebration = null) }
         if (currentTemplateId != template.id || _uiState.value.preparedLineArt == null) {
             loadTemplate(template, resetCanvases = true)
         }
+        maybeAutoStartMultiplayerTimer()
     }
 
     fun setPlayerCount(count: Int) {
+        val prevCount = _uiState.value.playerCount
         val game = _uiState.value.activeGame
         val clamped = count.coerceIn(game.minPlayers, game.maxPlayers)
         _uiState.update {
@@ -230,9 +277,36 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 lastMultiplayerCount = if (clamped >= 2) clamped else it.lastMultiplayerCount
             )
         }
+        if (clamped >= 2 && prevCount < 2 && _uiState.value.currentScreen == DrawableScreen.GAME_STAGE && _uiState.value.timerRemainingSeconds == null) {
+            maybeAutoStartMultiplayerTimer()
+        } else if (clamped < 2 && prevCount >= 2 && _uiState.value.isTimerRunning) {
+            resetClassroomTimer()
+        }
     }
 
-    // --- Sound & Celebration Preferences ---
+    // --- Student Name Tags ---
+
+    fun setPlayerName(playerIndex: Int, rawName: String) {
+        val clean = rawName.trim().take(24)
+        _uiState.update { state ->
+            val updated = state.playerNames.toMutableList()
+            if (playerIndex in updated.indices) {
+                updated[playerIndex] = clean
+            }
+            state.copy(playerNames = updated)
+        }
+    }
+
+    fun getPlayerDisplayName(playerIndex: Int): String {
+        val custom = _uiState.value.playerNames.getOrNull(playerIndex).orEmpty().trim()
+        return custom.ifBlank { "Player ${playerIndex + 1}" }
+    }
+
+    // --- Theme, Sound & Celebration Preferences ---
+
+    fun setThemeMode(mode: AppThemeMode) {
+        viewModelScope.launch { soundSettingsRepository.setThemeMode(mode) }
+    }
 
     fun setHurraySoundEnabled(enabled: Boolean) {
         viewModelScope.launch { soundSettingsRepository.setHurraySoundEnabled(enabled) }
@@ -246,16 +320,276 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { soundSettingsRepository.setAutoCompleteEnabled(enabled) }
     }
 
+    fun setTapPopSoundEnabled(enabled: Boolean) {
+        viewModelScope.launch { soundSettingsRepository.setTapPopSoundEnabled(enabled) }
+    }
+
     fun setCelebrationSoundStyle(style: CelebrationSoundStyle) {
         viewModelScope.launch { soundSettingsRepository.setSoundStyle(style) }
+    }
+
+    fun setAutoStartMultiplayerTimer(enabled: Boolean) {
+        viewModelScope.launch { soundSettingsRepository.setAutoStartMultiplayerTimer(enabled) }
+    }
+
+    fun setDefaultTimerMinutes(minutes: Int) {
+        viewModelScope.launch { soundSettingsRepository.setDefaultTimerMinutes(minutes) }
     }
 
     fun previewCelebrationSound() {
         celebrationAudioManager.previewCelebration(soundSettings.value)
     }
 
+    fun playTapPopSound() {
+        celebrationAudioManager.playTapPopSound(soundSettings.value)
+    }
+
+    fun playGentleNudgeSound() {
+        celebrationAudioManager.playGentleNudgeSound(soundSettings.value)
+    }
+
+    fun toggleReferencePreview() {
+        _uiState.update { it.copy(showReferencePreview = !it.showReferencePreview) }
+    }
+
     fun selectTemplate(template: ColoringTemplateEntity) {
         loadTemplate(template, resetCanvases = true)
+    }
+
+    // --- Classroom Countdown Timer & Confetti Showcase ---
+
+    fun registerGameSnapshotProvider(provider: (() -> List<Bitmap>)?) {
+        activeGameSnapshotProvider = provider
+    }
+
+    fun registerGameProgressProvider(provider: (() -> List<Int>)?) {
+        activeGameProgressProvider = provider
+    }
+
+    private fun maybeAutoStartMultiplayerTimer() {
+        val state = _uiState.value
+        val settings = soundSettings.value
+        if (state.currentScreen == DrawableScreen.GAME_STAGE &&
+            state.playerCount >= 2 &&
+            settings.autoStartMultiplayerTimer
+        ) {
+            startClassroomTimer(settings.defaultTimerMinutes * 60)
+        }
+    }
+
+    fun startClassroomTimer(totalSeconds: Int) {
+        timerJob?.cancel()
+        recycleShowcaseSnapshots()
+        _uiState.update {
+            it.copy(
+                timerRemainingSeconds = totalSeconds,
+                isTimerRunning = true,
+                isBoardLocked = false,
+                showTimerShowcase = false,
+                showcaseSnapshots = emptyList(),
+                showcaseProgressPercents = emptyList(),
+                showcaseWinnerIndices = emptyList()
+            )
+        }
+        launchTimerLoop()
+    }
+
+    fun toggleTimerPause() {
+        val remaining = _uiState.value.timerRemainingSeconds ?: return
+        if (remaining <= 0) return
+        val nextRunning = !_uiState.value.isTimerRunning
+        _uiState.update { it.copy(isTimerRunning = nextRunning) }
+        if (nextRunning) {
+            launchTimerLoop()
+        } else {
+            timerJob?.cancel()
+        }
+    }
+
+    fun resetClassroomTimer() {
+        timerJob?.cancel()
+        recycleShowcaseSnapshots()
+        _uiState.update {
+            it.copy(
+                timerRemainingSeconds = null,
+                isTimerRunning = false,
+                isBoardLocked = false,
+                showTimerShowcase = false,
+                showcaseSnapshots = emptyList(),
+                showcaseProgressPercents = emptyList(),
+                showcaseWinnerIndices = emptyList()
+            )
+        }
+    }
+
+    fun dismissShowcaseAndUnlock() {
+        recycleShowcaseSnapshots()
+        _uiState.update {
+            it.copy(
+                timerRemainingSeconds = null,
+                isTimerRunning = false,
+                isBoardLocked = false,
+                showTimerShowcase = false,
+                showcaseSnapshots = emptyList(),
+                showcaseProgressPercents = emptyList(),
+                showcaseWinnerIndices = emptyList()
+            )
+        }
+    }
+
+    fun startNewRoundFromShowcase() {
+        dismissShowcaseAndUnlock()
+        if (_uiState.value.activeGame.id == DrawableGameRegistry.GAME_FILL_THE_COLOR) {
+            playNewRound()
+        } else {
+            _uiState.update { it.copy(winnerCelebration = null, gameResetToken = it.gameResetToken + 1) }
+            maybeAutoStartMultiplayerTimer()
+        }
+    }
+
+    fun saveShowcaseArtworksToGallery() {
+        val state = _uiState.value
+        if (state.activeGame.id == DrawableGameRegistry.GAME_FILL_THE_COLOR) {
+            saveAllActiveArtworks()
+        } else {
+            val captured = activeGameSnapshotProvider?.invoke() ?: return
+            val gameTitle = getApplication<Application>().getString(state.activeGame.titleRes)
+            saveRenderedArtworks(gameTitle, captured)
+        }
+    }
+
+    private fun launchTimerLoop() {
+        timerJob?.cancel()
+        timerJob = viewModelScope.launch {
+            while (true) {
+                delay(1_000L)
+                val current = _uiState.value
+                val rem = current.timerRemainingSeconds ?: break
+                if (!current.isTimerRunning) break
+                val next = (rem - 1).coerceAtLeast(0)
+                if (next == 0) {
+                    onClassroomTimerExpired()
+                    break
+                } else {
+                    _uiState.update { it.copy(timerRemainingSeconds = next) }
+                }
+            }
+        }
+    }
+
+    private fun onClassroomTimerExpired() {
+        val state = _uiState.value
+        val snapshots: List<Bitmap?> = if (state.activeGame.id == DrawableGameRegistry.GAME_FILL_THE_COLOR) {
+            val outline = state.preparedLineArt?.outlineOverlay
+            (0 until state.playerCount).map { idx ->
+                val colorCopy = laneSessions[idx].copyForExport()
+                if (outline != null && !outline.isRecycled) {
+                    val composed = Bitmap.createBitmap(colorCopy.width, colorCopy.height, Bitmap.Config.ARGB_8888)
+                    val canvas = AndroidCanvas(composed)
+                    canvas.drawColor(AndroidColor.WHITE)
+                    canvas.drawBitmap(colorCopy, 0f, 0f, null)
+                    canvas.drawBitmap(outline, 0f, 0f, null)
+                    if (!colorCopy.isRecycled) colorCopy.recycle()
+                    composed
+                } else {
+                    colorCopy
+                }
+            }
+        } else {
+            activeGameSnapshotProvider?.invoke() ?: List(state.playerCount) { null }
+        }
+
+        val progressPercents: List<Int> = if (state.activeGame.id == DrawableGameRegistry.GAME_FILL_THE_COLOR) {
+            (0 until state.playerCount).map { idx ->
+                state.playerStates.getOrNull(idx)?.completionPercent ?: 0
+            }
+        } else {
+            activeGameProgressProvider?.invoke()?.take(state.playerCount) ?: emptyList()
+        }
+
+        val hasMultiplayerProgress = state.playerCount >= 2 && progressPercents.size == state.playerCount
+        val maxProgress = if (hasMultiplayerProgress) progressPercents.maxOrNull() ?: 0 else 0
+        val winnerIndices = if (hasMultiplayerProgress && maxProgress > 0) {
+            progressPercents.indices.filter { progressPercents[it] == maxProgress }
+        } else {
+            emptyList()
+        }
+
+        _uiState.update {
+            it.copy(
+                timerRemainingSeconds = 0,
+                isTimerRunning = false,
+                isBoardLocked = true,
+                showTimerShowcase = true,
+                showcaseSnapshots = snapshots,
+                showcaseProgressPercents = progressPercents,
+                showcaseWinnerIndices = winnerIndices
+            )
+        }
+
+        if (hasMultiplayerProgress && winnerIndices.isNotEmpty()) {
+            celebrationAudioManager.playTimerProgressWinnerCelebration(
+                winnerNames = winnerIndices.map { getPlayerDisplayName(it) },
+                topPercent = maxProgress,
+                settings = soundSettings.value
+            )
+        } else {
+            celebrationAudioManager.playTimeUpShowcaseCelebration(soundSettings.value)
+        }
+    }
+
+    private fun recycleShowcaseSnapshots() {
+        _uiState.value.showcaseSnapshots.forEach { bmp ->
+            if (bmp != null && !bmp.isRecycled) bmp.recycle()
+        }
+    }
+
+    // --- Shared Winner Celebration & Gallery Export for All 6 New Games ---
+
+    fun triggerGameWinner(playerIndex: Int, title: String) {
+        val state = _uiState.value
+        val isMultiplayer = state.playerCount >= 2
+        val winnerName = getPlayerDisplayName(playerIndex)
+        _uiState.update {
+            it.copy(
+                winnerCelebration = WinnerCelebrationState(
+                    winnerPlayerIndex = playerIndex,
+                    winnerDisplayName = winnerName,
+                    isMultiplayer = isMultiplayer,
+                    templateTitle = title,
+                    isVisible = true
+                )
+            )
+        }
+        celebrationAudioManager.playWinnerCelebration(
+            winnerDisplayName = winnerName,
+            isMultiplayer = isMultiplayer,
+            settings = soundSettings.value
+        )
+    }
+
+    fun saveRenderedArtworks(title: String, bitmaps: List<Bitmap>) {
+        val state = _uiState.value
+        if (state.isSavingArtworks || bitmaps.isEmpty()) return
+        _uiState.update { it.copy(isSavingArtworks = true) }
+        viewModelScope.launch {
+            var saved = 0
+            bitmaps.forEachIndexed { idx, bmp ->
+                repository.saveRenderedBitmapArtwork(
+                    gameId = state.activeGame.id,
+                    templateTitle = title,
+                    playerIndex = idx,
+                    playerCount = state.playerCount,
+                    studentName = getPlayerDisplayName(idx),
+                    renderedBitmap = bmp
+                )
+                saved++
+            }
+            _uiState.update { it.copy(isSavingArtworks = false) }
+            _snackbarMessages.tryEmit(
+                getApplication<Application>().getString(R.string.saved_artwork_toast, saved)
+            )
+        }
     }
 
     // --- GitHub In-App Update Checker & Downloader ---
@@ -321,6 +655,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     fun searchColorableImages(rawQuery: String) {
         val query = rawQuery.trim()
         if (query.isEmpty()) return
+        val previousResults = _searchState.value.results
         _searchState.update {
             it.copy(
                 query = query,
@@ -338,6 +673,10 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     activeSourceSummary = outcome.activeSourceSummary,
                     webError = outcome.errorMessage
                 )
+            }
+            previousResults.forEach { item ->
+                val bmp = item.previewBitmap
+                if (bmp != null && !bmp.isRecycled) bmp.recycle()
             }
         }
     }
@@ -365,9 +704,13 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     )
                 }
                 loadTemplate(imported, resetCanvases = true)
+                maybeAutoStartMultiplayerTimer()
                 _snackbarMessages.tryEmit(
                     getApplication<Application>().getString(R.string.imported_template_toast, imported.title)
                 )
+            } catch (e: LowQualityImageException) {
+                _uiState.update { it.copy(isImportingImage = false) }
+                _snackbarMessages.tryEmit(e.message ?: "Skipped low-resolution image. Please choose an HD drawing.")
             } catch (_: Exception) {
                 _uiState.update { it.copy(isImportingImage = false) }
                 _snackbarMessages.tryEmit(getApplication<Application>().getString(R.string.import_error_toast))
@@ -382,7 +725,11 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
             _uiState.update { it.copy(selectedTemplate = template, isLoadingTemplate = true) }
             try {
                 val prepared = repository.loadPreparedLineArt(template)
+                val refPreview = withContext(Dispatchers.Default) {
+                    LineArtProcessor.buildColoredReferencePreview(prepared)
+                }
                 val previousArt = _uiState.value.preparedLineArt
+                val previousRef = _uiState.value.referencePreviewBitmap
                 if (resetCanvases) {
                     laneSessions.forEach { it.resetFresh() }
                 }
@@ -390,11 +737,13 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     state.copy(
                         selectedTemplate = template,
                         preparedLineArt = prepared,
+                        referencePreviewBitmap = refPreview,
                         isLoadingTemplate = false,
                         winnerCelebration = if (resetCanvases) null else state.winnerCelebration,
                         playerStates = state.playerStates.map { ps ->
                             ps.copy(
                                 canUndo = if (resetCanvases) false else laneSessions[ps.playerIndex].hasUndo(),
+                                canRedo = if (resetCanvases) false else laneSessions[ps.playerIndex].hasRedo(),
                                 completionPercent = if (resetCanvases) 0 else ps.completionPercent,
                                 finishRank = if (resetCanvases) null else ps.finishRank,
                                 canvasRevision = ps.canvasRevision + 1
@@ -404,6 +753,9 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 }
                 if (previousArt != null && previousArt !== prepared && !previousArt.outlineOverlay.isRecycled) {
                     previousArt.outlineOverlay.recycle()
+                }
+                if (previousRef != null && previousRef !== refPreview && !previousRef.isRecycled) {
+                    previousRef.recycle()
                 }
             } catch (_: Exception) {
                 _uiState.update { it.copy(isLoadingTemplate = false) }
@@ -433,9 +785,13 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     )
                 }
                 loadTemplate(imported, resetCanvases = true)
+                maybeAutoStartMultiplayerTimer()
                 _snackbarMessages.tryEmit(
                     getApplication<Application>().getString(R.string.imported_template_toast, imported.title)
                 )
+            } catch (e: LowQualityImageException) {
+                _uiState.update { it.copy(isImportingImage = false) }
+                _snackbarMessages.tryEmit(e.message ?: "Skipped low-resolution image. Please choose an HD drawing.")
             } catch (_: Exception) {
                 _uiState.update { it.copy(isImportingImage = false) }
                 _snackbarMessages.tryEmit(getApplication<Application>().getString(R.string.import_error_toast))
@@ -457,7 +813,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun selectPlayerTool(playerIndex: Int, tool: DrawingTool) {
         updatePlayerState(playerIndex) { current ->
-            if (tool == DrawingTool.BRUSH && current.tool == DrawingTool.BRUSH) {
+            if ((tool == DrawingTool.BRUSH || tool == DrawingTool.RAINBOW_BRUSH) && current.tool == tool) {
                 current.copy(brushSize = current.brushSize.next())
             } else {
                 current.copy(tool = tool)
@@ -468,7 +824,9 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     fun selectPlayerPreset(playerIndex: Int, presetIndex: Int) {
         updatePlayerState(playerIndex) { current ->
             val safeIdx = presetIndex.coerceIn(0, current.presetColors.lastIndex)
-            val nextTool = if (current.tool == DrawingTool.ERASER) DrawingTool.FILL else current.tool
+            val nextTool = if (current.tool == DrawingTool.ERASER || current.tool == DrawingTool.RAINBOW_BRUSH) {
+                DrawingTool.FILL
+            } else current.tool
             current.copy(
                 selectedPresetIndex = safeIdx,
                 activeColor = current.presetColors[safeIdx],
@@ -479,7 +837,9 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun applyPlayerCustomColor(playerIndex: Int, color: Color) {
         updatePlayerState(playerIndex) { current ->
-            val nextTool = if (current.tool == DrawingTool.ERASER) DrawingTool.FILL else current.tool
+            val nextTool = if (current.tool == DrawingTool.ERASER || current.tool == DrawingTool.RAINBOW_BRUSH) {
+                DrawingTool.FILL
+            } else current.tool
             current.copy(
                 selectedPresetIndex = null,
                 activeColor = color,
@@ -494,7 +854,9 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
             val updatedPresets = current.presetColors.toMutableList().apply {
                 this[safeIdx] = color
             }
-            val nextTool = if (current.tool == DrawingTool.ERASER) DrawingTool.FILL else current.tool
+            val nextTool = if (current.tool == DrawingTool.ERASER || current.tool == DrawingTool.RAINBOW_BRUSH) {
+                DrawingTool.FILL
+            } else current.tool
             current.copy(
                 presetColors = updatedPresets,
                 selectedPresetIndex = safeIdx,
@@ -505,6 +867,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun onPlayerTapFill(playerIndex: Int, normX: Float, normY: Float) {
+        if (_uiState.value.isBoardLocked) return
         val art = _uiState.value.preparedLineArt ?: return
         val playerState = _uiState.value.playerStates.getOrNull(playerIndex) ?: return
         if (playerState.isFilling) return
@@ -523,18 +886,26 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 current.copy(
                     isFilling = false,
                     canUndo = laneSessions[playerIndex].hasUndo(),
+                    canRedo = laneSessions[playerIndex].hasRedo(),
                     canvasRevision = if (changed) current.canvasRevision + 1 else current.canvasRevision
                 )
             }
             if (changed) {
+                celebrationAudioManager.playTapPopSound(soundSettings.value)
                 evaluatePlayerProgress(playerIndex)
             }
         }
     }
 
     fun onPlayerBeginStroke(playerIndex: Int) {
+        if (_uiState.value.isBoardLocked) return
         val hasUndo = laneSessions[playerIndex].beginBrushOrEraserStroke()
-        updatePlayerState(playerIndex) { it.copy(canUndo = hasUndo) }
+        updatePlayerState(playerIndex) {
+            it.copy(
+                canUndo = hasUndo,
+                canRedo = laneSessions[playerIndex].hasRedo()
+            )
+        }
     }
 
     fun onPlayerDrawSegment(
@@ -544,8 +915,10 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         endNormX: Float,
         endNormY: Float
     ) {
+        if (_uiState.value.isBoardLocked) return
         val playerState = _uiState.value.playerStates.getOrNull(playerIndex) ?: return
         val isEraser = playerState.tool == DrawingTool.ERASER
+        val isRainbow = playerState.tool == DrawingTool.RAINBOW_BRUSH
         val colorArgb = playerState.activeColor.toArgb()
         val strokePx = if (isEraser) playerState.brushSize.strokePx * 1.4f else playerState.brushSize.strokePx
 
@@ -556,7 +929,8 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
             endNormY = endNormY,
             colorArgb = colorArgb,
             strokeWidthPx = strokePx,
-            isEraser = isEraser
+            isEraser = isEraser,
+            isRainbow = isRainbow
         )
         updatePlayerState(playerIndex) { it.copy(canvasRevision = it.canvasRevision + 1) }
     }
@@ -569,11 +943,11 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     private suspend fun evaluatePlayerProgress(playerIndex: Int) {
         val art = _uiState.value.preparedLineArt ?: return
-        val percent = laneSessions[playerIndex].computeCompletionPercent(art.interiorFillMask)
-        updatePlayerState(playerIndex) { it.copy(completionPercent = percent) }
+        val eval = laneSessions[playerIndex].evaluateCompletion(art)
+        updatePlayerState(playerIndex) { it.copy(completionPercent = eval.progressPercent) }
 
         val alreadyFinished = _uiState.value.playerStates.getOrNull(playerIndex)?.finishRank != null
-        if (!alreadyFinished && soundSettings.value.autoCompleteEnabled && percent >= AUTO_COMPLETE_THRESHOLD_PERCENT) {
+        if (!alreadyFinished && soundSettings.value.autoCompleteEnabled && eval.isFullyComplete) {
             markPlayerDone(playerIndex)
         }
     }
@@ -587,14 +961,22 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         val rank = finishedCount + 1
         val isMultiplayer = state.playerCount >= 2
         val templateTitle = state.selectedTemplate?.title ?: "Drawing"
+        val displayName = getPlayerDisplayName(playerIndex)
 
         updatePlayerState(playerIndex) { it.copy(finishRank = rank) }
+
+        // Stop the classroom countdown timer if all active players have finished
+        if (rank >= state.playerCount && state.isTimerRunning) {
+            timerJob?.cancel()
+            _uiState.update { it.copy(isTimerRunning = false) }
+        }
 
         if (rank == 1) {
             _uiState.update {
                 it.copy(
                     winnerCelebration = WinnerCelebrationState(
                         winnerPlayerIndex = playerIndex,
+                        winnerDisplayName = displayName,
                         isMultiplayer = isMultiplayer,
                         templateTitle = templateTitle,
                         isVisible = true
@@ -602,16 +984,16 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 )
             }
             celebrationAudioManager.playWinnerCelebration(
-                winnerPlayerNumber = playerIndex + 1,
+                winnerDisplayName = displayName,
                 isMultiplayer = isMultiplayer,
                 settings = soundSettings.value
             )
         } else {
             celebrationAudioManager.playRunnerUpCelebration(
-                playerNumber = playerIndex + 1,
+                playerDisplayName = displayName,
                 settings = soundSettings.value
             )
-            _snackbarMessages.tryEmit("Great job! Player ${playerIndex + 1} finished (#$rank)!")
+            _snackbarMessages.tryEmit("Great job! $displayName finished (#$rank)!")
         }
     }
 
@@ -635,6 +1017,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     if (idx < count) {
                         ps.copy(
                             canUndo = laneSessions[idx].hasUndo(),
+                            canRedo = laneSessions[idx].hasRedo(),
                             completionPercent = 0,
                             finishRank = null,
                             canvasRevision = ps.canvasRevision + 1
@@ -643,30 +1026,52 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 }
             )
         }
+        maybeAutoStartMultiplayerTimer()
     }
 
     fun undoPlayer(playerIndex: Int) {
+        if (_uiState.value.isBoardLocked) return
         val restored = laneSessions[playerIndex].undo()
         if (restored) {
             updatePlayerState(playerIndex) {
                 it.copy(
                     canUndo = laneSessions[playerIndex].hasUndo(),
+                    canRedo = laneSessions[playerIndex].hasRedo(),
                     canvasRevision = it.canvasRevision + 1
                 )
             }
             viewModelScope.launch {
                 val art = _uiState.value.preparedLineArt ?: return@launch
-                val percent = laneSessions[playerIndex].computeCompletionPercent(art.interiorFillMask)
-                updatePlayerState(playerIndex) { it.copy(completionPercent = percent) }
+                val eval = laneSessions[playerIndex].evaluateCompletion(art)
+                updatePlayerState(playerIndex) { it.copy(completionPercent = eval.progressPercent) }
+            }
+        }
+    }
+
+    fun redoPlayer(playerIndex: Int) {
+        if (_uiState.value.isBoardLocked) return
+        val restored = laneSessions[playerIndex].redo()
+        if (restored) {
+            updatePlayerState(playerIndex) {
+                it.copy(
+                    canUndo = laneSessions[playerIndex].hasUndo(),
+                    canRedo = laneSessions[playerIndex].hasRedo(),
+                    canvasRevision = it.canvasRevision + 1
+                )
+            }
+            viewModelScope.launch {
+                evaluatePlayerProgress(playerIndex)
             }
         }
     }
 
     fun clearPlayerLane(playerIndex: Int) {
+        if (_uiState.value.isBoardLocked) return
         laneSessions[playerIndex].clearWithUndo()
         updatePlayerState(playerIndex) {
             it.copy(
                 canUndo = laneSessions[playerIndex].hasUndo(),
+                canRedo = laneSessions[playerIndex].hasRedo(),
                 completionPercent = 0,
                 finishRank = null,
                 canvasRevision = it.canvasRevision + 1
@@ -695,6 +1100,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     if (idx < count) {
                         resetPresets.copy(
                             canUndo = laneSessions[idx].hasUndo(),
+                            canRedo = laneSessions[idx].hasRedo(),
                             canvasRevision = ps.canvasRevision + 1
                         )
                     } else resetPresets
@@ -720,6 +1126,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     templateTitle = templateTitle,
                     playerIndex = playerIdx,
                     playerCount = state.playerCount,
+                    studentName = getPlayerDisplayName(playerIdx),
                     colorBitmapCopy = colorCopy,
                     outlineBitmap = art.outlineOverlay
                 )
@@ -753,14 +1160,18 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     override fun onCleared() {
         super.onCleared()
+        timerJob?.cancel()
         celebrationAudioManager.release()
         laneSessions.forEach { it.release() }
+        recycleShowcaseSnapshots()
         _uiState.value.preparedLineArt?.outlineOverlay?.let {
             if (!it.isRecycled) it.recycle()
         }
-    }
-
-    companion object {
-        private const val AUTO_COMPLETE_THRESHOLD_PERCENT = 85
+        _uiState.value.referencePreviewBitmap?.let {
+            if (!it.isRecycled) it.recycle()
+        }
+        _searchState.value.results.forEach { item ->
+            item.previewBitmap?.let { if (!it.isRecycled) it.recycle() }
+        }
     }
 }

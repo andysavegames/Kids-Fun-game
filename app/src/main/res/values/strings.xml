@@ -30,6 +30,7 @@
     <string name="tool_brush">Brush</string>
     <string name="tool_eraser">Eraser</string>
     <string name="tool_undo">Undo</string>
+    <string name="tool_redo">Redo</string>
     <string name="tool_clear">Clear</string>
     <string name="tool_custom_color">Custom Color</string>
     <string name="custom_picker_title">Custom Color — Player %1$d</string>
@@ -100,4 +101,26 @@
     <string name="celebration_single_subtitle">Congratulations! You did an amazing job coloring \"%1$s\"!</string>
     <string name="celebration_keep_coloring">Keep Coloring</string>
     <string name="celebration_new_round">Play New Round</string>
+    <string name="game_color_number_title">Color by Number &amp; Math</string>
+    <string name="game_color_number_desc">Match numbers 1–5 (Class 1–2) or quick sums like 2 + 3 (Class 3–5) to color every region.</string>
+    <string name="game_symmetry_title">Mirror / Symmetry Draw</string>
+    <string name="game_symmetry_desc">Draw on one side of a butterfly, mask, or robot and watch the other half mirror live!</string>
+    <string name="game_connect_dots_title">Connect Dots &amp; Color</string>
+    <string name="game_connect_dots_desc">Tap dots 1→2→3 or A→B→C to reveal a hidden animal or vehicle, then flood-fill it.</string>
+    <string name="game_speed_color_title">Speed Color Challenge</string>
+    <string name="game_speed_color_desc">Memorize the reference picture for 15 seconds (or keep it visible) and race to match colors!</string>
+    <string name="game_trace_shapes_title">Trace Shapes &amp; Letters</string>
+    <string name="game_trace_shapes_desc">Guided dotted outlines for geometric shapes, letters A–Z, and cartoon faces.</string>
+    <string name="game_sticker_collage_title">Sticker &amp; Stamp Collage</string>
+    <string name="game_sticker_collage_desc">Pick Jungle, Space, or Farm scenes and combine Rainbow drawing with tappable stamps.</string>
+    <string name="settings_group_appearance_title">Appearance</string>
+    <string name="settings_group_appearance_desc">Switch between Light Mode (Default), Midnight Dark Mode, or System Theme.</string>
+    <string name="settings_sound_pop_title">Tap-to-Fill Pop Sound</string>
+    <string name="settings_sound_pop_desc">Play a cheerful pop sound whenever students tap-to-fill, stamp, or connect dots.</string>
+    <string name="settings_group_timer_title">Classroom Timer</string>
+    <string name="settings_group_timer_desc">Auto-start countdown in multiplayer, set default duration, and crown the highest-progress winner.</string>
+    <string name="settings_timer_autostart_title">Auto-Start Timer in Multiplayer</string>
+    <string name="settings_timer_autostart_desc">Automatically starts the countdown when 2–4 students enter a game. Highest progress wins when time is up!</string>
+    <string name="settings_timer_default_title">Default Timer Duration</string>
+    <string name="settings_timer_default_desc">Choose how many minutes the classroom timer counts down by default (1 minute default).</string>
 </resources>

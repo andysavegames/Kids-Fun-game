@@ -69,12 +69,12 @@ private data class ConfettiPiece(
 @Composable
 fun WinnerCelebrationOverlay(
     winnerPlayerIndex: Int,
+    winnerDisplayName: String,
     isMultiplayer: Boolean,
     templateTitle: String,
     onKeepColoring: () -> Unit,
     onPlayNewRound: () -> Unit
 ) {
-    val winnerNumber = winnerPlayerIndex + 1
     val winnerAccent = PlayerLaneThemes[winnerPlayerIndex % PlayerLaneThemes.size].accent
 
     val confetti = remember {
@@ -192,9 +192,9 @@ fun WinnerCelebrationOverlay(
 
                 Text(
                     text = if (isMultiplayer) {
-                        stringResource(R.string.celebration_winner_title, winnerNumber)
+                        "Hurray! $winnerDisplayName Wins!"
                     } else {
-                        stringResource(R.string.celebration_single_title)
+                        "Hurray! $winnerDisplayName Finished!"
                     },
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.ExtraBold,
@@ -204,9 +204,9 @@ fun WinnerCelebrationOverlay(
 
                 Text(
                     text = if (isMultiplayer) {
-                        stringResource(R.string.celebration_winner_subtitle, winnerNumber, templateTitle)
+                        "Congratulations! $winnerDisplayName completed \"$templateTitle\" first!"
                     } else {
-                        stringResource(R.string.celebration_single_subtitle, templateTitle)
+                        "Congratulations! Amazing work on \"$templateTitle\"!"
                     },
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

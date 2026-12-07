@@ -240,7 +240,9 @@ fun GalleryScreen(
                                         .padding(6.dp)
                                 ) {
                                     Text(
-                                        text = stringResource(R.string.player_label, artwork.playerIndex + 1),
+                                        text = artwork.studentName.ifBlank {
+                                            stringResource(R.string.player_label, artwork.playerIndex + 1)
+                                        },
                                         style = MaterialTheme.typography.labelMedium,
                                         color = laneTheme.badgeText,
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -313,7 +315,9 @@ fun GalleryScreen(
                                 color = laneTheme.accent
                             ) {
                                 Text(
-                                    text = stringResource(R.string.player_label, art.playerIndex + 1),
+                                    text = art.studentName.ifBlank {
+                                        stringResource(R.string.player_label, art.playerIndex + 1)
+                                    },
                                     style = MaterialTheme.typography.labelLarge,
                                     color = laneTheme.badgeText,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)

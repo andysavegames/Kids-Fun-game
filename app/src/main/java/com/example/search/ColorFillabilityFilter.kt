@@ -7,21 +7,45 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Evaluates whether a downloaded web image is truly a blank, color-fillable
- * line-art drawing (predominantly white/blank regions + dark outline contours +
- * very low colorful/shaded noise), filtering out full-color photos and shaded art.
+ * Evaluates whether a downloaded web image is a high-quality, sharp, color-fillable
+ * black-and-white clip art / line-art drawing:
+ * - Enforces HD resolution thresholds (skipping low-resolution thumbnails/icons)
+ * - Rejects full-color photos and shaded artwork
+ * - Rejects blurry/muddy mid-gray scans so only crisp outlines pass
  */
 object ColorFillabilityFilter {
 
-    fun isColorFillable(source: Bitmap): Boolean {
-        if (source.width < 32 || source.height < 32) return false
+    const val MIN_DECLARED_LONG_SIDE_PX = 600
+    const val MIN_DECLARED_SHORT_SIDE_PX = 450
+    private const val MIN_PREVIEW_LONG_SIDE_PX = 260
+    private const val MIN_PREVIEW_SHORT_SIDE_PX = 180
 
-        // Downscale onto white background (handling transparent PNG line art cleanly)
-        val maxSide = 120
+    fun isColorFillable(source: Bitmap): Boolean = isHighQualityColorFillable(source)
+
+    fun isHighQualityColorFillable(
+        source: Bitmap,
+        declaredMaxSide: Int = 0,
+        declaredMinSide: Int = 0,
+        isVector: Boolean = false
+    ): Boolean {
+        // 1. Resolution quality gate: skip low-res rasters
+        if (!isVector && declaredMaxSide > 0 && declaredMinSide > 0) {
+            if (declaredMaxSide < MIN_DECLARED_LONG_SIDE_PX || declaredMinSide < MIN_DECLARED_SHORT_SIDE_PX) {
+                return false
+            }
+        }
+        val actualMax = max(source.width, source.height)
+        val actualMin = min(source.width, source.height)
+        if (actualMax < MIN_PREVIEW_LONG_SIDE_PX || actualMin < MIN_PREVIEW_SHORT_SIDE_PX) {
+            return false
+        }
+
+        // 2. Flatten onto crisp white background (handles transparent PNG clip art cleanly)
+        val maxSide = 140
         val scale = min(maxSide.toFloat() / source.width, maxSide.toFloat() / source.height)
             .coerceAtMost(1f)
-        val w = (source.width * scale).toInt().coerceAtLeast(16)
-        val h = (source.height * scale).toInt().coerceAtLeast(16)
+        val w = (source.width * scale).toInt().coerceAtLeast(24)
+        val h = (source.height * scale).toInt().coerceAtLeast(24)
 
         val flattened = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         try {
@@ -40,6 +64,7 @@ object ColorFillabilityFilter {
 
             var brightWhiteCount = 0
             var darkLineCount = 0
+            var midGrayCount = 0
             var colorfulCount = 0
 
             for (c in pixels) {
@@ -55,17 +80,20 @@ object ColorFillabilityFilter {
                     lum >= 210 && chroma <= 36 -> brightWhiteCount++
                     lum <= 135 && chroma <= 58 -> darkLineCount++
                     chroma >= 62 && lum in 25..235 -> colorfulCount++
+                    lum in 140..205 && chroma <= 42 -> midGrayCount++
                 }
             }
 
             val whiteRatio = brightWhiteCount.toFloat() / total
             val darkRatio = darkLineCount.toFloat() / total
             val colorfulRatio = colorfulCount.toFloat() / total
+            val midGrayRatio = midGrayCount.toFloat() / total
 
-            // Must be mostly blank white paper, contain real black outlines, and almost zero color fill
+            // Must be crisp blank white paper, distinct dark outlines, minimal color fill, and low gray blur haze
             return whiteRatio >= 0.54f &&
                 darkRatio in 0.012f..0.42f &&
-                colorfulRatio <= 0.075f
+                colorfulRatio <= 0.075f &&
+                midGrayRatio <= 0.22f
         } finally {
             if (!flattened.isRecycled) flattened.recycle()
         }

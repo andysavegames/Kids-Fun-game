@@ -6,6 +6,7 @@ import com.example.ui.theme.DefaultFivePresets
 enum class DrawingTool {
     FILL,
     BRUSH,
+    RAINBOW_BRUSH,
     ERASER
 }
 
@@ -29,6 +30,7 @@ data class FillTheColorPlayerState(
     val activeColor: Color = DefaultFivePresets[0],
     val brushSize: BrushSize = BrushSize.MEDIUM,
     val canUndo: Boolean = false,
+    val canRedo: Boolean = false,
     val canvasRevision: Int = 0,
     val isFilling: Boolean = false,
     val completionPercent: Int = 0,

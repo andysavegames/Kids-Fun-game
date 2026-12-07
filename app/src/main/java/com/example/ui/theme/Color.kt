@@ -25,20 +25,42 @@ val SlateMuted = Color(0xFF64748B)
 val DividerSand = Color(0xFFD6CEC2)
 val CoralDanger = Color(0xFFDC2626)
 
+// Midnight Classroom Dark Studio Palette
+val DarkStudioBg = Color(0xFF0F172A)
+val DarkStudioSurface = Color(0xFF1E293B)
+val DarkStudioSurfaceLow = Color(0xFF162032)
+val DarkStudioSurfaceHigh = Color(0xFF283548)
+val DarkStudioOutline = Color(0xFF334155)
+val DarkStudioOnSurface = Color(0xFFF1F5F9)
+val DarkStudioOnSurfaceMuted = Color(0xFF94A3B8)
+val DarkCobaltPrimary = Color(0xFF60A5FA)
+val DarkCobaltContainer = Color(0xFF1E3A5F)
+val DarkOnCobaltContainer = Color(0xFFDBEAFE)
+val DarkTangerineSecondary = Color(0xFFFB923C)
+val DarkTangerineContainer = Color(0xFF5A2D12)
+val DarkOnTangerineContainer = Color(0xFFFFEDD5)
+val DarkEmeraldTertiary = Color(0xFF34D399)
+val DarkEmeraldContainer = Color(0xFF134E3A)
+val DarkOnEmeraldContainer = Color(0xFFD1FAE5)
+
 // Distinct Player Lane Identity Accents (up to 4 vertical smart-board lanes)
 data class PlayerLaneTheme(
     val index: Int,
     val accent: Color,
     val softTint: Color,
+    val darkSoftTint: Color,
     val badgeText: Color,
     val borderColor: Color
-)
+) {
+    fun surfaceTint(isDark: Boolean): Color = if (isDark) darkSoftTint else softTint
+}
 
 val PlayerLaneThemes = listOf(
     PlayerLaneTheme(
         index = 0,
         accent = Color(0xFFEF4444),
         softTint = Color(0xFFFEF2F2),
+        darkSoftTint = Color(0xFF3B1A1E),
         badgeText = Color(0xFFFFFFFF),
         borderColor = Color(0xFFFCA5A5)
     ),
@@ -46,6 +68,7 @@ val PlayerLaneThemes = listOf(
         index = 1,
         accent = Color(0xFF2563EB),
         softTint = Color(0xFFEFF6FF),
+        darkSoftTint = Color(0xFF172848),
         badgeText = Color(0xFFFFFFFF),
         borderColor = Color(0xFF93C5FD)
     ),
@@ -53,6 +76,7 @@ val PlayerLaneThemes = listOf(
         index = 2,
         accent = Color(0xFF10B981),
         softTint = Color(0xFFECFDF5),
+        darkSoftTint = Color(0xFF13362C),
         badgeText = Color(0xFFFFFFFF),
         borderColor = Color(0xFF6EE7B7)
     ),
@@ -60,6 +84,7 @@ val PlayerLaneThemes = listOf(
         index = 3,
         accent = Color(0xFFF59E0B),
         softTint = Color(0xFFFFFBEB),
+        darkSoftTint = Color(0xFF3A2E14),
         badgeText = Color(0xFF1E293B),
         borderColor = Color(0xFFFCD34D)
     )

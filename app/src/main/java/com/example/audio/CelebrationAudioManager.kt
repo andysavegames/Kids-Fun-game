@@ -62,29 +62,64 @@ class CelebrationAudioManager(
     }
 
     fun playWinnerCelebration(
-        winnerPlayerNumber: Int,
+        winnerDisplayName: String,
         isMultiplayer: Boolean,
         settings: SoundSettings
     ) {
         val spokenText = if (isMultiplayer) {
-            "Hurray! Congratulations! Player $winnerPlayerNumber wins!"
+            "Hurray! Congratulations! $winnerDisplayName wins!"
         } else {
-            "Hurray! Congratulations! You completed the drawing!"
+            "Hurray! Congratulations! $winnerDisplayName completed the drawing!"
         }
         playCelebration(spokenText, settings, isMainWinner = true)
     }
 
     fun playRunnerUpCelebration(
-        playerNumber: Int,
+        playerDisplayName: String,
         settings: SoundSettings
     ) {
-        val spokenText = "Great job, Player $playerNumber!"
+        val spokenText = "Great job, $playerDisplayName!"
         playCelebration(spokenText, settings, isMainWinner = false)
+    }
+
+    fun playTimeUpShowcaseCelebration(settings: SoundSettings) {
+        playCelebration("Time is up! Great job everyone! Look at all your amazing artworks!", settings, isMainWinner = true)
+    }
+
+    fun playTimerProgressWinnerCelebration(
+        winnerNames: List<String>,
+        topPercent: Int,
+        settings: SoundSettings
+    ) {
+        if (winnerNames.isEmpty() || topPercent <= 0) {
+            playTimeUpShowcaseCelebration(settings)
+            return
+        }
+        val spokenText = if (winnerNames.size == 1) {
+            "Time is up! Hurray! Congratulations! ${winnerNames.first()} wins with $topPercent percent!"
+        } else {
+            "Time is up! Hurray! It's a tie between ${winnerNames.joinToString(" and ")} with $topPercent percent!"
+        }
+        playCelebration(spokenText, settings, isMainWinner = true)
     }
 
     fun previewCelebration(settings: SoundSettings) {
         val spokenText = "Hurray! Congratulations! Player 1 wins!"
         playCelebration(spokenText, settings, isMainWinner = true)
+    }
+
+    fun playTapPopSound(settings: SoundSettings) {
+        if (!settings.tapPopSoundEnabled) return
+        scope.launch(Dispatchers.Default) {
+            playPcmBlocking(synthesizeBubblePop())
+        }
+    }
+
+    fun playGentleNudgeSound(settings: SoundSettings) {
+        if (!settings.tapPopSoundEnabled) return
+        scope.launch(Dispatchers.Default) {
+            playPcmBlocking(synthesizeGentleBoop())
+        }
     }
 
     private fun playCelebration(
@@ -250,6 +285,34 @@ class CelebrationAudioManager(
         val buf = DoubleArray(totalSamples)
         addTone(buf, freq = 659.25, startSec = 0.0, durSec = 0.22, amp = 0.38, richHarmonics = false)
         addTone(buf, freq = 880.00, startSec = 0.14, durSec = 0.42, amp = 0.42, richHarmonics = false)
+        return normalizeToPcm16(buf)
+    }
+
+    private fun synthesizeBubblePop(): ShortArray {
+        val totalSamples = (SAMPLE_RATE * 0.11).toInt()
+        val buf = DoubleArray(totalSamples)
+        var phase = 0.0
+        for (i in 0 until totalSamples) {
+            val p = i.toDouble() / totalSamples
+            val freq = 420.0 + 480.0 * p
+            val env = sin(PI * p) * exp(-4.0 * p)
+            phase += 2.0 * PI * freq / SAMPLE_RATE
+            buf[i] = sin(phase) * env * 0.42
+        }
+        return normalizeToPcm16(buf)
+    }
+
+    private fun synthesizeGentleBoop(): ShortArray {
+        val totalSamples = (SAMPLE_RATE * 0.14).toInt()
+        val buf = DoubleArray(totalSamples)
+        var phase = 0.0
+        for (i in 0 until totalSamples) {
+            val p = i.toDouble() / totalSamples
+            val freq = 260.0 - 70.0 * p
+            val env = sin(PI * p) * exp(-3.5 * p)
+            phase += 2.0 * PI * freq / SAMPLE_RATE
+            buf[i] = sin(phase) * env * 0.35
+        }
         return normalizeToPcm16(buf)
     }
 

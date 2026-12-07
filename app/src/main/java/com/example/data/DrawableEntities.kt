@@ -21,5 +21,6 @@ data class SavedArtworkEntity(
     val playerIndex: Int,
     val playerCount: Int,
     val imageFilePath: String,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val studentName: String = ""
 )

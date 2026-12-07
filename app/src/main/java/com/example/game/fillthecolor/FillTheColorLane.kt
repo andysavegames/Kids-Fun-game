@@ -25,7 +25,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoFixNormal
 import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -33,18 +36,24 @@ import androidx.compose.material.icons.rounded.ColorLens
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.FormatColorFill
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -66,6 +75,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.engine.PreparedLineArt
 import com.example.ui.components.contrastLabelColor
+import com.example.ui.theme.LocalIsDarkStudio
 import com.example.ui.theme.PlayerLaneTheme
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -87,6 +97,7 @@ fun FillTheColorLane(
     preparedLineArt: PreparedLineArt?,
     templateKey: String,
     isLoadingTemplate: Boolean,
+    isBoardLocked: Boolean = false,
     onSelectTool: (DrawingTool) -> Unit,
     onSelectPreset: (Int) -> Unit,
     onOpenCustomColorPicker: () -> Unit,
@@ -95,6 +106,7 @@ fun FillTheColorLane(
     onDrawSegment: (Float, Float, Float, Float) -> Unit,
     onEndStroke: () -> Unit,
     onUndo: () -> Unit,
+    onRedo: () -> Unit,
     onClearLane: () -> Unit,
     onMarkDone: () -> Unit,
     modifier: Modifier = Modifier
@@ -132,6 +144,7 @@ fun FillTheColorLane(
                         preparedLineArt = preparedLineArt,
                         templateKey = templateKey,
                         isLoadingTemplate = isLoadingTemplate,
+                        isBoardLocked = isBoardLocked,
                         onTapFill = onTapFill,
                         onBeginStroke = onBeginStroke,
                         onDrawSegment = onDrawSegment,
@@ -151,6 +164,7 @@ fun FillTheColorLane(
                     onSelectPreset = onSelectPreset,
                     onOpenCustomColorPicker = onOpenCustomColorPicker,
                     onUndo = onUndo,
+                    onRedo = onRedo,
                     onClearLane = onClearLane,
                     onMarkDone = onMarkDone,
                     modifier = Modifier
@@ -182,6 +196,7 @@ fun FillTheColorLane(
                     preparedLineArt = preparedLineArt,
                     templateKey = templateKey,
                     isLoadingTemplate = isLoadingTemplate,
+                    isBoardLocked = isBoardLocked,
                     onTapFill = onTapFill,
                     onBeginStroke = onBeginStroke,
                     onDrawSegment = onDrawSegment,
@@ -201,6 +216,7 @@ fun FillTheColorLane(
                 onSelectPreset = onSelectPreset,
                 onOpenCustomColorPicker = onOpenCustomColorPicker,
                 onUndo = onUndo,
+                onRedo = onRedo,
                 onClearLane = onClearLane,
                 onMarkDone = onMarkDone
             )
@@ -217,6 +233,7 @@ private fun DrawingCanvasArea(
     preparedLineArt: PreparedLineArt?,
     templateKey: String,
     isLoadingTemplate: Boolean,
+    isBoardLocked: Boolean,
     onTapFill: (Float, Float) -> Unit,
     onBeginStroke: () -> Unit,
     onDrawSegment: (Float, Float, Float, Float) -> Unit,
@@ -224,17 +241,29 @@ private fun DrawingCanvasArea(
     modifier: Modifier = Modifier
 ) {
     val currentTool by rememberUpdatedState(playerState.tool)
+    val currentLocked by rememberUpdatedState(isBoardLocked)
     val currentTapFill by rememberUpdatedState(onTapFill)
     val currentBeginStroke by rememberUpdatedState(onBeginStroke)
     val currentDrawSegment by rememberUpdatedState(onDrawSegment)
     val currentEndStroke by rememberUpdatedState(onEndStroke)
     val currentArt by rememberUpdatedState(preparedLineArt)
 
+    var zoomScale by remember(templateKey) { mutableFloatStateOf(1.0f) }
+    var panOffset by remember(templateKey) { mutableStateOf(Offset.Zero) }
+    val currentZoom by rememberUpdatedState(zoomScale)
+    val currentPan by rememberUpdatedState(panOffset)
+
+    LaunchedEffect(zoomScale) {
+        if (zoomScale <= 1.01f) {
+            panOffset = Offset.Zero
+        }
+    }
+
     val bitmapPaint = remember {
         Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     }
 
-    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.clipToBounds(), contentAlignment = Alignment.Center) {
         if (isLoadingTemplate || preparedLineArt == null) {
             CircularProgressIndicator(
                 color = laneTheme.accent,
@@ -246,17 +275,75 @@ private fun DrawingCanvasArea(
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
+                    .clipToBounds()
                     .testTag("player_canvas_$playerIndex")
                     .pointerInput(playerIndex, templateKey) {
                         awaitPointerEventScope {
                             val activePointers = mutableMapOf<PointerId, Offset>()
+                            var isTwoFingerPanning = false
+                            var lastTwoFingerCentroid: Offset? = null
+
                             while (true) {
                                 val event = awaitPointerEvent()
+                                if (currentLocked) continue
                                 val art = currentArt ?: continue
-                                val dstRect = computeFittedRect(
+
+                                val pressedChanges = event.changes.filter { it.pressed }
+
+                                // Two-finger pan mode (never triggers accidental fills or brush strokes!)
+                                if (pressedChanges.size >= 2) {
+                                    if (!isTwoFingerPanning && activePointers.isNotEmpty()) {
+                                        activePointers.clear()
+                                        currentEndStroke()
+                                    }
+                                    isTwoFingerPanning = true
+                                    var sumX = 0f
+                                    var sumY = 0f
+                                    for (c in pressedChanges) {
+                                        sumX += c.position.x
+                                        sumY += c.position.y
+                                        c.consume()
+                                    }
+                                    val centroid = Offset(sumX / pressedChanges.size, sumY / pressedChanges.size)
+                                    val prevCentroid = lastTwoFingerCentroid
+                                    if (prevCentroid != null && currentZoom > 1.0f) {
+                                        val delta = centroid - prevCentroid
+                                        val nextPan = clampPanOffset(
+                                            candidate = currentPan + delta,
+                                            containerSize = size,
+                                            bitmapWidth = art.width,
+                                            bitmapHeight = art.height,
+                                            zoomScale = currentZoom
+                                        )
+                                        panOffset = nextPan
+                                    }
+                                    lastTwoFingerCentroid = centroid
+                                    continue
+                                }
+
+                                // Reset two-finger pan latch once all fingers lift
+                                if (pressedChanges.isEmpty()) {
+                                    isTwoFingerPanning = false
+                                    lastTwoFingerCentroid = null
+                                    if (activePointers.isNotEmpty()) {
+                                        activePointers.clear()
+                                        currentEndStroke()
+                                    }
+                                    continue
+                                }
+
+                                // Ignore leftover single finger release right after a two-finger pan
+                                if (isTwoFingerPanning) {
+                                    event.changes.forEach { it.consume() }
+                                    continue
+                                }
+
+                                val dstRect = computeTransformedRect(
                                     containerSize = size,
                                     bitmapWidth = art.width,
-                                    bitmapHeight = art.height
+                                    bitmapHeight = art.height,
+                                    zoomScale = currentZoom,
+                                    panOffset = currentPan
                                 )
                                 if (dstRect.width() <= 0 || dstRect.height() <= 0) continue
 
@@ -300,10 +387,12 @@ private fun DrawingCanvasArea(
             ) {
                 @Suppress("UNUSED_VARIABLE")
                 val revTrigger = revision
-                val dstRect = computeFittedRect(
+                val dstRect = computeTransformedRect(
                     containerSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
                     bitmapWidth = preparedLineArt.width,
-                    bitmapHeight = preparedLineArt.height
+                    bitmapHeight = preparedLineArt.height,
+                    zoomScale = zoomScale,
+                    panOffset = panOffset
                 )
                 val colorBmp = laneSession.getBitmapForDisplay()
                 val outlineBmp = preparedLineArt.outlineOverlay
@@ -317,44 +406,168 @@ private fun DrawingCanvasArea(
                 }
             }
 
-            // Finish Rank Badge (Gold Trophy for 1st Winner, Silver/Bronze for runner-ups)
-            playerState.finishRank?.let { rank ->
-                val badgeBg = when (rank) {
-                    1 -> Color(0xFFF59E0B)
-                    2 -> Color(0xFF64748B)
-                    else -> Color(0xFF0EA5E9)
-                }
-                val badgeText = when (rank) {
-                    1 -> "1st Winner!"
-                    2 -> "2nd Done"
-                    3 -> "3rd Done"
-                    else -> "${rank}th Done"
-                }
+            // Floating + / 1x / - Zoom Control Pill (Top-Left of Canvas)
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = badgeBg,
-                    shadowElevation = 4.dp,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(8.dp)
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                    shadowElevation = 3.dp,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        modifier = Modifier.padding(horizontal = 3.dp, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.EmojiEvents,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(16.dp)
-                        )
+                        val canZoomOut = zoomScale > MIN_ZOOM_SCALE + 0.01f
+                        val canZoomIn = zoomScale < MAX_ZOOM_SCALE - 0.01f
+
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (canZoomOut) MaterialTheme.colorScheme.primaryContainer
+                                    else Color.Transparent
+                                )
+                                .clickable(enabled = canZoomOut && !isBoardLocked) {
+                                    val next = (zoomScale - ZOOM_STEP).coerceAtLeast(MIN_ZOOM_SCALE)
+                                    zoomScale = next
+                                    if (next <= MIN_ZOOM_SCALE + 0.01f) panOffset = Offset.Zero
+                                }
+                                .testTag("lane_${playerIndex}_zoom_out"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Remove,
+                                contentDescription = "Zoom Out",
+                                tint = if (canZoomOut) MaterialTheme.colorScheme.onPrimaryContainer
+                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                                modifier = Modifier.size(17.dp)
+                            )
+                        }
+
                         Text(
-                            text = badgeText,
+                            text = if (zoomScale == 1f) "1x" else String.format("%.1fx", zoomScale),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.ExtraBold,
-                            color = Color.White
+                            color = if (zoomScale > 1.01f) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable(enabled = zoomScale > 1.01f && !isBoardLocked) {
+                                    zoomScale = MIN_ZOOM_SCALE
+                                    panOffset = Offset.Zero
+                                }
+                                .padding(horizontal = 5.dp, vertical = 3.dp)
+                                .testTag("lane_${playerIndex}_zoom_reset")
                         )
+
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (canZoomIn) MaterialTheme.colorScheme.primaryContainer
+                                    else Color.Transparent
+                                )
+                                .clickable(enabled = canZoomIn && !isBoardLocked) {
+                                    zoomScale = (zoomScale + ZOOM_STEP).coerceAtMost(MAX_ZOOM_SCALE)
+                                }
+                                .testTag("lane_${playerIndex}_zoom_in"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Add,
+                                contentDescription = "Zoom In",
+                                tint = if (canZoomIn) MaterialTheme.colorScheme.onPrimaryContainer
+                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                                modifier = Modifier.size(17.dp)
+                            )
+                        }
+                    }
+                }
+
+                if (zoomScale > 1.05f) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.92f)
+                    ) {
+                        Text(
+                            text = "2-finger move",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+
+            // Live Progress Badge + Finish Rank Badge (Top-Right of Canvas)
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                    shadowElevation = 2.dp,
+                    border = BorderStroke(1.dp, laneTheme.accent.copy(alpha = 0.45f)),
+                    modifier = Modifier.testTag("lane_${playerIndex}_progress_badge")
+                ) {
+                    Text(
+                        text = "${playerState.completionPercent}%",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = laneTheme.accent,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+
+                playerState.finishRank?.let { rank ->
+                    val badgeBg = when (rank) {
+                        1 -> Color(0xFFF59E0B)
+                        2 -> Color(0xFF64748B)
+                        else -> Color(0xFF0EA5E9)
+                    }
+                    val badgeText = when (rank) {
+                        1 -> "1st Winner!"
+                        2 -> "2nd Done"
+                        3 -> "3rd Done"
+                        else -> "${rank}th Done"
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = badgeBg,
+                        shadowElevation = 4.dp
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.EmojiEvents,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Text(
+                                text = badgeText,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = Color.White
+                            )
+                        }
                     }
                 }
             }
@@ -371,6 +584,7 @@ private fun SinglePlayerSideDock(
     onSelectPreset: (Int) -> Unit,
     onOpenCustomColorPicker: () -> Unit,
     onUndo: () -> Unit,
+    onRedo: () -> Unit,
     onClearLane: () -> Unit,
     onMarkDone: () -> Unit,
     modifier: Modifier = Modifier
@@ -425,6 +639,15 @@ private fun SinglePlayerSideDock(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     LabeledToolButton(
+                        icon = Icons.Rounded.AutoAwesome,
+                        label = "Rainbow",
+                        isSelected = playerState.tool == DrawingTool.RAINBOW_BRUSH,
+                        accent = Color(0xFF9333EA),
+                        testTag = "lane_${playerIndex}_tool_rainbow",
+                        onClick = { onSelectTool(DrawingTool.RAINBOW_BRUSH) },
+                        modifier = Modifier.weight(1f)
+                    )
+                    LabeledToolButton(
                         icon = Icons.Rounded.AutoFixNormal,
                         label = stringResource(R.string.tool_eraser),
                         isSelected = playerState.tool == DrawingTool.ERASER,
@@ -433,23 +656,38 @@ private fun SinglePlayerSideDock(
                         onClick = { onSelectTool(DrawingTool.ERASER) },
                         modifier = Modifier.weight(1f)
                     )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     ActionIconButton(
                         icon = Icons.AutoMirrored.Rounded.Undo,
                         contentDesc = stringResource(R.string.tool_undo),
                         enabled = playerState.canUndo,
-                        heightDp = 50.dp,
+                        heightDp = 44.dp,
                         testTag = "lane_${playerIndex}_undo",
                         onClick = onUndo,
-                        modifier = Modifier.weight(0.5f)
+                        modifier = Modifier.weight(1f)
+                    )
+                    ActionIconButton(
+                        icon = Icons.AutoMirrored.Rounded.Redo,
+                        contentDesc = stringResource(R.string.tool_redo),
+                        enabled = playerState.canRedo,
+                        heightDp = 44.dp,
+                        testTag = "lane_${playerIndex}_redo",
+                        onClick = onRedo,
+                        modifier = Modifier.weight(1f)
                     )
                     ActionIconButton(
                         icon = Icons.Rounded.DeleteOutline,
                         contentDesc = stringResource(R.string.tool_clear),
                         enabled = true,
-                        heightDp = 50.dp,
+                        heightDp = 44.dp,
                         testTag = "lane_${playerIndex}_clear",
                         onClick = onClearLane,
-                        modifier = Modifier.weight(0.5f)
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
@@ -615,27 +853,29 @@ private fun MultiplayerBottomDock(
     onSelectPreset: (Int) -> Unit,
     onOpenCustomColorPicker: () -> Unit,
     onUndo: () -> Unit,
+    onRedo: () -> Unit,
     onClearLane: () -> Unit,
     onMarkDone: () -> Unit
 ) {
+    val isDark = LocalIsDarkStudio.current
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .background(laneTheme.softTint)
-            .padding(horizontal = 6.dp, vertical = 6.dp)
+            .background(laneTheme.surfaceTint(isDark))
+            .padding(horizontal = 5.dp, vertical = 5.dp)
     ) {
         val isCompactLane = maxWidth < 260.dp
-        val toolHeight = if (isCompactLane) 40.dp else 46.dp
-        val swatchSize = if (isCompactLane) 32.dp else 42.dp
+        val toolHeight = if (isCompactLane) 38.dp else 44.dp
+        val swatchSize = if (isCompactLane) 30.dp else 40.dp
 
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            // Row 1: Fill, Brush (S/M/L), Eraser, Undo, Clear
+            // Row 1: Fill, Brush (S/M/L), Rainbow Brush, Eraser, Undo, Clear, Done
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 ToolToggleButton(
@@ -661,6 +901,17 @@ private fun MultiplayerBottomDock(
                     modifier = Modifier.weight(1f)
                 )
                 ToolToggleButton(
+                    icon = Icons.Rounded.AutoAwesome,
+                    contentDesc = "Rainbow Brush",
+                    isSelected = playerState.tool == DrawingTool.RAINBOW_BRUSH,
+                    accent = Color(0xFF9333EA),
+                    badge = null,
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_tool_rainbow",
+                    onClick = { onSelectTool(DrawingTool.RAINBOW_BRUSH) },
+                    modifier = Modifier.weight(1f)
+                )
+                ToolToggleButton(
                     icon = Icons.Rounded.AutoFixNormal,
                     contentDesc = stringResource(R.string.tool_eraser),
                     isSelected = playerState.tool == DrawingTool.ERASER,
@@ -678,6 +929,15 @@ private fun MultiplayerBottomDock(
                     heightDp = toolHeight,
                     testTag = "lane_${playerIndex}_undo",
                     onClick = onUndo,
+                    modifier = Modifier.weight(1f)
+                )
+                ActionIconButton(
+                    icon = Icons.AutoMirrored.Rounded.Redo,
+                    contentDesc = stringResource(R.string.tool_redo),
+                    enabled = playerState.canRedo,
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_redo",
+                    onClick = onRedo,
                     modifier = Modifier.weight(1f)
                 )
                 ActionIconButton(
@@ -1002,18 +1262,53 @@ private fun ActionIconButton(
     }
 }
 
-private fun computeFittedRect(containerSize: IntSize, bitmapWidth: Int, bitmapHeight: Int): Rect {
-    if (containerSize.width <= 0 || containerSize.height <= 0 || bitmapWidth <= 0 || bitmapHeight <= 0) {
-        return Rect(0, 0, 0, 0)
+private const val MIN_ZOOM_SCALE = 1.0f
+private const val MAX_ZOOM_SCALE = 3.5f
+private const val ZOOM_STEP = 0.5f
+
+private fun clampPanOffset(
+    candidate: Offset,
+    containerSize: IntSize,
+    bitmapWidth: Int,
+    bitmapHeight: Int,
+    zoomScale: Float
+): Offset {
+    if (zoomScale <= 1.01f || containerSize.width <= 0 || containerSize.height <= 0 || bitmapWidth <= 0 || bitmapHeight <= 0) {
+        return Offset.Zero
     }
-    val scale = min(
+    val baseScale = min(
         containerSize.width.toFloat() / bitmapWidth.toFloat(),
         containerSize.height.toFloat() / bitmapHeight.toFloat()
     )
-    val dstW = (bitmapWidth * scale).roundToInt()
-    val dstH = (bitmapHeight * scale).roundToInt()
-    val left = (containerSize.width - dstW) / 2
-    val top = (containerSize.height - dstH) / 2
+    val scaledW = bitmapWidth * baseScale * zoomScale
+    val scaledH = bitmapHeight * baseScale * zoomScale
+    val maxPanX = ((scaledW - containerSize.width) / 2f).coerceAtLeast(scaledW * 0.15f)
+    val maxPanY = ((scaledH - containerSize.height) / 2f).coerceAtLeast(scaledH * 0.15f)
+    return Offset(
+        x = candidate.x.coerceIn(-maxPanX, maxPanX),
+        y = candidate.y.coerceIn(-maxPanY, maxPanY)
+    )
+}
+
+private fun computeTransformedRect(
+    containerSize: IntSize,
+    bitmapWidth: Int,
+    bitmapHeight: Int,
+    zoomScale: Float,
+    panOffset: Offset
+): Rect {
+    if (containerSize.width <= 0 || containerSize.height <= 0 || bitmapWidth <= 0 || bitmapHeight <= 0) {
+        return Rect(0, 0, 0, 0)
+    }
+    val baseScale = min(
+        containerSize.width.toFloat() / bitmapWidth.toFloat(),
+        containerSize.height.toFloat() / bitmapHeight.toFloat()
+    )
+    val clampedPan = clampPanOffset(panOffset, containerSize, bitmapWidth, bitmapHeight, zoomScale)
+    val dstW = (bitmapWidth * baseScale * zoomScale).roundToInt()
+    val dstH = (bitmapHeight * baseScale * zoomScale).roundToInt()
+    val left = ((containerSize.width - dstW) / 2f + clampedPan.x).roundToInt()
+    val top = ((containerSize.height - dstH) / 2f + clampedPan.y).roundToInt()
     return Rect(left, top, left + dstW, top + dstH)
 }
 

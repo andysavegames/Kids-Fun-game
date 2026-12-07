@@ -29,14 +29,19 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.ImageSearch
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.SettingsBrightness
 import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -68,6 +73,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import com.example.R
+import com.example.settings.AppThemeMode
 import com.example.settings.CelebrationSoundStyle
 import com.example.settings.SoundSettings
 import com.example.update.GitHubUpdateManager
@@ -75,7 +81,9 @@ import com.example.update.UpdateUiState
 import java.util.Locale
 
 private enum class SettingsGroup {
+    APPEARANCE,
     SOUND_AND_CELEBRATION,
+    CLASSROOM_TIMER,
     APP_UPDATES,
     SEARCH_SOURCES,
     ABOUT
@@ -83,7 +91,7 @@ private enum class SettingsGroup {
 
 /**
  * Grouped Settings Screen:
- * - Initially displays clickable Settings Groups (Sound & Celebrations, App Updates, Search & Sources, About).
+ * - Initially displays clickable Settings Groups (Appearance, Sound & Celebrations, Classroom Timer, App Updates, Search & Sources, About).
  * - Clicking one group opens ONLY that group's related options for a clean, distraction-free classroom UI.
  */
 @Composable
@@ -91,11 +99,15 @@ fun SettingsScreen(
     updateState: UpdateUiState,
     soundSettings: SoundSettings,
     isPixabayConfigured: Boolean,
+    onSetThemeMode: (AppThemeMode) -> Unit,
     onSetHurraySoundEnabled: (Boolean) -> Unit,
     onSetWinnerVoiceEnabled: (Boolean) -> Unit,
     onSetAutoCompleteEnabled: (Boolean) -> Unit,
+    onSetTapPopSoundEnabled: (Boolean) -> Unit,
     onSetCelebrationSoundStyle: (CelebrationSoundStyle) -> Unit,
     onPreviewCelebrationSound: () -> Unit,
+    onSetAutoStartMultiplayerTimer: (Boolean) -> Unit,
+    onSetDefaultTimerMinutes: (Int) -> Unit,
     onCheckForUpdate: () -> Unit,
     onDownloadUpdate: () -> Unit,
     onNavigateBack: () -> Unit
@@ -148,7 +160,9 @@ fun SettingsScreen(
                 Text(
                     text = when (activeGroup) {
                         null -> stringResource(R.string.settings_title)
+                        SettingsGroup.APPEARANCE -> stringResource(R.string.settings_group_appearance_title)
                         SettingsGroup.SOUND_AND_CELEBRATION -> stringResource(R.string.settings_group_sound_title)
+                        SettingsGroup.CLASSROOM_TIMER -> stringResource(R.string.settings_group_timer_title)
                         SettingsGroup.APP_UPDATES -> stringResource(R.string.settings_group_updates_title)
                         SettingsGroup.SEARCH_SOURCES -> stringResource(R.string.settings_group_search_title)
                         SettingsGroup.ABOUT -> stringResource(R.string.settings_group_about_title)
@@ -159,7 +173,9 @@ fun SettingsScreen(
                 Text(
                     text = when (activeGroup) {
                         null -> stringResource(R.string.settings_subtitle)
+                        SettingsGroup.APPEARANCE -> stringResource(R.string.settings_group_appearance_desc)
                         SettingsGroup.SOUND_AND_CELEBRATION -> stringResource(R.string.settings_group_sound_desc)
+                        SettingsGroup.CLASSROOM_TIMER -> stringResource(R.string.settings_group_timer_desc)
                         SettingsGroup.APP_UPDATES -> stringResource(R.string.settings_group_updates_desc)
                         SettingsGroup.SEARCH_SOURCES -> stringResource(R.string.settings_group_search_desc)
                         SettingsGroup.ABOUT -> stringResource(R.string.settings_group_about_desc)
@@ -185,19 +201,37 @@ fun SettingsScreen(
 
         when (activeGroup) {
             null -> {
-                // Grouped Menu: 2x2 Landscape Cards (click one group -> shows ONLY that group's options)
+                // Grouped Menu: Balanced 3x2 Landscape Cards
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
+                        SettingsGroupCard(
+                            title = stringResource(R.string.settings_group_appearance_title),
+                            description = stringResource(R.string.settings_group_appearance_desc),
+                            statusBadge = soundSettings.themeMode.displayName,
+                            icon = when (soundSettings.themeMode) {
+                                AppThemeMode.LIGHT -> Icons.Rounded.LightMode
+                                AppThemeMode.DARK -> Icons.Rounded.DarkMode
+                                AppThemeMode.SYSTEM -> Icons.Rounded.SettingsBrightness
+                            },
+                            accent = Color(0xFF9333EA),
+                            softBg = Color(0xFFF3E8FF),
+                            testTag = "settings_group_appearance",
+                            onClick = { activeGroup = SettingsGroup.APPEARANCE },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        )
+
                         SettingsGroupCard(
                             title = stringResource(R.string.settings_group_sound_title),
                             description = stringResource(R.string.settings_group_sound_desc),
@@ -217,6 +251,31 @@ fun SettingsScreen(
                         )
 
                         SettingsGroupCard(
+                            title = stringResource(R.string.settings_group_timer_title),
+                            description = stringResource(R.string.settings_group_timer_desc),
+                            statusBadge = if (soundSettings.autoStartMultiplayerTimer) {
+                                "Auto • ${soundSettings.defaultTimerMinutes} min"
+                            } else {
+                                "Manual • ${soundSettings.defaultTimerMinutes} min"
+                            },
+                            icon = Icons.Rounded.Timer,
+                            accent = Color(0xFFD97706),
+                            softBg = Color(0xFFFEF3C7),
+                            testTag = "settings_group_timer",
+                            onClick = { activeGroup = SettingsGroup.CLASSROOM_TIMER },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        SettingsGroupCard(
                             title = stringResource(R.string.settings_group_updates_title),
                             description = stringResource(R.string.settings_group_updates_desc),
                             statusBadge = "Installed v${BuildConfig.VERSION_NAME}",
@@ -229,18 +288,11 @@ fun SettingsScreen(
                                 .weight(1f)
                                 .fillMaxHeight()
                         )
-                    }
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
                         SettingsGroupCard(
                             title = stringResource(R.string.settings_group_search_title),
                             description = stringResource(R.string.settings_group_search_desc),
-                            statusBadge = if (isPixabayConfigured) "2 Sources Active" else "Wikimedia Active",
+                            statusBadge = "HD Clip Art Active",
                             icon = Icons.Rounded.ImageSearch,
                             accent = MaterialTheme.colorScheme.secondary,
                             softBg = MaterialTheme.colorScheme.secondaryContainer,
@@ -268,14 +320,37 @@ fun SettingsScreen(
                 }
             }
 
+            SettingsGroup.APPEARANCE -> {
+                AppearanceGroupContent(
+                    selectedMode = soundSettings.themeMode,
+                    onSelectMode = onSetThemeMode,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                )
+            }
+
             SettingsGroup.SOUND_AND_CELEBRATION -> {
                 SoundAndCelebrationGroupContent(
                     soundSettings = soundSettings,
                     onSetHurraySoundEnabled = onSetHurraySoundEnabled,
                     onSetWinnerVoiceEnabled = onSetWinnerVoiceEnabled,
                     onSetAutoCompleteEnabled = onSetAutoCompleteEnabled,
+                    onSetTapPopSoundEnabled = onSetTapPopSoundEnabled,
                     onSetCelebrationSoundStyle = onSetCelebrationSoundStyle,
                     onPreviewCelebrationSound = onPreviewCelebrationSound,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                )
+            }
+
+            SettingsGroup.CLASSROOM_TIMER -> {
+                ClassroomTimerGroupContent(
+                    autoStartMultiplayerTimer = soundSettings.autoStartMultiplayerTimer,
+                    defaultTimerMinutes = soundSettings.defaultTimerMinutes,
+                    onSetAutoStartMultiplayerTimer = onSetAutoStartMultiplayerTimer,
+                    onSetDefaultTimerMinutes = onSetDefaultTimerMinutes,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
@@ -398,11 +473,125 @@ private fun SettingsGroupCard(
 }
 
 @Composable
+private fun AppearanceGroupContent(
+    selectedMode: AppThemeMode,
+    onSelectMode: (AppThemeMode) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        AppThemeMode.entries.forEach { mode ->
+            val isSelected = mode == selectedMode
+            val icon = when (mode) {
+                AppThemeMode.LIGHT -> Icons.Rounded.LightMode
+                AppThemeMode.DARK -> Icons.Rounded.DarkMode
+                AppThemeMode.SYSTEM -> Icons.Rounded.SettingsBrightness
+            }
+            val previewBg = when (mode) {
+                AppThemeMode.LIGHT -> Color(0xFFFFFBF5)
+                AppThemeMode.DARK -> Color(0xFF0F172A)
+                AppThemeMode.SYSTEM -> Color(0xFF334155)
+            }
+            val previewFg = when (mode) {
+                AppThemeMode.LIGHT -> Color(0xFF1E293B)
+                AppThemeMode.DARK -> Color(0xFFF1F5F9)
+                AppThemeMode.SYSTEM -> Color(0xFFE2E8F0)
+            }
+
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surface,
+                shadowElevation = if (isSelected) 6.dp else 2.dp,
+                border = BorderStroke(
+                    width = if (isSelected) 3.dp else 1.5.dp,
+                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(24.dp))
+                    .clickable { onSelectMode(mode) }
+                    .testTag("settings_theme_${mode.name.lowercase()}")
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(22.dp),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(110.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(previewBg),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = previewFg,
+                            modifier = Modifier.size(48.dp)
+                        )
+                    }
+
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = mode.displayName,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = mode.description,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Rounded.CheckCircle,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            Text(
+                                text = if (isSelected) "Active Theme" else "Select Theme",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun SoundAndCelebrationGroupContent(
     soundSettings: SoundSettings,
     onSetHurraySoundEnabled: (Boolean) -> Unit,
     onSetWinnerVoiceEnabled: (Boolean) -> Unit,
     onSetAutoCompleteEnabled: (Boolean) -> Unit,
+    onSetTapPopSoundEnabled: (Boolean) -> Unit,
     onSetCelebrationSoundStyle: (CelebrationSoundStyle) -> Unit,
     onPreviewCelebrationSound: () -> Unit,
     modifier: Modifier = Modifier
@@ -411,7 +600,7 @@ private fun SoundAndCelebrationGroupContent(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        // Left Panel: Switches for Hurray Sound, Winner Voice Announcement, Auto-Detect
+        // Left Panel: Switches for Hurray Sound, Winner Voice Announcement, Auto-Detect, Tap Pop Sound
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -426,7 +615,7 @@ private fun SoundAndCelebrationGroupContent(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(22.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 SettingsSwitchRow(
                     icon = Icons.Rounded.MusicNote,
@@ -444,6 +633,15 @@ private fun SoundAndCelebrationGroupContent(
                     checked = soundSettings.winnerVoiceEnabled,
                     onCheckedChange = onSetWinnerVoiceEnabled,
                     testTag = "settings_switch_winner_voice"
+                )
+
+                SettingsSwitchRow(
+                    icon = Icons.Rounded.TouchApp,
+                    title = stringResource(R.string.settings_sound_pop_title),
+                    description = stringResource(R.string.settings_sound_pop_desc),
+                    checked = soundSettings.tapPopSoundEnabled,
+                    onCheckedChange = onSetTapPopSoundEnabled,
+                    testTag = "settings_switch_tap_pop"
                 )
 
                 SettingsSwitchRow(
@@ -562,6 +760,161 @@ private fun SoundAndCelebrationGroupContent(
                         text = stringResource(R.string.settings_sound_test),
                         style = MaterialTheme.typography.titleMedium
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ClassroomTimerGroupContent(
+    autoStartMultiplayerTimer: Boolean,
+    defaultTimerMinutes: Int,
+    onSetAutoStartMultiplayerTimer: (Boolean) -> Unit,
+    onSetDefaultTimerMinutes: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
+        // Left Panel: Auto-start switch & multiplayer winner explanation
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier
+                .weight(0.50f)
+                .fillMaxHeight()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                SettingsSwitchRow(
+                    icon = Icons.Rounded.Timer,
+                    title = stringResource(R.string.settings_timer_autostart_title),
+                    description = stringResource(R.string.settings_timer_autostart_desc),
+                    checked = autoStartMultiplayerTimer,
+                    onCheckedChange = onSetAutoStartMultiplayerTimer,
+                    testTag = "settings_switch_autostart_timer"
+                )
+
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.55f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "How Multiplayer Timed Rounds Work",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
+                        Text(
+                            text = "When the timer hits 00:00 in 2–4 player mode, all boards lock automatically. Drawable compares every student's coloring progress percentage and crowns the highest-progress student as the winner with Hurray audio and confetti!",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
+                    }
+                }
+            }
+        }
+
+        // Right Panel: Default Duration Picker (1, 2, 3, 5, 10 minutes — 1 min default)
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier
+                .weight(0.50f)
+                .fillMaxHeight()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_timer_default_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(R.string.settings_timer_default_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                val options = listOf(
+                    1 to "1 Minute (Default — quick classroom sprint)",
+                    2 to "2 Minutes (short drawing match)",
+                    3 to "3 Minutes (standard classroom round)",
+                    5 to "5 Minutes (detailed artwork session)",
+                    10 to "10 Minutes (extended studio session)"
+                )
+
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    options.forEach { (mins, subtitle) ->
+                        val isSelected = defaultTimerMinutes == mins
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = if (isSelected) MaterialTheme.colorScheme.primaryContainer
+                            else MaterialTheme.colorScheme.surfaceContainerLow,
+                            border = BorderStroke(
+                                width = if (isSelected) 2.dp else 1.dp,
+                                color = if (isSelected) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.outlineVariant
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .clickable { onSetDefaultTimerMinutes(mins) }
+                                .testTag("settings_timer_duration_${mins}m")
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = if (mins == 1) "1 Minute" else "$mins Minutes",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = subtitle,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                if (isSelected) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CheckCircle,
+                                        contentDescription = "Selected",
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -1018,11 +1371,12 @@ private fun SearchSourcesGroupContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = "Active Color-Fillable Image Search Sources",
+                text = "Free HD Clip Art & Line-Art Search Sources",
                 style = MaterialTheme.typography.titleLarge
             )
 
@@ -1036,12 +1390,12 @@ private fun SearchSourcesGroupContent(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "1. Wikimedia Commons Line Art — Active (Free, No Key)",
+                        text = "1. Wikimedia Commons HD & Vector Clip Art — Active (Free, No Key)",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Searches public-domain line art and coloring pages and automatically filters out photos or shaded images.",
+                        text = "Fetches crisp SVG clip art rendered at 1200px HD plus high-resolution public-domain coloring pages (minimum 600px).",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1058,19 +1412,39 @@ private fun SearchSourcesGroupContent(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = if (isPixabayConfigured) {
-                            "2. Pixabay Safe Search Illustrations — Active"
-                        } else {
-                            "2. Pixabay Safe Search Illustrations — Optional (Set PIXABAY_API_KEY)"
-                        },
+                        text = "2. Openverse Creative Commons Illustrations — Active (Free, No Key)",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.secondary
                     )
                     Text(
-                        text = "Adds extra safe-search black-and-white illustrations whenever Wikimedia returns fewer results.",
+                        text = "Searches openly licensed HD clip art outlines from Openclipart, Wikimedia, and illustration libraries with zero API key needed.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            }
+
+            if (isPixabayConfigured) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "3. Pixabay Safe Search Illustrations — Active",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                        Text(
+                            text = "Adds extra safe-search HD black-and-white illustrations.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
 
@@ -1084,12 +1458,12 @@ private fun SearchSourcesGroupContent(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "Strict Color-Fillability Filter Enabled",
+                        text = "Strict HD Quality & Line-Art Filter Enabled",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                     Text(
-                        text = "Every search result is scanned pixel-by-pixel to ensure a clean white background and clear black outlines ready for instant tap-to-fill coloring.",
+                        text = "Low-resolution images, blurry gray scans, and full-color photos are automatically skipped during both clip art search and device photo import.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
