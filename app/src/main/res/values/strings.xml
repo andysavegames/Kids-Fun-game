@@ -123,4 +123,7 @@
     <string name="settings_timer_autostart_desc">Automatically starts the countdown when 2–4 students enter a game. Highest progress wins when time is up!</string>
     <string name="settings_timer_default_title">Default Timer Duration</string>
     <string name="settings_timer_default_desc">Choose how many minutes the classroom timer counts down by default (1 minute default).</string>
+    <string name="tab_packages">Packages</string>
+    <string name="packages_downloaded">Downloaded</string>
+    <string name="packages_install">Install</string>
 </resources>

@@ -1,9 +1,11 @@
 package com.example.ui.screens
 
+import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +25,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -31,6 +34,7 @@ import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.ImageSearch
+import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -55,18 +59,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.bundles.BundleCatalogUiState
+import com.example.bundles.RemoteBundleInfo
 import com.example.data.ColoringTemplateEntity
 import com.example.multiplayer.DrawableGameDescriptor
-import com.example.search.SearchableDrawingResult
-import com.example.ui.components.ImageSearchUiState
+import com.example.ui.components.PackagesTabContent
 import com.example.ui.components.SearchImageTabContent
 import com.example.ui.components.TemplateThumbnailCard
 
 /**
- * Step 3: Select Drawing to Color with three clear tabs:
- * - Tab 0: Templates (built-in kid-friendly coloring pages)
- * - Tab 1: Search Image (color-fillable line-art search right next to Templates!)
- * - Tab 2: Import Drawing (pick blank drawing from device + reuse previously imported sheets)
+ * Step 3: Select Drawing to Color with four clear tabs:
+ * - Tab 0: Templates (built-in starter coloring pages)
+ * - Tab 1: Search Image (Google Images & Pinterest B&W Clip Art WebView with click-and-hold Import & Crop)
+ * - Tab 2: Packages (Downloaded bundle drawings & Install GitHub bundles like Color Fill Bundle 1)
+ * - Tab 3: Import Drawing (pick blank drawing from device + reuse previously imported sheets)
  */
 @Composable
 fun DrawingSelectScreen(
@@ -74,10 +80,13 @@ fun DrawingSelectScreen(
     playerCount: Int,
     templates: List<ColoringTemplateEntity>,
     selectedTemplateId: String?,
-    searchState: ImageSearchUiState,
-    onSearchQueryChange: (String) -> Unit,
-    onSearchSubmit: (String) -> Unit,
-    onSelectSearchResult: (SearchableDrawingResult) -> Unit,
+    bundleCatalogState: BundleCatalogUiState,
+    isImportingWebImage: Boolean,
+    onRefreshBundleCatalog: () -> Unit,
+    onInstallBundle: (RemoteBundleInfo) -> Unit,
+    onRemoveBundle: (String) -> Unit,
+    onImportWebImageUrl: (urlOrDataUri: String, title: String) -> Unit,
+    onImportCroppedBitmap: (bitmap: Bitmap, title: String) -> Unit,
     onSelectTemplateAndPlay: (ColoringTemplateEntity) -> Unit,
     onDeleteImportedTemplate: (ColoringTemplateEntity) -> Unit,
     onImportDrawingClick: () -> Unit,
@@ -85,10 +94,12 @@ fun DrawingSelectScreen(
 ) {
     BackHandler(onBack = onNavigateBack)
 
-    var selectedTab by remember { mutableIntStateOf(0) } // 0 = Templates, 1 = Search Image, 2 = Import Drawing
+    // 0 = Templates, 1 = Search Image, 2 = Packages, 3 = Import Drawing
+    var selectedTab by remember { mutableIntStateOf(0) }
 
     val builtInTemplates = remember(templates) { templates.filter { it.isBuiltIn } }
-    val importedTemplates = remember(templates) { templates.filter { !it.isBuiltIn } }
+    val bundleTemplates = remember(templates) { templates.filter { !it.isBuiltIn && it.bundleId.isNotBlank() } }
+    val importedTemplates = remember(templates) { templates.filter { !it.isBuiltIn && it.bundleId.isBlank() } }
     val isSinglePlayer = playerCount == 1
 
     Column(
@@ -103,13 +114,13 @@ fun DrawingSelectScreen(
                 )
             )
             .windowInsetsPadding(WindowInsets.safeDrawing)
-            .padding(horizontal = 24.dp, vertical = 14.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
-        // Header Row with Back, Title, 3-Tab Switcher (Templates | Search Image | Import Drawing) & Mode Badge
+        // Header Row with Back, Title, 4-Tab Switcher (Templates | Search Image | Packages | Import Drawing) & Mode Badge
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             IconButton(
                 onClick = onNavigateBack,
@@ -126,17 +137,19 @@ fun DrawingSelectScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.drawing_select_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1
                 )
                 Text(
                     text = "${stringResource(game.titleRes)} • ${if (isSinglePlayer) "Single Player" else "$playerCount Players"}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
                 )
             }
 
-            // 3-Tab Switcher: Templates | Search Image | Import Drawing
+            // 4-Tab Switcher: Templates | Search Image | Packages | Import Drawing
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -144,7 +157,9 @@ fun DrawingSelectScreen(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
             ) {
                 Row(
-                    modifier = Modifier.padding(4.dp),
+                    modifier = Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     TabPillButton(
@@ -162,15 +177,26 @@ fun DrawingSelectScreen(
                         onClick = { selectedTab = 1 }
                     )
                     TabPillButton(
+                        title = if (bundleTemplates.isNotEmpty()) {
+                            "${stringResource(R.string.tab_packages)} (${bundleTemplates.size})"
+                        } else {
+                            stringResource(R.string.tab_packages)
+                        },
+                        icon = Icons.Rounded.Inventory2,
+                        isSelected = selectedTab == 2,
+                        testTag = "tab_packages_button",
+                        onClick = { selectedTab = 2 }
+                    )
+                    TabPillButton(
                         title = if (importedTemplates.isNotEmpty()) {
                             "${stringResource(R.string.tab_import_drawing)} (${importedTemplates.size})"
                         } else {
                             stringResource(R.string.tab_import_drawing)
                         },
                         icon = Icons.Rounded.AddPhotoAlternate,
-                        isSelected = selectedTab == 2,
+                        isSelected = selectedTab == 3,
                         testTag = "tab_import_drawing_button",
-                        onClick = { selectedTab = 2 }
+                        onClick = { selectedTab = 3 }
                     )
                 }
             }
@@ -182,7 +208,7 @@ fun DrawingSelectScreen(
                 else MaterialTheme.colorScheme.secondaryContainer
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -191,7 +217,7 @@ fun DrawingSelectScreen(
                         contentDescription = null,
                         tint = if (isSinglePlayer) MaterialTheme.colorScheme.onPrimaryContainer
                         else MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(17.dp)
                     )
                     Text(
                         text = if (isSinglePlayer) "1P" else "${playerCount}P",
@@ -203,7 +229,7 @@ fun DrawingSelectScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         when (selectedTab) {
             0 -> {
@@ -227,17 +253,29 @@ fun DrawingSelectScreen(
             }
 
             1 -> {
-                // TAB 2: Search Image (Color-Fillable Line-Art Search)
+                // TAB 2: Google Images & Pinterest B&W Clip Art Search with Long-Press Import & Crop
                 SearchImageTabContent(
-                    searchState = searchState,
-                    onQueryChange = onSearchQueryChange,
-                    onSearchSubmit = onSearchSubmit,
-                    onSelectSearchResult = onSelectSearchResult
+                    isImporting = isImportingWebImage,
+                    onDirectImportUrl = onImportWebImageUrl,
+                    onImportCroppedBitmap = onImportCroppedBitmap
+                )
+            }
+
+            2 -> {
+                // TAB 3: Packages (Downloaded drawings + Install/Remove GitHub Bundles)
+                PackagesTabContent(
+                    bundleTemplates = bundleTemplates,
+                    selectedTemplateId = selectedTemplateId,
+                    catalogState = bundleCatalogState,
+                    onRefreshCatalog = onRefreshBundleCatalog,
+                    onInstallBundle = onInstallBundle,
+                    onRemoveBundle = onRemoveBundle,
+                    onSelectTemplateAndPlay = onSelectTemplateAndPlay
                 )
             }
 
             else -> {
-                // TAB 3: Import Drawing (Device Picker + Saved Imported Drawings)
+                // TAB 4: Import Drawing (Device Picker + Saved Imported Drawings)
                 if (importedTemplates.isEmpty()) {
                     Box(
                         modifier = Modifier
@@ -410,7 +448,7 @@ private fun TabPillButton(
             .testTag(testTag)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {

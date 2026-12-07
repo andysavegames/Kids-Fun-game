@@ -643,15 +643,6 @@ private fun SoundAndCelebrationGroupContent(
                     onCheckedChange = onSetTapPopSoundEnabled,
                     testTag = "settings_switch_tap_pop"
                 )
-
-                SettingsSwitchRow(
-                    icon = Icons.Rounded.CheckCircle,
-                    title = stringResource(R.string.settings_sound_autocomplete_title),
-                    description = stringResource(R.string.settings_sound_autocomplete_desc),
-                    checked = soundSettings.autoCompleteEnabled,
-                    onCheckedChange = onSetAutoCompleteEnabled,
-                    testTag = "settings_switch_auto_complete"
-                )
             }
         }
 
@@ -1288,41 +1279,74 @@ private fun AppUpdatesGroupContent(
                     }
 
                     is UpdateUiState.Downloaded -> {
+                        val canInstallDirectly = GitHubUpdateManager.canRequestPackageInstalls(context)
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.tertiary,
-                                modifier = Modifier.size(60.dp)
+                                modifier = Modifier.size(56.dp)
                             )
                             Text(
                                 text = stringResource(R.string.update_downloaded_title),
                                 style = MaterialTheme.typography.headlineSmall
                             )
                             Text(
-                                text = "Saved inside device Downloads as ${updateState.savedLocationLabel}. Tap below to open Downloads and install.",
-                                style = MaterialTheme.typography.bodyLarge,
+                                text = "Saved ${updateState.savedLocationLabel}. Tap Install Update Now to install directly on this board.",
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            FilledTonalButton(
-                                onClick = { GitHubUpdateManager.openDownloadsFolder(context) },
-                                modifier = Modifier
-                                    .height(52.dp)
-                                    .testTag("settings_open_downloads_button")
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.FolderOpen,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = stringResource(R.string.update_open_downloads),
-                                    style = MaterialTheme.typography.titleMedium
-                                )
+                                Button(
+                                    onClick = {
+                                        GitHubUpdateManager.launchApkInstaller(
+                                            context = context,
+                                            apkFilePath = updateState.localApkPath
+                                        )
+                                    },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.tertiary,
+                                        contentColor = MaterialTheme.colorScheme.onTertiary
+                                    ),
+                                    modifier = Modifier
+                                        .height(52.dp)
+                                        .testTag("settings_install_apk_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.SystemUpdate,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = if (canInstallDirectly) "Install Update Now" else "Allow Unknown Apps & Install",
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                }
+
+                                FilledTonalButton(
+                                    onClick = { GitHubUpdateManager.openDownloadsFolder(context) },
+                                    modifier = Modifier
+                                        .height(52.dp)
+                                        .testTag("settings_open_downloads_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.FolderOpen,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = "Downloads",
+                                        style = MaterialTheme.typography.titleSmall
+                                    )
+                                }
                             }
                         }
                     }
@@ -1376,7 +1400,7 @@ private fun SearchSourcesGroupContent(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = "Free HD Clip Art & Line-Art Search Sources",
+                text = "Google Images & Pinterest Clip Art Search Sources",
                 style = MaterialTheme.typography.titleLarge
             )
 
@@ -1390,12 +1414,12 @@ private fun SearchSourcesGroupContent(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "1. Wikimedia Commons HD & Vector Clip Art — Active (Free, No Key)",
+                        text = "1. Google Images (SafeSearch B&W Line Art) — Active (Free, No Key)",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "Fetches crisp SVG clip art rendered at 1200px HD plus high-resolution public-domain coloring pages (minimum 600px).",
+                        text = "Automatically appends black-and-white clip art coloring-page filters and SafeSearch. Press & hold any preview image (or tap Import Preview) to Direct Import or Crop & Import.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1412,12 +1436,34 @@ private fun SearchSourcesGroupContent(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "2. Openverse Creative Commons Illustrations — Active (Free, No Key)",
+                        text = "2. Pinterest Clip Art (Zero Login Wall) — Active (Free, No Key)",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.secondary
                     )
                     Text(
-                        text = "Searches openly licensed HD clip art outlines from Openclipart, Wikimedia, and illustration libraries with zero API key needed.",
+                        text = "Searches Pinterest's vast black-and-white kids clip art and coloring sheet collection via Google Images (site:pinterest.com) with instant long-press import & crop and no sign-in popups.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = "3. Pinterest Web Browser — Active (Free, No Key)",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.tertiary
+                    )
+                    Text(
+                        text = "Browse Pinterest Pins directly inside Search Image with automatic coloring-page query enrichment and long-press Direct Import or Crop.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1435,9 +1481,9 @@ private fun SearchSourcesGroupContent(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "3. Pixabay Safe Search Illustrations — Active",
+                            text = "4. Pixabay Safe Search Illustrations — Active",
                             style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.tertiary
+                            color = MaterialTheme.colorScheme.primary
                         )
                         Text(
                             text = "Adds extra safe-search HD black-and-white illustrations.",
@@ -1463,7 +1509,7 @@ private fun SearchSourcesGroupContent(
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                     Text(
-                        text = "Low-resolution images, blurry gray scans, and full-color photos are automatically skipped during both clip art search and device photo import.",
+                        text = "Low-resolution thumbnails, blurry scans, and full-color photos are automatically rejected during both web clip art import and device photo import.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )

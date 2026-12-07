@@ -10,7 +10,9 @@ data class ColoringTemplateEntity(
     val isBuiltIn: Boolean,
     val drawableResId: Int = 0,
     val localFilePath: String = "",
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val bundleId: String = "",
+    val category: String = ""
 )
 
 @Entity(tableName = "saved_artworks")

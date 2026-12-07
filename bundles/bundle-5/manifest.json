@@ -1,0 +1,309 @@
+{
+  "bundleId": "color-fill-bundle-5",
+  "title": "Color Fill Bundle 5: Animals & Farm Friends",
+  "version": 1,
+  "itemCount": 50,
+  "description": "Farmyard Animals, Pets & Babies, Jungle & Safari, Arctic & Forest, and Garden Bugs! Bold outlines made for classroom smart-boards.",
+  "items": [
+    {
+      "id": "b5_001",
+      "title": "Happy Cow",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_001.png"
+    },
+    {
+      "id": "b5_002",
+      "title": "Fluffy Sheep",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_002.png"
+    },
+    {
+      "id": "b5_003",
+      "title": "Red Barn",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_003.png"
+    },
+    {
+      "id": "b5_004",
+      "title": "Farm Tractor",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_004.png"
+    },
+    {
+      "id": "b5_005",
+      "title": "Little Piggy",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_005.png"
+    },
+    {
+      "id": "b5_006",
+      "title": "Farm Rooster",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_006.png"
+    },
+    {
+      "id": "b5_007",
+      "title": "Pond Duckling",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_007.png"
+    },
+    {
+      "id": "b5_008",
+      "title": "Farm Windmill",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_008.png"
+    },
+    {
+      "id": "b5_009",
+      "title": "Happy Horse",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_009.png"
+    },
+    {
+      "id": "b5_010",
+      "title": "Farm Silo",
+      "category": "Farmyard",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_010.png"
+    },
+    {
+      "id": "b5_011",
+      "title": "Playful Puppy",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_011.png"
+    },
+    {
+      "id": "b5_012",
+      "title": "Fluffy Kitten",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_012.png"
+    },
+    {
+      "id": "b5_013",
+      "title": "Goldfish Bowl",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_013.png"
+    },
+    {
+      "id": "b5_014",
+      "title": "Cute Hamster",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_014.png"
+    },
+    {
+      "id": "b5_015",
+      "title": "Puppy House",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_015.png"
+    },
+    {
+      "id": "b5_016",
+      "title": "Talkative Parrot",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_016.png"
+    },
+    {
+      "id": "b5_017",
+      "title": "Pet Tortoise",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_017.png"
+    },
+    {
+      "id": "b5_018",
+      "title": "Yarn Ball",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_018.png"
+    },
+    {
+      "id": "b5_019",
+      "title": "Fluffy Bunny",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_019.png"
+    },
+    {
+      "id": "b5_020",
+      "title": "Guinea Pig",
+      "category": "Pets & Babies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_020.png"
+    },
+    {
+      "id": "b5_021",
+      "title": "Tall Giraffe",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_021.png"
+    },
+    {
+      "id": "b5_022",
+      "title": "Safari Zebra",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_022.png"
+    },
+    {
+      "id": "b5_023",
+      "title": "Happy Hippo",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_023.png"
+    },
+    {
+      "id": "b5_024",
+      "title": "Jungle Monkey",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_024.png"
+    },
+    {
+      "id": "b5_025",
+      "title": "Tiger Cub",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_025.png"
+    },
+    {
+      "id": "b5_026",
+      "title": "Tropical Toucan",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_026.png"
+    },
+    {
+      "id": "b5_027",
+      "title": "Sleepy Koala",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_027.png"
+    },
+    {
+      "id": "b5_028",
+      "title": "Desert Camel",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_028.png"
+    },
+    {
+      "id": "b5_029",
+      "title": "Happy Rhino",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_029.png"
+    },
+    {
+      "id": "b5_030",
+      "title": "Hanging Sloth",
+      "category": "Jungle & Safari",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_030.png"
+    },
+    {
+      "id": "b5_031",
+      "title": "Polar Bear",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_031.png"
+    },
+    {
+      "id": "b5_032",
+      "title": "Arctic Fox",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_032.png"
+    },
+    {
+      "id": "b5_033",
+      "title": "Forest Deer",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_033.png"
+    },
+    {
+      "id": "b5_034",
+      "title": "Cute Hedgehog",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_034.png"
+    },
+    {
+      "id": "b5_035",
+      "title": "Bushy Squirrel",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_035.png"
+    },
+    {
+      "id": "b5_036",
+      "title": "Forest Raccoon",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_036.png"
+    },
+    {
+      "id": "b5_037",
+      "title": "Arctic Seal",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_037.png"
+    },
+    {
+      "id": "b5_038",
+      "title": "Snowy Owl",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_038.png"
+    },
+    {
+      "id": "b5_039",
+      "title": "Happy Moose",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_039.png"
+    },
+    {
+      "id": "b5_040",
+      "title": "Happy Beaver",
+      "category": "Arctic & Forest",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_040.png"
+    },
+    {
+      "id": "b5_041",
+      "title": "Lucky Ladybug",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_041.png"
+    },
+    {
+      "id": "b5_042",
+      "title": "Buzzy Bee",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_042.png"
+    },
+    {
+      "id": "b5_043",
+      "title": "Cute Caterpillar",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_043.png"
+    },
+    {
+      "id": "b5_044",
+      "title": "Garden Snail",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_044.png"
+    },
+    {
+      "id": "b5_045",
+      "title": "Dragonfly",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_045.png"
+    },
+    {
+      "id": "b5_046",
+      "title": "Smiling Spider",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_046.png"
+    },
+    {
+      "id": "b5_047",
+      "title": "Shiny Beetle",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_047.png"
+    },
+    {
+      "id": "b5_048",
+      "title": "Glowing Firefly",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_048.png"
+    },
+    {
+      "id": "b5_049",
+      "title": "Happy Ant",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_049.png"
+    },
+    {
+      "id": "b5_050",
+      "title": "Grasshopper",
+      "category": "Bugs & Garden",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_050.png"
+    }
+  ]
+}

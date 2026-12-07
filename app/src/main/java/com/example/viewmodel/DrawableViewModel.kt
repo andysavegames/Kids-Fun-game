@@ -12,6 +12,10 @@ import androidx.lifecycle.viewModelScope
 import com.example.BuildConfig
 import com.example.R
 import com.example.audio.CelebrationAudioManager
+import com.example.bundles.BundleCatalogUiState
+import com.example.bundles.BundleDownloadProgress
+import com.example.bundles.GitHubBundleManager
+import com.example.bundles.RemoteBundleInfo
 import com.example.data.ColoringTemplateEntity
 import com.example.data.DrawableDatabase
 import com.example.data.DrawableRepository
@@ -22,16 +26,15 @@ import com.example.engine.PreparedLineArt
 import com.example.game.fillthecolor.BrushSize
 import com.example.game.fillthecolor.DrawingTool
 import com.example.game.fillthecolor.FillTheColorPlayerState
+import com.example.game.fillthecolor.FloodFillResult
 import com.example.game.fillthecolor.LaneCanvasSession
 import com.example.multiplayer.DrawableGameDescriptor
 import com.example.multiplayer.DrawableGameRegistry
 import com.example.search.ColoringSearchRepository
-import com.example.search.SearchableDrawingResult
 import com.example.settings.AppThemeMode
 import com.example.settings.CelebrationSoundStyle
 import com.example.settings.SoundSettings
 import com.example.settings.SoundSettingsRepository
-import com.example.ui.components.ImageSearchUiState
 import com.example.ui.theme.DefaultFivePresets
 import com.example.update.GitHubUpdateManager
 import com.example.update.UpdateUiState
@@ -156,8 +159,13 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     private val _updateState = MutableStateFlow<UpdateUiState>(UpdateUiState.Idle)
     val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
 
-    private val _searchState = MutableStateFlow(ImageSearchUiState())
-    val searchState: StateFlow<ImageSearchUiState> = _searchState.asStateFlow()
+    private val _bundleCatalogState = MutableStateFlow(
+        BundleCatalogUiState(
+            bundles = GitHubBundleManager.builtInFallbackCatalog(),
+            fromOfflineFallback = true
+        )
+    )
+    val bundleCatalogState: StateFlow<BundleCatalogUiState> = _bundleCatalogState.asStateFlow()
 
     private val _snackbarMessages = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val snackbarMessages = _snackbarMessages.asSharedFlow()
@@ -630,12 +638,13 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 )
             }
             downloadResult.fold(
-                onSuccess = { locationLabel ->
+                onSuccess = { downloaded ->
                     _updateState.value = UpdateUiState.Downloaded(
                         releaseInfo = info,
-                        savedLocationLabel = locationLabel
+                        savedLocationLabel = downloaded.savedLocationLabel,
+                        localApkPath = downloaded.localApkPath
                     )
-                    _snackbarMessages.tryEmit("Downloaded ${info.apkFileName} into Downloads!")
+                    _snackbarMessages.tryEmit("Downloaded ${info.apkFileName}! Tap Install Update Now.")
                 },
                 onFailure = { err ->
                     _updateState.value = UpdateUiState.Error(
@@ -646,54 +655,112 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // --- Color-Fillable Image Search ---
+    // --- GitHub Drawing Bundles (Packages Tab: Downloaded & Install) ---
 
-    fun updateSearchQuery(query: String) {
-        _searchState.update { it.copy(query = query) }
+    fun refreshBundleCatalog() {
+        if (_bundleCatalogState.value.isLoadingCatalog) return
+        _bundleCatalogState.update { it.copy(isLoadingCatalog = true, statusNote = null) }
+        viewModelScope.launch {
+            val result = GitHubBundleManager.fetchCatalog()
+            _bundleCatalogState.update {
+                it.copy(
+                    isLoadingCatalog = false,
+                    bundles = result.bundles,
+                    fromOfflineFallback = result.fromOfflineFallback
+                )
+            }
+        }
     }
 
-    fun searchColorableImages(rawQuery: String) {
-        val query = rawQuery.trim()
-        if (query.isEmpty()) return
-        val previousResults = _searchState.value.results
-        _searchState.update {
+    fun installBundle(bundle: RemoteBundleInfo) {
+        if (_bundleCatalogState.value.activeDownload != null) return
+        _bundleCatalogState.update {
             it.copy(
-                query = query,
-                isSearchingWeb = true,
-                hasSearched = true,
-                webError = null
+                activeDownload = BundleDownloadProgress(
+                    bundleId = bundle.id,
+                    completed = 0,
+                    total = bundle.itemCount.coerceAtLeast(1)
+                )
             )
         }
         viewModelScope.launch {
-            val outcome = searchRepository.searchColorFillableDrawings(query)
-            _searchState.update {
-                it.copy(
-                    isSearchingWeb = false,
-                    results = outcome.results,
-                    activeSourceSummary = outcome.activeSourceSummary,
-                    webError = outcome.errorMessage
+            try {
+                val targetDir = repository.getBundleDirectory(bundle.id)
+                val entities = GitHubBundleManager.downloadAndPrepareBundle(
+                    context = getApplication(),
+                    bundle = bundle,
+                    targetDir = targetDir
+                ) { completed, total ->
+                    _bundleCatalogState.update {
+                        it.copy(
+                            activeDownload = BundleDownloadProgress(
+                                bundleId = bundle.id,
+                                completed = completed,
+                                total = total
+                            )
+                        )
+                    }
+                }
+                repository.insertBundleTemplates(entities)
+                _bundleCatalogState.update { it.copy(activeDownload = null) }
+                _snackbarMessages.tryEmit(
+                    "Installed ${bundle.title} (${entities.size} drawings)! Ready in Downloaded tab & other games."
                 )
-            }
-            previousResults.forEach { item ->
-                val bmp = item.previewBitmap
-                if (bmp != null && !bmp.isRecycled) bmp.recycle()
+            } catch (e: Exception) {
+                _bundleCatalogState.update { it.copy(activeDownload = null) }
+                _snackbarMessages.tryEmit(
+                    e.localizedMessage ?: "Failed to install ${bundle.title}."
+                )
             }
         }
     }
 
-    fun importSearchResultAndPlay(result: SearchableDrawingResult) {
+    fun removeBundle(bundleId: String) {
+        if (_bundleCatalogState.value.removingBundleId != null) return
+        _bundleCatalogState.update { it.copy(removingBundleId = bundleId) }
+        viewModelScope.launch {
+            try {
+                val removedCount = repository.removeBundle(bundleId)
+                if (_uiState.value.selectedTemplate?.bundleId == bundleId) {
+                    loadTemplate(repository.builtInTemplates.first(), resetCanvases = true)
+                }
+                _bundleCatalogState.update { it.copy(removingBundleId = null) }
+                _snackbarMessages.tryEmit("Removed bundle ($removedCount drawings deleted).")
+            } catch (_: Exception) {
+                _bundleCatalogState.update { it.copy(removingBundleId = null) }
+                _snackbarMessages.tryEmit("Could not remove bundle.")
+            }
+        }
+    }
+
+    // --- Google Images / Pinterest WebView Direct Import & Cropped Bitmap Import ---
+
+    fun importWebImageUrlAndPlay(urlOrDataUri: String, title: String) {
+        if (_uiState.value.isImportingImage) return
         _uiState.update { it.copy(isImportingImage = true) }
         viewModelScope.launch {
             try {
-                val bitmap = searchRepository.downloadBitmapFromUrl(result.fullImageUrl)
-                    ?: searchRepository.downloadBitmapFromUrl(result.thumbnailUrl)
+                val bitmap = withContext(Dispatchers.IO) {
+                    if (urlOrDataUri.startsWith("data:image/", ignoreCase = true)) {
+                        val comma = urlOrDataUri.indexOf(',')
+                        if (comma > 0) {
+                            val bytes = android.util.Base64.decode(
+                                urlOrDataUri.substring(comma + 1),
+                                android.util.Base64.DEFAULT
+                            )
+                            android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        } else null
+                    } else {
+                        searchRepository.downloadBitmapFromUrl(urlOrDataUri)
+                    }
+                }
                 if (bitmap == null) {
                     _uiState.update { it.copy(isImportingImage = false) }
-                    _snackbarMessages.tryEmit(getApplication<Application>().getString(R.string.import_error_toast))
+                    _snackbarMessages.tryEmit("Could not download that image. Tap an image preview first, then press & hold!")
                     return@launch
                 }
                 val imported = try {
-                    repository.importTemplateFromBitmap(bitmap, result.title)
+                    repository.importTemplateFromBitmap(bitmap, title, allowSmallCropped = true)
                 } finally {
                     if (!bitmap.isRecycled) bitmap.recycle()
                 }
@@ -710,7 +777,38 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 )
             } catch (e: LowQualityImageException) {
                 _uiState.update { it.copy(isImportingImage = false) }
-                _snackbarMessages.tryEmit(e.message ?: "Skipped low-resolution image. Please choose an HD drawing.")
+                _snackbarMessages.tryEmit(e.message ?: "Image is too small. Please open a clearer preview image.")
+            } catch (_: Exception) {
+                _uiState.update { it.copy(isImportingImage = false) }
+                _snackbarMessages.tryEmit(getApplication<Application>().getString(R.string.import_error_toast))
+            }
+        }
+    }
+
+    fun importBitmapDirectAndPlay(bitmap: Bitmap, title: String) {
+        if (_uiState.value.isImportingImage) return
+        _uiState.update { it.copy(isImportingImage = true) }
+        viewModelScope.launch {
+            try {
+                val imported = try {
+                    repository.importTemplateFromBitmap(bitmap, title, allowSmallCropped = true)
+                } finally {
+                    if (!bitmap.isRecycled) bitmap.recycle()
+                }
+                _uiState.update {
+                    it.copy(
+                        isImportingImage = false,
+                        currentScreen = DrawableScreen.GAME_STAGE
+                    )
+                }
+                loadTemplate(imported, resetCanvases = true)
+                maybeAutoStartMultiplayerTimer()
+                _snackbarMessages.tryEmit(
+                    getApplication<Application>().getString(R.string.imported_template_toast, imported.title)
+                )
+            } catch (e: LowQualityImageException) {
+                _uiState.update { it.copy(isImportingImage = false) }
+                _snackbarMessages.tryEmit(e.message ?: "Cropped area is too small. Try selecting a larger region.")
             } catch (_: Exception) {
                 _uiState.update { it.copy(isImportingImage = false) }
                 _snackbarMessages.tryEmit(getApplication<Application>().getString(R.string.import_error_toast))
@@ -873,15 +971,19 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         if (playerState.isFilling) return
 
         val fillArgb = playerState.activeColor.toArgb()
+        val allowBackground = playerState.completionPercent >= BACKGROUND_UNLOCK_PERCENT
         updatePlayerState(playerIndex) { it.copy(isFilling = true) }
 
         viewModelScope.launch {
-            val changed = laneSessions[playerIndex].applyFloodFill(
+            val result = laneSessions[playerIndex].applyFloodFill(
                 normX = normX,
                 normY = normY,
                 fillColorArgb = fillArgb,
-                barrierMask = art.barrierMask
+                barrierMask = art.barrierMask,
+                exteriorMask = art.exteriorMask,
+                allowBackgroundFill = allowBackground
             )
+            val changed = result == FloodFillResult.CHANGED
             updatePlayerState(playerIndex) { current ->
                 current.copy(
                     isFilling = false,
@@ -890,9 +992,18 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     canvasRevision = if (changed) current.canvasRevision + 1 else current.canvasRevision
                 )
             }
-            if (changed) {
-                celebrationAudioManager.playTapPopSound(soundSettings.value)
-                evaluatePlayerProgress(playerIndex)
+            when (result) {
+                FloodFillResult.CHANGED -> {
+                    celebrationAudioManager.playTapPopSound(soundSettings.value)
+                    evaluatePlayerProgress(playerIndex)
+                }
+                FloodFillResult.BACKGROUND_LOCKED -> {
+                    celebrationAudioManager.playGentleNudgeSound(soundSettings.value)
+                    _snackbarMessages.tryEmit(
+                        "Color at least $BACKGROUND_UNLOCK_PERCENT% of the drawing first to unlock background fill!"
+                    )
+                }
+                FloodFillResult.NO_CHANGE -> Unit
             }
         }
     }
@@ -943,12 +1054,14 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     private suspend fun evaluatePlayerProgress(playerIndex: Int) {
         val art = _uiState.value.preparedLineArt ?: return
+        val prevPercent = _uiState.value.playerStates.getOrNull(playerIndex)?.completionPercent ?: 0
         val eval = laneSessions[playerIndex].evaluateCompletion(art)
         updatePlayerState(playerIndex) { it.copy(completionPercent = eval.progressPercent) }
 
-        val alreadyFinished = _uiState.value.playerStates.getOrNull(playerIndex)?.finishRank != null
-        if (!alreadyFinished && soundSettings.value.autoCompleteEnabled && eval.isFullyComplete) {
-            markPlayerDone(playerIndex)
+        // Notify once when the 80% background-fill milestone is crossed (no auto-win popup!)
+        if (prevPercent < BACKGROUND_UNLOCK_PERCENT && eval.progressPercent >= BACKGROUND_UNLOCK_PERCENT) {
+            val name = getPlayerDisplayName(playerIndex)
+            _snackbarMessages.tryEmit("$name unlocked background fill! Tap the background to color it.")
         }
     }
 
@@ -959,42 +1072,14 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
         val finishedCount = state.playerStates.take(state.playerCount).count { it.finishRank != null }
         val rank = finishedCount + 1
-        val isMultiplayer = state.playerCount >= 2
-        val templateTitle = state.selectedTemplate?.title ?: "Drawing"
         val displayName = getPlayerDisplayName(playerIndex)
 
         updatePlayerState(playerIndex) { it.copy(finishRank = rank) }
-
-        // Stop the classroom countdown timer if all active players have finished
-        if (rank >= state.playerCount && state.isTimerRunning) {
-            timerJob?.cancel()
-            _uiState.update { it.copy(isTimerRunning = false) }
-        }
-
-        if (rank == 1) {
-            _uiState.update {
-                it.copy(
-                    winnerCelebration = WinnerCelebrationState(
-                        winnerPlayerIndex = playerIndex,
-                        winnerDisplayName = displayName,
-                        isMultiplayer = isMultiplayer,
-                        templateTitle = templateTitle,
-                        isVisible = true
-                    )
-                )
-            }
-            celebrationAudioManager.playWinnerCelebration(
-                winnerDisplayName = displayName,
-                isMultiplayer = isMultiplayer,
-                settings = soundSettings.value
-            )
-        } else {
-            celebrationAudioManager.playRunnerUpCelebration(
-                playerDisplayName = displayName,
-                settings = soundSettings.value
-            )
-            _snackbarMessages.tryEmit("Great job! $displayName finished (#$rank)!")
-        }
+        celebrationAudioManager.playRunnerUpCelebration(
+            playerDisplayName = displayName,
+            settings = soundSettings.value
+        )
+        _snackbarMessages.tryEmit("$displayName marked drawing as Done (${player.completionPercent}%)!")
     }
 
     fun dismissWinnerCelebration() {
@@ -1170,8 +1255,9 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         _uiState.value.referencePreviewBitmap?.let {
             if (!it.isRecycled) it.recycle()
         }
-        _searchState.value.results.forEach { item ->
-            item.previewBitmap?.let { if (!it.isRecycled) it.recycle() }
-        }
+    }
+
+    companion object {
+        const val BACKGROUND_UNLOCK_PERCENT = 80
     }
 }

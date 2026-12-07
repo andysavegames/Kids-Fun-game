@@ -1,0 +1,175 @@
+{
+  "version": 3,
+  "bundles": [
+    {
+      "id": "color-fill-bundle-1",
+      "title": "Color Fill Bundle 1",
+      "subtitle": "100 Classroom Drawings \u2022 10 Themes",
+      "description": "Animals, Dinosaurs, Vehicles, Space, Ocean, Nature, Castles, Food, Robots & Toys, Sports & Music. Usable across Fill the Color, Color by Number, Speed Color & Trace!",
+      "itemCount": 100,
+      "version": 1,
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/images/b1_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/images/b1_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/images/b1_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/images/b1_061.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-2",
+      "title": "Color Fill Bundle 2: Festivals & Holidays",
+      "subtitle": "50 Festive Drawings \u2022 5 Themes",
+      "description": "Diwali & Lights, Christmas & Winter, Birthday & Party, Spring & Easter, and Halloween Costumes! Usable across Fill the Color, Color by Number, Speed Color & Trace.",
+      "itemCount": 50,
+      "version": 1,
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_031.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-3",
+      "title": "Color Fill Bundle 3: ABC & 123 Learning",
+      "subtitle": "50 Classroom Drawings \u2022 A\u2013Z, 0\u20139, Shapes & School",
+      "description": "Complete Alphabet A\u2013Z, Numbers 0\u20139 with counting dots, Geometric Shape Buddies, and School Classroom objects for Classes 1\u20135!",
+      "itemCount": 50,
+      "version": 1,
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_002.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_028.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_044.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-4",
+      "title": "Color Fill Bundle 4: Fairy Tales & Fantasy",
+      "subtitle": "50 Magical Drawings \u2022 5 Themes",
+      "description": "Unicorns & Ponies, Dragons & Knights, Mermaids & Sea Magic, Fairies & Magic, and Royal Castles! Ready for all split-screen art games.",
+      "itemCount": 50,
+      "version": 1,
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_032.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-5",
+      "title": "Color Fill Bundle 5: Animals & Farm Friends",
+      "subtitle": "50 Cute Animal Drawings \u2022 5 Themes",
+      "description": "Farmyard Animals, Pets & Babies, Jungle & Safari, Arctic & Forest, and Garden Bugs! Bold outlines made for classroom smart-boards.",
+      "itemCount": 50,
+      "version": 1,
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_041.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-6",
+      "title": "Color Fill Bundle 6: World, Vehicles & Jobs",
+      "subtitle": "50 Explorer Drawings \u2022 5 Themes",
+      "description": "World Landmarks, Rescue & City Vehicles, Air & Sea Travel, Community Helpers, and Houses Around the World!",
+      "itemCount": 50,
+      "version": 1,
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/images/b6_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/images/b6_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/images/b6_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/images/b6_031.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-7",
+      "title": "Color Fill Bundle 7: Underwater & Marine Adventures",
+      "subtitle": "100 Ocean Drawings \u2022 10 Marine Themes",
+      "description": "Coral Reef Fish, Whales & Dolphins, Sea Turtles, Sharks & Octopuses, Crabs, Jellyfish, Submarines, Sunken Ships, Tide Pools, and Polar Sea Life! Ready for all 4 color-fill games.",
+      "itemCount": 100,
+      "version": 1,
+      "status": "placeholder",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_026.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_051.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_076.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-8",
+      "title": "Color Fill Bundle 8: Outer Space & Sci-Fi Explorers",
+      "subtitle": "100 Cosmic Drawings \u2022 10 Space Themes",
+      "description": "Rockets & Shuttles, Planets & Moons, Astronauts, Friendly Aliens, UFOs, Space Stations, Robots, Constellations, Moon Bases, and Futuristic Gadgets! Compatible with all color-fill modes.",
+      "itemCount": 100,
+      "version": 1,
+      "status": "placeholder",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_026.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_051.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_076.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-9",
+      "title": "Color Fill Bundle 9: Yummy Food, Baking & Kitchen",
+      "subtitle": "100 Tasty Drawings \u2022 10 Food Themes",
+      "description": "Fresh Fruits, Garden Vegetables, Cupcakes & Cakes, Ice Cream & Sweets, Breakfast, Pizza, World Snacks, Smoothies, Baking Tools, and Picnic Cafes! Built for classroom art games.",
+      "itemCount": 100,
+      "version": 1,
+      "status": "placeholder",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_026.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_051.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_076.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-10",
+      "title": "Color Fill Bundle 10: Mandalas, Patterns & Nature Art",
+      "subtitle": "100 Pattern Drawings \u2022 10 Art Themes",
+      "description": "Flower Mandalas, Star & Sun Mandalas, Geometric Tiles, Butterfly Symmetry, Leaf Patterns, Ocean Waves, Rangoli, Stained Glass, Animal Silhouettes, and Zen Doodles!",
+      "itemCount": 100,
+      "version": 1,
+      "status": "placeholder",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_026.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_051.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_076.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-11",
+      "title": "Color Fill Bundle 11: Superheroes, Sports & Music Stars",
+      "subtitle": "100 Action Drawings \u2022 10 Active Themes",
+      "description": "Kid Superheroes, Hero Shields, Cricket & Football, Basketball & Tennis, Cycling & Skating, Swimming & Gymnastics, Guitars, Drums, Dance Stage, and Trophies & Medals!",
+      "itemCount": 100,
+      "version": 1,
+      "status": "placeholder",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_026.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_051.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_076.png"
+      ]
+    }
+  ]
+}

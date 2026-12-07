@@ -6,9 +6,11 @@ import android.graphics.Color as AndroidColor
 import android.graphics.DashPathEffect
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
+import android.graphics.Rect
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,6 +35,7 @@ import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material3.Button
@@ -49,6 +52,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -60,12 +64,18 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.bundles.BundleCrossGameAdapter
+import com.example.bundles.BundleDrawingPickerDialog
+import com.example.bundles.BundleTraceGuide
+import com.example.data.ColoringTemplateEntity
 import com.example.multiplayer.MultiplayerSplitStage
 import com.example.ui.components.WinnerCelebrationOverlay
 import com.example.ui.components.contrastLabelColor
@@ -221,12 +231,12 @@ private data class TraceLaneState(
 
 /**
  * Game 6: Trace the Shapes & Letters (1–4 Player Vertical Split-Screen Ready).
- * - Categories: Geometric Shapes, Block/Cursive Letters, and Cute Cartoon Faces.
- * - Tracks live checkpoint accuracy along dotted lines; hitting 85%+ triggers Winner Celebration!
+ * - Categories: Geometric Shapes, Block/Cursive Letters, Cute Cartoon Faces, plus any installed Bundle Drawing!
  */
 @Composable
 fun TraceShapesStageScreen(
     uiState: DrawableUiState,
+    bundleTemplates: List<ColoringTemplateEntity> = emptyList(),
     onNavigateBack: () -> Unit,
     onPlayerCountChange: (Int) -> Unit,
     onEditPlayerName: (Int) -> Unit,
@@ -240,8 +250,18 @@ fun TraceShapesStageScreen(
 
     var selectedCategory by remember { mutableStateOf(TraceCategory.SHAPES) }
     var itemIndex by remember { mutableIntStateOf(0) }
+    var showBundlePicker by remember { mutableStateOf(false) }
+    var selectedBundleTemplate by remember { mutableStateOf<ColoringTemplateEntity?>(null) }
+
+    val bundleTraceGuide by produceState<BundleTraceGuide?>(initialValue = null, selectedBundleTemplate?.id) {
+        val target = selectedBundleTemplate
+        value = if (target != null) BundleCrossGameAdapter.loadTraceGuide(target) else null
+    }
+
     val items = TraceGuideCatalog.byCategory(selectedCategory)
     val guide = items[itemIndex % items.size]
+    val activeTitle = bundleTraceGuide?.title ?: guide.title
+    val activeCheckpoints = bundleTraceGuide?.checkpoints ?: guide.checkpoints
 
     val laneStates = remember {
         mutableStateListOf(
@@ -259,10 +279,15 @@ fun TraceShapesStageScreen(
         onDismissWinnerCelebration()
     }
 
-    DisposableEffect(guide.id, uiState.playerCount) {
+    DisposableEffect(guide.id, bundleTraceGuide?.templateId, uiState.playerCount) {
         onRegisterSnapshotProvider {
             (0 until uiState.playerCount).map { idx ->
-                renderTraceToBitmap(guide, laneStates[idx].strokes, sizePx = 640)
+                val bt = bundleTraceGuide
+                if (bt != null) {
+                    renderBundleTraceToBitmap(bt, laneStates[idx].strokes)
+                } else {
+                    renderTraceToBitmap(guide, laneStates[idx].strokes, sizePx = 640)
+                }
             }
         }
         onDispose { onRegisterSnapshotProvider(null) }
@@ -271,7 +296,7 @@ fun TraceShapesStageScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         MultiplayerSplitStage(
             game = uiState.activeGame,
-            sessionSubtitle = "${selectedCategory.label} • ${guide.title}",
+            sessionSubtitle = if (bundleTraceGuide != null) "Bundle Trace • $activeTitle" else "${selectedCategory.label} • $activeTitle",
             playerCount = uiState.playerCount,
             playerNames = uiState.playerNames,
             timerRemainingSeconds = uiState.timerRemainingSeconds,
@@ -284,13 +309,14 @@ fun TraceShapesStageScreen(
             teacherActions = {
                 // Category Switcher
                 TraceCategory.entries.forEach { cat ->
-                    val active = selectedCategory == cat
+                    val active = selectedBundleTemplate == null && selectedCategory == cat
                     Surface(
                         shape = RoundedCornerShape(10.dp),
                         color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
                             .clickable {
+                                selectedBundleTemplate = null
                                 selectedCategory = cat
                                 itemIndex = 0
                                 resetAllLanes()
@@ -305,13 +331,35 @@ fun TraceShapesStageScreen(
                     }
                 }
 
+                // Bundle Art Picker
+                if (bundleTemplates.isNotEmpty()) {
+                    FilledTonalButton(
+                        onClick = { showBundlePicker = true },
+                        modifier = Modifier.testTag("trace_bundle_art_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Inventory2,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(if (selectedBundleTemplate != null) "Bundle ✓" else "Bundle")
+                    }
+                }
+
                 FilledTonalButton(
                     onClick = {
-                        itemIndex = (itemIndex + 1) % items.size
+                        val cur = selectedBundleTemplate
+                        if (cur != null && bundleTemplates.isNotEmpty()) {
+                            val idx = bundleTemplates.indexOfFirst { it.id == cur.id }
+                            selectedBundleTemplate = bundleTemplates[(idx + 1) % bundleTemplates.size]
+                        } else {
+                            itemIndex = (itemIndex + 1) % items.size
+                        }
                         resetAllLanes()
                     }
                 ) {
-                    Text(guide.title)
+                    Text(activeTitle)
                     Spacer(modifier = Modifier.width(3.dp))
                     Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
                 }
@@ -319,9 +367,14 @@ fun TraceShapesStageScreen(
                 Button(
                     onClick = {
                         val bitmaps = (0 until uiState.playerCount).map { idx ->
-                            renderTraceToBitmap(guide, laneStates[idx].strokes, sizePx = 768)
+                            val bt = bundleTraceGuide
+                            if (bt != null) {
+                                renderBundleTraceToBitmap(bt, laneStates[idx].strokes)
+                            } else {
+                                renderTraceToBitmap(guide, laneStates[idx].strokes, sizePx = 768)
+                            }
                         }
-                        onSaveArtworks("Trace — ${guide.title}", bitmaps)
+                        onSaveArtworks("Trace — $activeTitle", bitmaps)
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.tertiary,
@@ -343,12 +396,12 @@ fun TraceShapesStageScreen(
             }
         ) { playerIndex, laneTheme, laneModifier ->
             val state = laneStates[playerIndex]
-            val progressPct = ((state.hitCheckpointIndices.size * 100f) / guide.checkpoints.size.coerceAtLeast(1))
+            val progressPct = ((state.hitCheckpointIndices.size * 100f) / activeCheckpoints.size.coerceAtLeast(1))
                 .toInt().coerceIn(0, 100)
 
             fun collectHits(pt: Pair<Float, Float>, existing: Set<Int>): Set<Int> {
                 val next = existing.toMutableSet()
-                guide.checkpoints.forEachIndexed { idx, (cx, cy) ->
+                activeCheckpoints.forEachIndexed { idx, (cx, cy) ->
                     if (idx !in next && hypot(pt.first - cx, pt.second - cy) <= 0.085f) {
                         next.add(idx)
                     }
@@ -361,6 +414,7 @@ fun TraceShapesStageScreen(
                 isSinglePlayer = uiState.playerCount == 1,
                 laneTheme = laneTheme,
                 guide = guide,
+                bundleGuide = bundleTraceGuide,
                 state = state,
                 progressPct = progressPct,
                 isBoardLocked = uiState.isBoardLocked,
@@ -380,7 +434,7 @@ fun TraceShapesStageScreen(
                     val cur = laneStates[playerIndex]
                     if (cur.strokes.isNotEmpty()) {
                         val hits = collectHits(pt, cur.hitCheckpointIndices)
-                        val pct = ((hits.size * 100f) / guide.checkpoints.size.coerceAtLeast(1)).toInt()
+                        val pct = ((hits.size * 100f) / activeCheckpoints.size.coerceAtLeast(1)).toInt()
                         val justFinished = pct >= 85 && !cur.completed
                         val last = cur.strokes.last()
                         laneStates[playerIndex] = cur.copy(
@@ -389,7 +443,7 @@ fun TraceShapesStageScreen(
                             completed = cur.completed || justFinished
                         )
                         if (justFinished) {
-                            onTriggerWinner(playerIndex, guide.title)
+                            onTriggerWinner(playerIndex, activeTitle)
                         }
                     }
                 },
@@ -411,9 +465,26 @@ fun TraceShapesStageScreen(
                     )
                 },
                 onDone = {
-                    onTriggerWinner(playerIndex, guide.title)
+                    onTriggerWinner(playerIndex, activeTitle)
                 },
                 modifier = laneModifier
+            )
+        }
+
+        if (showBundlePicker) {
+            BundleDrawingPickerDialog(
+                gameTitle = "Trace Shapes & Drawings",
+                bundleTemplates = bundleTemplates,
+                selectedBundleTemplateId = selectedBundleTemplate?.id,
+                onSelectBundleTemplate = { picked ->
+                    selectedBundleTemplate = picked
+                    resetAllLanes()
+                },
+                onUseBuiltInPuzzles = {
+                    selectedBundleTemplate = null
+                    resetAllLanes()
+                },
+                onDismiss = { showBundlePicker = false }
             )
         }
 
@@ -425,7 +496,13 @@ fun TraceShapesStageScreen(
                 templateTitle = celebration.templateTitle,
                 onKeepColoring = onDismissWinnerCelebration,
                 onPlayNewRound = {
-                    itemIndex = (itemIndex + 1) % items.size
+                    val cur = selectedBundleTemplate
+                    if (cur != null && bundleTemplates.isNotEmpty()) {
+                        val idx = bundleTemplates.indexOfFirst { it.id == cur.id }
+                        selectedBundleTemplate = bundleTemplates[(idx + 1) % bundleTemplates.size]
+                    } else {
+                        itemIndex = (itemIndex + 1) % items.size
+                    }
                     resetAllLanes()
                 }
             )
@@ -439,6 +516,7 @@ private fun TraceLane(
     isSinglePlayer: Boolean,
     laneTheme: PlayerLaneTheme,
     guide: TraceGuide,
+    bundleGuide: BundleTraceGuide?,
     state: TraceLaneState,
     progressPct: Int,
     isBoardLocked: Boolean,
@@ -452,6 +530,11 @@ private fun TraceLane(
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDarkStudio.current
+    val aspect = if (bundleGuide != null) {
+        bundleGuide.underlayBitmap.width.toFloat() / bundleGuide.underlayBitmap.height.toFloat()
+    } else {
+        1f
+    }
 
     Column(
         modifier = modifier
@@ -467,7 +550,7 @@ private fun TraceLane(
             color = if (progressPct >= 85) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.primaryContainer
         ) {
             Text(
-                text = if (progressPct >= 85) "Great Tracing! ($progressPct%)" else "Trace the dotted line • $progressPct%",
+                text = if (progressPct >= 85) "Great Tracing! ($progressPct%)" else "Trace the lines • $progressPct%",
                 style = MaterialTheme.typography.labelLarge,
                 color = if (progressPct >= 85) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
@@ -484,11 +567,11 @@ private fun TraceLane(
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                    .aspectRatio(aspect, matchHeightConstraintsFirst = true)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.White)
                     .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
-                    .pointerInput(guide.id, isBoardLocked, state.selectedPresetIndex, state.isRainbow) {
+                    .pointerInput(guide.id, bundleGuide?.templateId, isBoardLocked, state.selectedPresetIndex, state.isRainbow) {
                         detectDragGestures(
                             onDragStart = { pos ->
                                 if (!isBoardLocked && size.width > 0 && size.height > 0) {
@@ -511,52 +594,63 @@ private fun TraceLane(
                     }
                     .testTag("trace_canvas_$playerIndex")
             ) {
+                if (bundleGuide != null && !bundleGuide.underlayBitmap.isRecycled) {
+                    Image(
+                        bitmap = bundleGuide.underlayBitmap.asImageBitmap(),
+                        contentDescription = bundleGuide.title,
+                        contentScale = ContentScale.FillBounds,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
+
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val w = size.width
                     val h = size.height
 
-                    // Light notebook horizontal guidelines for letters
-                    if (guide.category == TraceCategory.LETTERS) {
-                        listOf(0.18f, 0.50f, 0.82f).forEachIndexed { idx, y ->
-                            drawLine(
-                                color = Color(0xFF93C5FD).copy(alpha = 0.5f),
-                                start = Offset(0.06f * w, y * h),
-                                end = Offset(0.94f * w, y * h),
-                                strokeWidth = 2.5f,
-                                pathEffect = if (idx == 1) PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f) else null
+                    if (bundleGuide == null) {
+                        // Light notebook horizontal guidelines for letters
+                        if (guide.category == TraceCategory.LETTERS) {
+                            listOf(0.18f, 0.50f, 0.82f).forEachIndexed { idx, y ->
+                                drawLine(
+                                    color = Color(0xFF93C5FD).copy(alpha = 0.5f),
+                                    start = Offset(0.06f * w, y * h),
+                                    end = Offset(0.94f * w, y * h),
+                                    strokeWidth = 2.5f,
+                                    pathEffect = if (idx == 1) PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f) else null
+                                )
+                            }
+                        }
+
+                        // Dotted guide strokes
+                        val dottedStroke = Stroke(
+                            width = (w * 0.024f).coerceIn(6f, 12f),
+                            cap = StrokeCap.Round,
+                            join = StrokeJoin.Round,
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 16f), 0f)
+                        )
+                        guide.paths.forEach { pathPts ->
+                            if (pathPts.size >= 2) {
+                                val p = Path().apply {
+                                    moveTo(pathPts[0].first * w, pathPts[0].second * h)
+                                    for (i in 1 until pathPts.size) lineTo(pathPts[i].first * w, pathPts[i].second * h)
+                                }
+                                drawPath(p, color = Color(0xFFCBD5E1), style = dottedStroke)
+                            }
+                        }
+
+                        // Green Start Dot on first guide point
+                        guide.paths.firstOrNull()?.firstOrNull()?.let { (sx, sy) ->
+                            drawCircle(
+                                color = Color(0xFF10B981).copy(alpha = 0.25f),
+                                radius = (w * 0.048f).coerceAtLeast(14f),
+                                center = Offset(sx * w, sy * h)
+                            )
+                            drawCircle(
+                                color = Color(0xFF10B981),
+                                radius = (w * 0.026f).coerceAtLeast(8f),
+                                center = Offset(sx * w, sy * h)
                             )
                         }
-                    }
-
-                    // Dotted guide strokes
-                    val dottedStroke = Stroke(
-                        width = (w * 0.024f).coerceIn(6f, 12f),
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 16f), 0f)
-                    )
-                    guide.paths.forEach { pathPts ->
-                        if (pathPts.size >= 2) {
-                            val p = Path().apply {
-                                moveTo(pathPts[0].first * w, pathPts[0].second * h)
-                                for (i in 1 until pathPts.size) lineTo(pathPts[i].first * w, pathPts[i].second * h)
-                            }
-                            drawPath(p, color = Color(0xFFCBD5E1), style = dottedStroke)
-                        }
-                    }
-
-                    // Green Start Dot on first guide point
-                    guide.paths.firstOrNull()?.firstOrNull()?.let { (sx, sy) ->
-                        drawCircle(
-                            color = Color(0xFF10B981).copy(alpha = 0.25f),
-                            radius = (w * 0.048f).coerceAtLeast(14f),
-                            center = Offset(sx * w, sy * h)
-                        )
-                        drawCircle(
-                            color = Color(0xFF10B981),
-                            radius = (w * 0.026f).coerceAtLeast(8f),
-                            center = Offset(sx * w, sy * h)
-                        )
                     }
 
                     // Student's traced strokes
@@ -662,6 +756,44 @@ private fun TraceLane(
             }
         }
     }
+}
+
+private fun renderBundleTraceToBitmap(
+    bundleGuide: BundleTraceGuide,
+    strokes: List<TraceStroke>
+): Bitmap {
+    val w = bundleGuide.underlayBitmap.width
+    val h = bundleGuide.underlayBitmap.height
+    val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    val canvas = AndroidCanvas(bmp)
+    canvas.drawColor(AndroidColor.WHITE)
+    if (!bundleGuide.underlayBitmap.isRecycled) {
+        canvas.drawBitmap(bundleGuide.underlayBitmap, null, Rect(0, 0, w, h), null)
+    }
+
+    val drawPaint = AndroidPaint(AndroidPaint.ANTI_ALIAS_FLAG).apply {
+        style = AndroidPaint.Style.STROKE
+        strokeWidth = w * 0.032f
+        strokeCap = AndroidPaint.Cap.ROUND
+        strokeJoin = AndroidPaint.Join.ROUND
+    }
+    strokes.forEach { stroke ->
+        val pts = stroke.points.map { (it.first * w) to (it.second * h) }
+        if (stroke.isRainbow) {
+            for (i in 1 until pts.size) {
+                drawPaint.color = AndroidColor.HSVToColor(floatArrayOf(((i * 15) % 360).toFloat(), 0.88f, 0.96f))
+                canvas.drawLine(pts[i - 1].first, pts[i - 1].second, pts[i].first, pts[i].second, drawPaint)
+            }
+        } else if (pts.size >= 2) {
+            drawPaint.color = stroke.color.toArgb()
+            val p = AndroidPath().apply {
+                moveTo(pts[0].first, pts[0].second)
+                for (i in 1 until pts.size) lineTo(pts[i].first, pts[i].second)
+            }
+            canvas.drawPath(p, drawPaint)
+        }
+    }
+    return bmp
 }
 
 private fun renderTraceToBitmap(

@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Visibility
@@ -45,16 +47,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.bundles.BundleCrossGameAdapter
+import com.example.bundles.BundleDrawingPickerDialog
+import com.example.bundles.BundleSegmentedPuzzle
+import com.example.data.ColoringTemplateEntity
 import com.example.game.shared.VectorArtPuzzleCatalog
 import com.example.game.shared.drawVectorColorPuzzle
 import com.example.game.shared.renderVectorPuzzleToBitmap
@@ -77,11 +86,12 @@ private data class ColorByNumberLaneState(
 /**
  * Game 2: Color by Number / Math Color (1–4 Player Vertical Split-Screen Ready).
  * - Teacher toggles between Class 1–2 (numbers 1–5) and Class 3–5 (quick sums like 2 + 3, 6 - 2).
- * - Presets 1–5 match the clues; completing all regions triggers Winner Celebration!
+ * - Supports both built-in vector puzzles and any downloaded Bundle drawings (auto-segmented)!
  */
 @Composable
 fun ColorByNumberStageScreen(
     uiState: DrawableUiState,
+    bundleTemplates: List<ColoringTemplateEntity> = emptyList(),
     onNavigateBack: () -> Unit,
     onPlayerCountChange: (Int) -> Unit,
     onEditPlayerName: (Int) -> Unit,
@@ -98,8 +108,18 @@ fun ColorByNumberStageScreen(
     var puzzleIndex by remember { mutableIntStateOf(0) }
     var isMathMode by remember { mutableStateOf(false) } // false = Class 1-2 (1-5), true = Class 3-5 (Math)
     var showReference by remember { mutableStateOf(false) }
+    var showBundlePicker by remember { mutableStateOf(false) }
+    var selectedBundleTemplate by remember { mutableStateOf<ColoringTemplateEntity?>(null) }
+
+    val bundlePuzzle by produceState<BundleSegmentedPuzzle?>(initialValue = null, selectedBundleTemplate?.id) {
+        val target = selectedBundleTemplate
+        value = if (target != null) BundleCrossGameAdapter.loadSegmentedPuzzle(target) else null
+    }
 
     val puzzle = VectorArtPuzzleCatalog.allPuzzles[puzzleIndex % VectorArtPuzzleCatalog.allPuzzles.size]
+    val activeTitle = bundlePuzzle?.title ?: puzzle.title
+    val activeRegionCount = bundlePuzzle?.regions?.size ?: puzzle.regions.size
+
     val laneStates = remember {
         mutableStateListOf(
             ColorByNumberLaneState(),
@@ -109,8 +129,18 @@ fun ColorByNumberStageScreen(
         )
     }
 
-    val referenceBitmap = remember(puzzle.id) {
-        renderVectorPuzzleToBitmap(puzzle, emptyMap(), showReferenceColors = true, sizePx = 512)
+    val referenceBitmap = remember(puzzle.id, bundlePuzzle?.templateId) {
+        val bp = bundlePuzzle
+        if (bp != null) {
+            bp.renderBitmap(
+                filledRegionColors = emptyMap(),
+                showClues = false,
+                isMathMode = false,
+                showReferenceColors = true
+            )
+        } else {
+            renderVectorPuzzleToBitmap(puzzle, emptyMap(), showReferenceColors = true, sizePx = 512)
+        }
     }
 
     fun resetAllLanes() {
@@ -120,11 +150,26 @@ fun ColorByNumberStageScreen(
         onDismissWinnerCelebration()
     }
 
-    DisposableEffect(puzzle.id, uiState.playerCount) {
+    fun renderLaneBitmap(idx: Int, sizePx: Int): Bitmap {
+        val bp = bundlePuzzle
+        return if (bp != null) {
+            val intMap = laneStates[idx].filledRegions.mapNotNull { (k, v) ->
+                k.toIntOrNull()?.let { it to v }
+            }.toMap()
+            bp.renderBitmap(
+                filledRegionColors = intMap,
+                showClues = false,
+                isMathMode = isMathMode,
+                showReferenceColors = false
+            )
+        } else {
+            renderVectorPuzzleToBitmap(puzzle, laneStates[idx].filledRegions, sizePx = sizePx)
+        }
+    }
+
+    DisposableEffect(puzzle.id, bundlePuzzle?.templateId, uiState.playerCount) {
         onRegisterSnapshotProvider {
-            (0 until uiState.playerCount).map { idx ->
-                renderVectorPuzzleToBitmap(puzzle, laneStates[idx].filledRegions, sizePx = 640)
-            }
+            (0 until uiState.playerCount).map { idx -> renderLaneBitmap(idx, 640) }
         }
         onDispose { onRegisterSnapshotProvider(null) }
     }
@@ -132,7 +177,7 @@ fun ColorByNumberStageScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         MultiplayerSplitStage(
             game = uiState.activeGame,
-            sessionSubtitle = "${puzzle.title} • ${if (isMathMode) "Class 3–5 Math" else "Class 1–2 (1–5)"}",
+            sessionSubtitle = "$activeTitle • ${if (isMathMode) "Class 3–5 Math" else "Class 1–2 (1–5)"}",
             playerCount = uiState.playerCount,
             playerNames = uiState.playerNames,
             timerRemainingSeconds = uiState.timerRemainingSeconds,
@@ -157,15 +202,37 @@ fun ColorByNumberStageScreen(
                     Text(if (isMathMode) "Class 3–5" else "Class 1–2")
                 }
 
+                // Bundle Art Picker (when any Bundle is installed)
+                if (bundleTemplates.isNotEmpty()) {
+                    FilledTonalButton(
+                        onClick = { showBundlePicker = true },
+                        modifier = Modifier.testTag("cbn_bundle_art_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Inventory2,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(if (selectedBundleTemplate != null) "Bundle Art ✓" else "Bundle Art")
+                    }
+                }
+
                 // Cycle Picture
                 FilledTonalButton(
                     onClick = {
-                        puzzleIndex = (puzzleIndex + 1) % VectorArtPuzzleCatalog.allPuzzles.size
+                        val currentBundle = selectedBundleTemplate
+                        if (currentBundle != null && bundleTemplates.isNotEmpty()) {
+                            val curIdx = bundleTemplates.indexOfFirst { it.id == currentBundle.id }
+                            selectedBundleTemplate = bundleTemplates[(curIdx + 1) % bundleTemplates.size]
+                        } else {
+                            puzzleIndex = (puzzleIndex + 1) % VectorArtPuzzleCatalog.allPuzzles.size
+                        }
                         resetAllLanes()
                     },
                     modifier = Modifier.testTag("cbn_next_puzzle_button")
                 ) {
-                    Text(puzzle.title)
+                    Text(activeTitle)
                 }
 
                 // Reference Preview Toggle
@@ -183,10 +250,8 @@ fun ColorByNumberStageScreen(
                 // Save All
                 Button(
                     onClick = {
-                        val bitmaps = (0 until uiState.playerCount).map { idx ->
-                            renderVectorPuzzleToBitmap(puzzle, laneStates[idx].filledRegions, sizePx = 768)
-                        }
-                        onSaveArtworks("Color by Number — ${puzzle.title}", bitmaps)
+                        val bitmaps = (0 until uiState.playerCount).map { idx -> renderLaneBitmap(idx, 768) }
+                        onSaveArtworks("Color by Number — $activeTitle", bitmaps)
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.tertiary,
@@ -212,15 +277,36 @@ fun ColorByNumberStageScreen(
             }
         ) { playerIndex, laneTheme, laneModifier ->
             val state = laneStates[playerIndex]
+            val activeBundle = bundlePuzzle
+            val bundleRenderBitmap = remember(activeBundle?.templateId, state.filledRegions, isMathMode) {
+                activeBundle?.let { bp ->
+                    val intMap = state.filledRegions.mapNotNull { (k, v) ->
+                        k.toIntOrNull()?.let { it to v }
+                    }.toMap()
+                    bp.renderBitmap(
+                        filledRegionColors = intMap,
+                        showClues = true,
+                        isMathMode = isMathMode,
+                        showReferenceColors = false
+                    )
+                }
+            }
+
             ColorByNumberLane(
                 playerIndex = playerIndex,
                 isSinglePlayer = uiState.playerCount == 1,
                 laneTheme = laneTheme,
-                puzzleTitle = puzzle.title,
-                puzzleRegionsCount = puzzle.regions.size,
+                puzzleTitle = activeTitle,
+                puzzleRegionsCount = activeRegionCount,
                 state = state,
                 isMathMode = isMathMode,
                 isBoardLocked = uiState.isBoardLocked,
+                bundleBitmap = bundleRenderBitmap,
+                canvasAspectRatio = if (activeBundle != null) {
+                    activeBundle.width.toFloat() / activeBundle.height.toFloat()
+                } else {
+                    1f
+                },
                 drawPuzzle = { scope ->
                     scope.drawVectorColorPuzzle(
                         puzzle = puzzle,
@@ -234,25 +320,50 @@ fun ColorByNumberStageScreen(
                 },
                 onTapCanvas = { nx, ny ->
                     if (uiState.isBoardLocked) return@ColorByNumberLane
-                    val region = puzzle.hitTest(nx, ny) ?: return@ColorByNumberLane
-                    if (state.filledRegions.containsKey(region.id)) return@ColorByNumberLane
+                    val bp = bundlePuzzle
+                    if (bp != null) {
+                        val region = bp.hitTest(nx, ny) ?: return@ColorByNumberLane
+                        val key = region.regionId.toString()
+                        if (state.filledRegions.containsKey(key)) return@ColorByNumberLane
 
-                    if (region.targetColorIndex == state.selectedPresetIndex) {
-                        onPlayTapPop()
-                        val updatedMap = state.filledRegions + (region.id to state.selectedPresetIndex)
-                        val isNowDone = updatedMap.size >= puzzle.regions.size
-                        laneStates[playerIndex] = state.copy(
-                            filledRegions = updatedMap,
-                            hintText = null,
-                            completed = isNowDone
-                        )
-                        if (isNowDone && !state.completed) {
-                            onTriggerWinner(playerIndex, puzzle.title)
+                        if (region.targetColorIndex == state.selectedPresetIndex) {
+                            onPlayTapPop()
+                            val updatedMap = state.filledRegions + (key to state.selectedPresetIndex)
+                            val isNowDone = updatedMap.size >= bp.regions.size
+                            laneStates[playerIndex] = state.copy(
+                                filledRegions = updatedMap,
+                                hintText = null,
+                                completed = isNowDone
+                            )
+                            if (isNowDone && !state.completed) {
+                                onTriggerWinner(playerIndex, bp.title)
+                            }
+                        } else {
+                            onPlayGentleNudge()
+                            val clue = if (isMathMode) "Solve ${region.mathClue}!" else "Try color #${region.targetNumber}!"
+                            laneStates[playerIndex] = state.copy(hintText = clue)
                         }
                     } else {
-                        onPlayGentleNudge()
-                        val clue = if (isMathMode) "Solve ${region.mathClue}!" else "Try color #${region.targetNumber}!"
-                        laneStates[playerIndex] = state.copy(hintText = clue)
+                        val region = puzzle.hitTest(nx, ny) ?: return@ColorByNumberLane
+                        if (state.filledRegions.containsKey(region.id)) return@ColorByNumberLane
+
+                        if (region.targetColorIndex == state.selectedPresetIndex) {
+                            onPlayTapPop()
+                            val updatedMap = state.filledRegions + (region.id to state.selectedPresetIndex)
+                            val isNowDone = updatedMap.size >= puzzle.regions.size
+                            laneStates[playerIndex] = state.copy(
+                                filledRegions = updatedMap,
+                                hintText = null,
+                                completed = isNowDone
+                            )
+                            if (isNowDone && !state.completed) {
+                                onTriggerWinner(playerIndex, puzzle.title)
+                            }
+                        } else {
+                            onPlayGentleNudge()
+                            val clue = if (isMathMode) "Solve ${region.mathClue}!" else "Try color #${region.targetNumber}!"
+                            laneStates[playerIndex] = state.copy(hintText = clue)
+                        }
                     }
                 },
                 onClearLane = {
@@ -273,6 +384,23 @@ fun ColorByNumberStageScreen(
             )
         }
 
+        if (showBundlePicker) {
+            BundleDrawingPickerDialog(
+                gameTitle = "Color by Number",
+                bundleTemplates = bundleTemplates,
+                selectedBundleTemplateId = selectedBundleTemplate?.id,
+                onSelectBundleTemplate = { picked ->
+                    selectedBundleTemplate = picked
+                    resetAllLanes()
+                },
+                onUseBuiltInPuzzles = {
+                    selectedBundleTemplate = null
+                    resetAllLanes()
+                },
+                onDismiss = { showBundlePicker = false }
+            )
+        }
+
         uiState.winnerCelebration?.takeIf { it.isVisible }?.let { celebration ->
             WinnerCelebrationOverlay(
                 winnerPlayerIndex = celebration.winnerPlayerIndex,
@@ -281,7 +409,13 @@ fun ColorByNumberStageScreen(
                 templateTitle = celebration.templateTitle,
                 onKeepColoring = onDismissWinnerCelebration,
                 onPlayNewRound = {
-                    puzzleIndex = (puzzleIndex + 1) % VectorArtPuzzleCatalog.allPuzzles.size
+                    val cur = selectedBundleTemplate
+                    if (cur != null && bundleTemplates.isNotEmpty()) {
+                        val idx = bundleTemplates.indexOfFirst { it.id == cur.id }
+                        selectedBundleTemplate = bundleTemplates[(idx + 1) % bundleTemplates.size]
+                    } else {
+                        puzzleIndex = (puzzleIndex + 1) % VectorArtPuzzleCatalog.allPuzzles.size
+                    }
                     resetAllLanes()
                 }
             )
@@ -299,6 +433,8 @@ private fun ColorByNumberLane(
     state: ColorByNumberLaneState,
     isMathMode: Boolean,
     isBoardLocked: Boolean,
+    bundleBitmap: Bitmap?,
+    canvasAspectRatio: Float,
     drawPuzzle: (androidx.compose.ui.graphics.drawscope.DrawScope) -> Unit,
     onSelectPreset: (Int) -> Unit,
     onTapCanvas: (Float, Float) -> Unit,
@@ -367,11 +503,11 @@ private fun ColorByNumberLane(
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                    .aspectRatio(canvasAspectRatio, matchHeightConstraintsFirst = true)
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color.White)
                     .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
-                    .pointerInput(puzzleTitle, isMathMode, isBoardLocked, state.selectedPresetIndex, state.filledRegions) {
+                    .pointerInput(puzzleTitle, isMathMode, isBoardLocked, state.selectedPresetIndex, state.filledRegions, bundleBitmap) {
                         detectTapGestures { offset ->
                             if (!isBoardLocked && size.width > 0 && size.height > 0) {
                                 onTapCanvas(offset.x / size.width.toFloat(), offset.y / size.height.toFloat())
@@ -380,8 +516,17 @@ private fun ColorByNumberLane(
                     }
                     .testTag("cbn_canvas_$playerIndex")
             ) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    drawPuzzle(this)
+                if (bundleBitmap != null && !bundleBitmap.isRecycled) {
+                    Image(
+                        bitmap = bundleBitmap.asImageBitmap(),
+                        contentDescription = puzzleTitle,
+                        contentScale = ContentScale.FillBounds,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        drawPuzzle(this)
+                    }
                 }
             }
         }

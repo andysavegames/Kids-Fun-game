@@ -1,0 +1,309 @@
+{
+  "bundleId": "color-fill-bundle-4",
+  "title": "Color Fill Bundle 4: Fairy Tales & Fantasy",
+  "version": 1,
+  "itemCount": 50,
+  "description": "Unicorns & Ponies, Dragons & Knights, Mermaids & Sea Magic, Fairies & Magic, and Royal Castles! Ready for all split-screen art games.",
+  "items": [
+    {
+      "id": "b4_001",
+      "title": "Magic Unicorn",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_001.png"
+    },
+    {
+      "id": "b4_002",
+      "title": "Flying Pegasus",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_002.png"
+    },
+    {
+      "id": "b4_003",
+      "title": "Royal Unicorn",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_003.png"
+    },
+    {
+      "id": "b4_004",
+      "title": "Winged Unicorn",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_004.png"
+    },
+    {
+      "id": "b4_005",
+      "title": "Baby Pony",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_005.png"
+    },
+    {
+      "id": "b4_006",
+      "title": "Starlight Unicorn",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_006.png"
+    },
+    {
+      "id": "b4_007",
+      "title": "Cloud Pony",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_007.png"
+    },
+    {
+      "id": "b4_008",
+      "title": "Princess Unicorn",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_008.png"
+    },
+    {
+      "id": "b4_009",
+      "title": "Rainbow Foal",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_009.png"
+    },
+    {
+      "id": "b4_010",
+      "title": "Dream Unicorn",
+      "category": "Unicorns & Ponies",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_010.png"
+    },
+    {
+      "id": "b4_011",
+      "title": "Baby Dragon",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_011.png"
+    },
+    {
+      "id": "b4_012",
+      "title": "Knight Shield",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_012.png"
+    },
+    {
+      "id": "b4_013",
+      "title": "Knight Helmet",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_013.png"
+    },
+    {
+      "id": "b4_014",
+      "title": "Magic Sword",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_014.png"
+    },
+    {
+      "id": "b4_015",
+      "title": "Dragon Egg",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_015.png"
+    },
+    {
+      "id": "b4_016",
+      "title": "Royal Banner",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_016.png"
+    },
+    {
+      "id": "b4_017",
+      "title": "Treasure Key",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_017.png"
+    },
+    {
+      "id": "b4_018",
+      "title": "Castle Gate",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_018.png"
+    },
+    {
+      "id": "b4_019",
+      "title": "Fire Dragon Head",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_019.png"
+    },
+    {
+      "id": "b4_020",
+      "title": "Knight Tower",
+      "category": "Dragons & Knights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_020.png"
+    },
+    {
+      "id": "b4_021",
+      "title": "Mermaid Tail",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_021.png"
+    },
+    {
+      "id": "b4_022",
+      "title": "Pearl Clam",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_022.png"
+    },
+    {
+      "id": "b4_023",
+      "title": "Sea Crown",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_023.png"
+    },
+    {
+      "id": "b4_024",
+      "title": "Treasure Chest",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_024.png"
+    },
+    {
+      "id": "b4_025",
+      "title": "Magic Seashell",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_025.png"
+    },
+    {
+      "id": "b4_026",
+      "title": "Message Bottle",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_026.png"
+    },
+    {
+      "id": "b4_027",
+      "title": "Starfish Wand",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_027.png"
+    },
+    {
+      "id": "b4_028",
+      "title": "Coral Castle",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_028.png"
+    },
+    {
+      "id": "b4_029",
+      "title": "Sea Horse",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_029.png"
+    },
+    {
+      "id": "b4_030",
+      "title": "Ocean Trident",
+      "category": "Mermaids & Sea Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_030.png"
+    },
+    {
+      "id": "b4_031",
+      "title": "Fairy Wings",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_031.png"
+    },
+    {
+      "id": "b4_032",
+      "title": "Toadstool House",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_032.png"
+    },
+    {
+      "id": "b4_033",
+      "title": "Magic Wand",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_033.png"
+    },
+    {
+      "id": "b4_034",
+      "title": "Crystal Ball",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_034.png"
+    },
+    {
+      "id": "b4_035",
+      "title": "Potion Bottle",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_035.png"
+    },
+    {
+      "id": "b4_036",
+      "title": "Fairy Lantern",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_036.png"
+    },
+    {
+      "id": "b4_037",
+      "title": "Magic Spell Book",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_037.png"
+    },
+    {
+      "id": "b4_038",
+      "title": "Enchanted Tree",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_038.png"
+    },
+    {
+      "id": "b4_039",
+      "title": "Princess Tiara",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_039.png"
+    },
+    {
+      "id": "b4_040",
+      "title": "Magic Carpet",
+      "category": "Fairies & Magic",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_040.png"
+    },
+    {
+      "id": "b4_041",
+      "title": "Royal Carriage",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_041.png"
+    },
+    {
+      "id": "b4_042",
+      "title": "Golden Crown",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_042.png"
+    },
+    {
+      "id": "b4_043",
+      "title": "Magic Mirror",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_043.png"
+    },
+    {
+      "id": "b4_044",
+      "title": "Royal Throne",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_044.png"
+    },
+    {
+      "id": "b4_045",
+      "title": "Rose in Dome",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_045.png"
+    },
+    {
+      "id": "b4_046",
+      "title": "Storybook Castle",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_046.png"
+    },
+    {
+      "id": "b4_047",
+      "title": "Feather Quill",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_047.png"
+    },
+    {
+      "id": "b4_048",
+      "title": "Glass Slipper",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_048.png"
+    },
+    {
+      "id": "b4_049",
+      "title": "Royal Drum",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_049.png"
+    },
+    {
+      "id": "b4_050",
+      "title": "Royal Goblet",
+      "category": "Princes & Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_050.png"
+    }
+  ]
+}

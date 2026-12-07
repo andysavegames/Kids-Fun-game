@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.ColorLens
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.FormatColorFill
+import androidx.compose.material.icons.rounded.OpenWith
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -250,13 +251,20 @@ private fun DrawingCanvasArea(
 
     var zoomScale by remember(templateKey) { mutableFloatStateOf(1.0f) }
     var panOffset by remember(templateKey) { mutableStateOf(Offset.Zero) }
+    var isPanMode by remember(templateKey) { mutableStateOf(false) }
     val currentZoom by rememberUpdatedState(zoomScale)
     val currentPan by rememberUpdatedState(panOffset)
+    val currentPanMode by rememberUpdatedState(isPanMode)
 
     LaunchedEffect(zoomScale) {
         if (zoomScale <= 1.01f) {
             panOffset = Offset.Zero
+            isPanMode = false
         }
+    }
+
+    LaunchedEffect(playerState.tool) {
+        isPanMode = false
     }
 
     val bitmapPaint = remember {
@@ -280,62 +288,51 @@ private fun DrawingCanvasArea(
                     .pointerInput(playerIndex, templateKey) {
                         awaitPointerEventScope {
                             val activePointers = mutableMapOf<PointerId, Offset>()
-                            var isTwoFingerPanning = false
-                            var lastTwoFingerCentroid: Offset? = null
+                            var panPointerId: PointerId? = null
+                            var lastPanPos: Offset? = null
 
                             while (true) {
                                 val event = awaitPointerEvent()
                                 if (currentLocked) continue
                                 val art = currentArt ?: continue
 
-                                val pressedChanges = event.changes.filter { it.pressed }
-
-                                // Two-finger pan mode (never triggers accidental fills or brush strokes!)
-                                if (pressedChanges.size >= 2) {
-                                    if (!isTwoFingerPanning && activePointers.isNotEmpty()) {
-                                        activePointers.clear()
-                                        currentEndStroke()
-                                    }
-                                    isTwoFingerPanning = true
-                                    var sumX = 0f
-                                    var sumY = 0f
-                                    for (c in pressedChanges) {
-                                        sumX += c.position.x
-                                        sumY += c.position.y
-                                        c.consume()
-                                    }
-                                    val centroid = Offset(sumX / pressedChanges.size, sumY / pressedChanges.size)
-                                    val prevCentroid = lastTwoFingerCentroid
-                                    if (prevCentroid != null && currentZoom > 1.0f) {
-                                        val delta = centroid - prevCentroid
-                                        val nextPan = clampPanOffset(
-                                            candidate = currentPan + delta,
-                                            containerSize = size,
-                                            bitmapWidth = art.width,
-                                            bitmapHeight = art.height,
-                                            zoomScale = currentZoom
-                                        )
-                                        panOffset = nextPan
-                                    }
-                                    lastTwoFingerCentroid = centroid
-                                    continue
-                                }
-
-                                // Reset two-finger pan latch once all fingers lift
-                                if (pressedChanges.isEmpty()) {
-                                    isTwoFingerPanning = false
-                                    lastTwoFingerCentroid = null
+                                // Dedicated Pan Icon Mode: 1-finger drag moves zoomed drawing smoothly
+                                if (currentPanMode && currentZoom > 1.01f) {
                                     if (activePointers.isNotEmpty()) {
                                         activePointers.clear()
                                         currentEndStroke()
                                     }
+                                    for (change in event.changes) {
+                                        if (change.pressed && !change.previousPressed) {
+                                            if (panPointerId == null) {
+                                                panPointerId = change.id
+                                                lastPanPos = change.position
+                                            }
+                                            change.consume()
+                                        } else if (change.pressed && change.id == panPointerId) {
+                                            val prev = lastPanPos
+                                            if (prev != null) {
+                                                val delta = change.position - prev
+                                                panOffset = clampPanOffset(
+                                                    candidate = currentPan + delta,
+                                                    containerSize = size,
+                                                    bitmapWidth = art.width,
+                                                    bitmapHeight = art.height,
+                                                    zoomScale = currentZoom
+                                                )
+                                            }
+                                            lastPanPos = change.position
+                                            change.consume()
+                                        } else if (!change.pressed && change.id == panPointerId) {
+                                            panPointerId = null
+                                            lastPanPos = null
+                                            change.consume()
+                                        }
+                                    }
                                     continue
-                                }
-
-                                // Ignore leftover single finger release right after a two-finger pan
-                                if (isTwoFingerPanning) {
-                                    event.changes.forEach { it.consume() }
-                                    continue
+                                } else {
+                                    panPointerId = null
+                                    lastPanPos = null
                                 }
 
                                 val dstRect = computeTransformedRect(
@@ -406,7 +403,7 @@ private fun DrawingCanvasArea(
                 }
             }
 
-            // Floating + / 1x / - Zoom Control Pill (Top-Left of Canvas)
+            // Floating - / 1x / + Zoom & Pan Icon Control Pill (Top-Left of Canvas)
             Row(
                 modifier = Modifier
                     .align(Alignment.TopStart)
@@ -416,7 +413,7 @@ private fun DrawingCanvasArea(
             ) {
                 Surface(
                     shape = RoundedCornerShape(50),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
                     shadowElevation = 3.dp,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
@@ -439,7 +436,10 @@ private fun DrawingCanvasArea(
                                 .clickable(enabled = canZoomOut && !isBoardLocked) {
                                     val next = (zoomScale - ZOOM_STEP).coerceAtLeast(MIN_ZOOM_SCALE)
                                     zoomScale = next
-                                    if (next <= MIN_ZOOM_SCALE + 0.01f) panOffset = Offset.Zero
+                                    if (next <= MIN_ZOOM_SCALE + 0.01f) {
+                                        panOffset = Offset.Zero
+                                        isPanMode = false
+                                    }
                                 }
                                 .testTag("lane_${playerIndex}_zoom_out"),
                             contentAlignment = Alignment.Center
@@ -464,6 +464,7 @@ private fun DrawingCanvasArea(
                                 .clickable(enabled = zoomScale > 1.01f && !isBoardLocked) {
                                     zoomScale = MIN_ZOOM_SCALE
                                     panOffset = Offset.Zero
+                                    isPanMode = false
                                 }
                                 .padding(horizontal = 5.dp, vertical = 3.dp)
                                 .testTag("lane_${playerIndex}_zoom_reset")
@@ -491,25 +492,57 @@ private fun DrawingCanvasArea(
                                 modifier = Modifier.size(17.dp)
                             )
                         }
+
+                        // Dedicated Pan / Move Icon Toggle (replaces 2-finger pan)
+                        val canPan = zoomScale > MIN_ZOOM_SCALE + 0.01f
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    when {
+                                        isPanMode && canPan -> laneTheme.accent
+                                        canPan -> MaterialTheme.colorScheme.secondaryContainer
+                                        else -> Color.Transparent
+                                    }
+                                )
+                                .clickable(enabled = canPan && !isBoardLocked) {
+                                    isPanMode = !isPanMode
+                                }
+                                .testTag("lane_${playerIndex}_pan_toggle"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.OpenWith,
+                                contentDescription = "Move Drawing",
+                                tint = when {
+                                    isPanMode && canPan -> Color.White
+                                    canPan -> MaterialTheme.colorScheme.onSecondaryContainer
+                                    else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+                                },
+                                modifier = Modifier.size(17.dp)
+                            )
+                        }
                     }
                 }
 
-                if (zoomScale > 1.05f) {
+                if (isPanMode && zoomScale > 1.05f) {
                     Surface(
                         shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.92f)
+                        color = laneTheme.accent
                     ) {
                         Text(
-                            text = "2-finger move",
+                            text = "Move On",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
                         )
                     }
                 }
             }
 
-            // Live Progress Badge + Finish Rank Badge (Top-Right of Canvas)
+            // Live Progress Badge + Background Unlocked Badge (Top-Right of Canvas)
             Row(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -517,6 +550,22 @@ private fun DrawingCanvasArea(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
+                if (playerState.completionPercent >= 80) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = Color(0xFF16A34A),
+                        shadowElevation = 2.dp
+                    ) {
+                        Text(
+                            text = "BG Ready",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color.White,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+
                 Surface(
                     shape = RoundedCornerShape(50),
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
@@ -535,34 +584,28 @@ private fun DrawingCanvasArea(
 
                 playerState.finishRank?.let { rank ->
                     val badgeBg = when (rank) {
-                        1 -> Color(0xFFF59E0B)
-                        2 -> Color(0xFF64748B)
-                        else -> Color(0xFF0EA5E9)
-                    }
-                    val badgeText = when (rank) {
-                        1 -> "1st Winner!"
-                        2 -> "2nd Done"
-                        3 -> "3rd Done"
-                        else -> "${rank}th Done"
+                        1 -> Color(0xFF16A34A)
+                        2 -> Color(0xFF0EA5E9)
+                        else -> Color(0xFF64748B)
                     }
                     Surface(
                         shape = RoundedCornerShape(50),
                         color = badgeBg,
-                        shadowElevation = 4.dp
+                        shadowElevation = 3.dp
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.EmojiEvents,
+                                imageVector = Icons.Rounded.CheckCircle,
                                 contentDescription = null,
                                 tint = Color.White,
-                                modifier = Modifier.size(15.dp)
+                                modifier = Modifier.size(14.dp)
                             )
                             Text(
-                                text = badgeText,
+                                text = "Done",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = Color.White

@@ -1,0 +1,1325 @@
+{
+  "bundleId": "color-fill-bundle-11",
+  "title": "Color Fill Bundle 11: Superheroes, Sports & Music Stars",
+  "version": 1,
+  "itemCount": 100,
+  "status": "placeholder",
+  "description": "Kid Superheroes, Hero Shields, Cricket & Football, Basketball & Tennis, Cycling & Skating, Swimming & Gymnastics, Guitars, Drums, Dance Stage, and Trophies & Medals!",
+  "canvasSpec": {
+    "width": 600,
+    "height": 800,
+    "format": "png",
+    "background": "#FFFFFF",
+    "outlineColor": "#111111",
+    "minStrokeWidthPx": 8,
+    "style": "black_and_white_closed_line_art"
+  },
+  "compatibleGames": [
+    "fill_color",
+    "color_by_number",
+    "speed_color",
+    "trace_shapes"
+  ],
+  "items": [
+    {
+      "id": "b11_001",
+      "title": "Flying Cape Kid Hero",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_001.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_002",
+      "title": "Lightning Bolt Hero",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_002.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_003",
+      "title": "Star Shield Defender",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_003.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_004",
+      "title": "Super Reader Hero",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_004.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_005",
+      "title": "Eco Planet Protector",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_005.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_006",
+      "title": "Rocket Boots Kid",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_006.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_007",
+      "title": "Rainbow Power Hero",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_007.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_008",
+      "title": "Super Science Kid",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_008.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_009",
+      "title": "Masked Ninja Hero",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_009.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_010",
+      "title": "Super Pet Sidekick",
+      "category": "Kid Superheroes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_010.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_011",
+      "title": "Star Power Emblem",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_011.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_012",
+      "title": "Lightning Crest Shield",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_012.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_013",
+      "title": "Winged Victory Badge",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_013.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_014",
+      "title": "Diamond Hero Shield",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_014.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_015",
+      "title": "Flame Burst Emblem",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_015.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_016",
+      "title": "Heart Courage Crest",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_016.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_017",
+      "title": "Super Mask & Cape",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_017.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_018",
+      "title": "Justice Star Medallion",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_018.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_019",
+      "title": "Cosmic Hero Ring",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_019.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_020",
+      "title": "Team Captain Patch",
+      "category": "Hero Badges & Shields",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_020.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_021",
+      "title": "Cricket Bat & Ball",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_021.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_022",
+      "title": "Cricket Wickets & Bails",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_022.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_023",
+      "title": "Classic Soccer Ball",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_023.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_024",
+      "title": "Soccer Goal Net",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_024.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_025",
+      "title": "Championship Cleats",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_025.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_026",
+      "title": "Goalkeeper Gloves",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_026.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_027",
+      "title": "Cricket Helmet & Pad",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_027.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_028",
+      "title": "Stadium Corner Flag",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_028.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_029",
+      "title": "Whistle & Scoreboard",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_029.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_030",
+      "title": "Soccer Jersey Number",
+      "category": "Cricket & Football",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_030.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_031",
+      "title": "Bouncing Basketball",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_031.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_032",
+      "title": "Basketball Hoop & Net",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_032.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_033",
+      "title": "Tennis Racket & Ball",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_033.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_034",
+      "title": "Badminton Shuttlecock",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_034.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_035",
+      "title": "Table Tennis Paddle",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_035.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_036",
+      "title": "Volleyball Over Net",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_036.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_037",
+      "title": "Baseball Bat & Glove",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_037.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_038",
+      "title": "Hockey Stick & Puck",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_038.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_039",
+      "title": "Bowling Pins & Ball",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_039.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_040",
+      "title": "Sports Water Bottle",
+      "category": "Basketball & Tennis",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_040.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_041",
+      "title": "Speedy Kids Bicycle",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_041.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_042",
+      "title": "Kick Scooter Ride",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_042.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_043",
+      "title": "Trick Skateboard Deck",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_043.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_044",
+      "title": "Quad Roller Skates",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_044.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_045",
+      "title": "Inline Racing Skates",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_045.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_046",
+      "title": "Safety Bike Helmet",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_046.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_047",
+      "title": "BMX Ramp Jump",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_047.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_048",
+      "title": "Ice Skating Boots",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_048.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_049",
+      "title": "Unicycle Circus Bike",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_049.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_050",
+      "title": "Finish Line Checkered Flag",
+      "category": "Cycling & Skating",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_050.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_051",
+      "title": "Swimming Goggles & Cap",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_051.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_052",
+      "title": "Kickboard & Pool Lanes",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_052.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_053",
+      "title": "Ribbon Dance Gymnast",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_053.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_054",
+      "title": "Balance Beam Star",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_054.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_055",
+      "title": "Jump Rope Workout",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_055.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_056",
+      "title": "Karate Belt & Uniform",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_056.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_057",
+      "title": "Archery Target & Bow",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_057.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_058",
+      "title": "Yoga Lotus Pose",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_058.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_059",
+      "title": "Track Hurdle Runner",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_059.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_060",
+      "title": "Diving Board Splash",
+      "category": "Swimming & Gymnastics",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_060.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_061",
+      "title": "Acoustic Six-String Guitar",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_061.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_062",
+      "title": "Rock Electric Guitar",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_062.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_063",
+      "title": "Mini Island Ukulele",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_063.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_064",
+      "title": "Grand Concert Piano",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_064.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_065",
+      "title": "Electronic Synth Keyboard",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_065.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_066",
+      "title": "Classical Violin & Bow",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_066.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_067",
+      "title": "Golden Jazz Saxophone",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_067.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_068",
+      "title": "Shiny Brass Trumpet",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_068.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_069",
+      "title": "Orchestra Harp Strings",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_069.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_070",
+      "title": "Wooden Recorder Flute",
+      "category": "Guitars & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_070.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_071",
+      "title": "Marching Snare Drum",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_071.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_072",
+      "title": "Full Rock Drum Kit",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_072.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_073",
+      "title": "Jingle Tambourine Ring",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_073.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_074",
+      "title": "Pair of Party Maracas",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_074.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_075",
+      "title": "Colorful Xylophone Bars",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_075.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_076",
+      "title": "Bongo Drum Duo",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_076.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_077",
+      "title": "Crash Cymbals Pair",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_077.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_078",
+      "title": "Orchestra Triangle",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_078.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_079",
+      "title": "Traditional Tabla Pair",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_079.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_080",
+      "title": "Wooden Castanets",
+      "category": "Drums & Percussion",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_080.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_081",
+      "title": "Retro Stage Microphone",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_081.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_082",
+      "title": "Studio Headphones",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_082.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_083",
+      "title": "Music Notes Ribbon",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_083.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_084",
+      "title": "Boombox Stereo Player",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_084.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_085",
+      "title": "Spotlight Dance Stage",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_085.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_086",
+      "title": "Ballet Slippers Pair",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_086.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_087",
+      "title": "Hip-Hop Cap & Mic",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_087.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_088",
+      "title": "Vinyl Record Disc",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_088.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_089",
+      "title": "Speaker & Sound Waves",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_089.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_090",
+      "title": "Rockstar Sunglasses",
+      "category": "Singing & Dance Stage",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_090.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_091",
+      "title": "First-Place Gold Cup",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_091.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_092",
+      "title": "Ribbon Star Medal",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_092.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_093",
+      "title": "Winner Podium Steps",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_093.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_094",
+      "title": "Champion Laurel Wreath",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_094.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_095",
+      "title": "Blue Ribbon Rosette",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_095.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_096",
+      "title": "Star Performer Award",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_096.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_097",
+      "title": "Team Spirit Banner",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_097.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_098",
+      "title": "Golden Crown Trophy",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_098.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_099",
+      "title": "Stopwatch Best Time",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_099.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b11_100",
+      "title": "Celebration Confetti Cup",
+      "category": "Trophies & Medals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_100.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    }
+  ]
+}

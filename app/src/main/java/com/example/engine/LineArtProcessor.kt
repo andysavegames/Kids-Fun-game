@@ -35,6 +35,7 @@ data class PreparedLineArt(
     val outlineOverlay: Bitmap,
     val barrierMask: BooleanArray,
     val interiorFillMask: BooleanArray,
+    val exteriorMask: BooleanArray,
     val interiorPixelCount: Int,
     val regionIds: IntArray,
     val fillableRegions: List<FillableRegion>
@@ -138,13 +139,16 @@ object LineArtProcessor {
      */
     suspend fun importBitmapToNormalizedTemplateFile(
         source: Bitmap,
-        targetFile: File
+        targetFile: File,
+        allowSmallCropped: Boolean = false
     ): File = withContext(Dispatchers.IO) {
         val maxDim = maxOf(source.width, source.height)
         val minDim = minOf(source.width, source.height)
-        if (maxDim < MIN_IMPORT_LONG_SIDE_PX || minDim < MIN_IMPORT_SHORT_SIDE_PX) {
+        val minLong = if (allowSmallCropped) 160 else MIN_IMPORT_LONG_SIDE_PX
+        val minShort = if (allowSmallCropped) 120 else MIN_IMPORT_SHORT_SIDE_PX
+        if (maxDim < minLong || minDim < minShort) {
             throw LowQualityImageException(
-                "Skipped low-quality image (${source.width}x${source.height}). Only crisp HD drawings are imported."
+                "Skipped low-quality image (${source.width}x${source.height}). Please choose a sharper drawing."
             )
         }
 
@@ -233,7 +237,7 @@ object LineArtProcessor {
             Bitmap.Config.ARGB_8888
         ).copy(Bitmap.Config.ARGB_8888, false)
 
-        val (interiorMask, interiorCount) = computeInteriorFillMask(
+        val (interiorMask, exteriorMask, interiorCount) = computeInteriorFillMask(
             barrierMask = barrierMask,
             width = CANVAS_WIDTH,
             height = CANVAS_HEIGHT
@@ -252,6 +256,7 @@ object LineArtProcessor {
             outlineOverlay = overlayBitmap,
             barrierMask = barrierMask,
             interiorFillMask = interiorMask,
+            exteriorMask = exteriorMask,
             interiorPixelCount = interiorCount,
             regionIds = regionIds,
             fillableRegions = fillableRegions
@@ -335,7 +340,7 @@ object LineArtProcessor {
         barrierMask: BooleanArray,
         width: Int,
         height: Int
-    ): Pair<BooleanArray, Int> {
+    ): Triple<BooleanArray, BooleanArray, Int> {
         val total = width * height
         val exterior = BooleanArray(total)
         val queue = IntArray(total)
@@ -409,7 +414,7 @@ object LineArtProcessor {
             }
         }
 
-        return interiorMask to interiorCount.coerceAtLeast(1)
+        return Triple(interiorMask, exterior, interiorCount.coerceAtLeast(1))
     }
 
     /**

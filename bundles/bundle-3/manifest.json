@@ -1,0 +1,309 @@
+{
+  "bundleId": "color-fill-bundle-3",
+  "title": "Color Fill Bundle 3: ABC & 123 Learning",
+  "version": 1,
+  "itemCount": 50,
+  "description": "Complete Alphabet A\u2013Z, Numbers 0\u20139 with counting dots, Geometric Shape Buddies, and School Classroom objects for Classes 1\u20135!",
+  "items": [
+    {
+      "id": "b3_001",
+      "title": "Letter A",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_001.png"
+    },
+    {
+      "id": "b3_002",
+      "title": "Letter B",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_002.png"
+    },
+    {
+      "id": "b3_003",
+      "title": "Letter C",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_003.png"
+    },
+    {
+      "id": "b3_004",
+      "title": "Letter D",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_004.png"
+    },
+    {
+      "id": "b3_005",
+      "title": "Letter E",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_005.png"
+    },
+    {
+      "id": "b3_006",
+      "title": "Letter F",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_006.png"
+    },
+    {
+      "id": "b3_007",
+      "title": "Letter G",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_007.png"
+    },
+    {
+      "id": "b3_008",
+      "title": "Letter H",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_008.png"
+    },
+    {
+      "id": "b3_009",
+      "title": "Letter I",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_009.png"
+    },
+    {
+      "id": "b3_010",
+      "title": "Letter J",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_010.png"
+    },
+    {
+      "id": "b3_011",
+      "title": "Letter K",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_011.png"
+    },
+    {
+      "id": "b3_012",
+      "title": "Letter L",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_012.png"
+    },
+    {
+      "id": "b3_013",
+      "title": "Letter M",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_013.png"
+    },
+    {
+      "id": "b3_014",
+      "title": "Letter N",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_014.png"
+    },
+    {
+      "id": "b3_015",
+      "title": "Letter O",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_015.png"
+    },
+    {
+      "id": "b3_016",
+      "title": "Letter P",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_016.png"
+    },
+    {
+      "id": "b3_017",
+      "title": "Letter Q",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_017.png"
+    },
+    {
+      "id": "b3_018",
+      "title": "Letter R",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_018.png"
+    },
+    {
+      "id": "b3_019",
+      "title": "Letter S",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_019.png"
+    },
+    {
+      "id": "b3_020",
+      "title": "Letter T",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_020.png"
+    },
+    {
+      "id": "b3_021",
+      "title": "Letter U",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_021.png"
+    },
+    {
+      "id": "b3_022",
+      "title": "Letter V",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_022.png"
+    },
+    {
+      "id": "b3_023",
+      "title": "Letter W",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_023.png"
+    },
+    {
+      "id": "b3_024",
+      "title": "Letter X",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_024.png"
+    },
+    {
+      "id": "b3_025",
+      "title": "Letter Y",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_025.png"
+    },
+    {
+      "id": "b3_026",
+      "title": "Letter Z",
+      "category": "Alphabet A\u2013Z",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_026.png"
+    },
+    {
+      "id": "b3_027",
+      "title": "Number 0",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_027.png"
+    },
+    {
+      "id": "b3_028",
+      "title": "Number 1",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_028.png"
+    },
+    {
+      "id": "b3_029",
+      "title": "Number 2",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_029.png"
+    },
+    {
+      "id": "b3_030",
+      "title": "Number 3",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_030.png"
+    },
+    {
+      "id": "b3_031",
+      "title": "Number 4",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_031.png"
+    },
+    {
+      "id": "b3_032",
+      "title": "Number 5",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_032.png"
+    },
+    {
+      "id": "b3_033",
+      "title": "Number 6",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_033.png"
+    },
+    {
+      "id": "b3_034",
+      "title": "Number 7",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_034.png"
+    },
+    {
+      "id": "b3_035",
+      "title": "Number 8",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_035.png"
+    },
+    {
+      "id": "b3_036",
+      "title": "Number 9",
+      "category": "Numbers 0\u20139",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_036.png"
+    },
+    {
+      "id": "b3_037",
+      "title": "Circle Buddy",
+      "category": "Shapes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_037.png"
+    },
+    {
+      "id": "b3_038",
+      "title": "Square Buddy",
+      "category": "Shapes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_038.png"
+    },
+    {
+      "id": "b3_039",
+      "title": "Triangle Buddy",
+      "category": "Shapes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_039.png"
+    },
+    {
+      "id": "b3_040",
+      "title": "Star Buddy",
+      "category": "Shapes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_040.png"
+    },
+    {
+      "id": "b3_041",
+      "title": "Heart Buddy",
+      "category": "Shapes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_041.png"
+    },
+    {
+      "id": "b3_042",
+      "title": "Diamond Gem",
+      "category": "Shapes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_042.png"
+    },
+    {
+      "id": "b3_043",
+      "title": "Hexagon Hive",
+      "category": "Shapes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_043.png"
+    },
+    {
+      "id": "b3_044",
+      "title": "Giant Pencil",
+      "category": "School & Classroom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_044.png"
+    },
+    {
+      "id": "b3_045",
+      "title": "School Backpack",
+      "category": "School & Classroom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_045.png"
+    },
+    {
+      "id": "b3_046",
+      "title": "World Globe",
+      "category": "School & Classroom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_046.png"
+    },
+    {
+      "id": "b3_047",
+      "title": "Open Storybook",
+      "category": "School & Classroom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_047.png"
+    },
+    {
+      "id": "b3_048",
+      "title": "Crayon Box",
+      "category": "School & Classroom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_048.png"
+    },
+    {
+      "id": "b3_049",
+      "title": "Classroom Board",
+      "category": "School & Classroom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_049.png"
+    },
+    {
+      "id": "b3_050",
+      "title": "Teacher Apple",
+      "category": "School & Classroom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_050.png"
+    }
+  ]
+}

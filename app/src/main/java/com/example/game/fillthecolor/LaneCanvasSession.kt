@@ -11,6 +11,12 @@ import com.example.engine.PreparedLineArt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+enum class FloodFillResult {
+    CHANGED,
+    NO_CHANGE,
+    BACKGROUND_LOCKED
+}
+
 data class CompletionEvaluation(
     val progressPercent: Int,
     val isFullyComplete: Boolean,
@@ -120,10 +126,17 @@ class LaneCanvasSession(
         normX: Float,
         normY: Float,
         fillColorArgb: Int,
-        barrierMask: BooleanArray
-    ): Boolean = withContext(Dispatchers.Default) {
+        barrierMask: BooleanArray,
+        exteriorMask: BooleanArray,
+        allowBackgroundFill: Boolean
+    ): FloodFillResult = withContext(Dispatchers.Default) {
         val px = (normX * width).toInt().coerceIn(0, width - 1)
         val py = (normY * height).toInt().coerceIn(0, height - 1)
+        val seedIdx = py * width + px
+
+        if (seedIdx in exteriorMask.indices && exteriorMask[seedIdx] && !allowBackgroundFill) {
+            return@withContext FloodFillResult.BACKGROUND_LOCKED
+        }
 
         synchronized(lock) {
             val beforeSnapshot = BitmapSnapshot.capture(colorBitmap)
@@ -140,8 +153,10 @@ class LaneCanvasSession(
                 }
                 undoStack.addLast(beforeSnapshot)
                 redoStack.clear()
+                FloodFillResult.CHANGED
+            } else {
+                FloodFillResult.NO_CHANGE
             }
-            changed
         }
     }
 

@@ -1,0 +1,309 @@
+{
+  "bundleId": "color-fill-bundle-2",
+  "title": "Color Fill Bundle 2: Festivals & Holidays",
+  "version": 1,
+  "itemCount": 50,
+  "description": "Diwali & Lights, Christmas & Winter, Birthday & Party, Spring & Easter, and Halloween Costumes! Usable across Fill the Color, Color by Number, Speed Color & Trace.",
+  "items": [
+    {
+      "id": "b2_001",
+      "title": "Diwali Diya Lamp",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_001.png"
+    },
+    {
+      "id": "b2_002",
+      "title": "Rangoli Mandala",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_002.png"
+    },
+    {
+      "id": "b2_003",
+      "title": "Festive Lantern",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_003.png"
+    },
+    {
+      "id": "b2_004",
+      "title": "Fireworks Sky",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_004.png"
+    },
+    {
+      "id": "b2_005",
+      "title": "Festive Kalash Pot",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_005.png"
+    },
+    {
+      "id": "b2_006",
+      "title": "Festive Candle",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_006.png"
+    },
+    {
+      "id": "b2_007",
+      "title": "Flower Garland",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_007.png"
+    },
+    {
+      "id": "b2_008",
+      "title": "Sparkler Star",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_008.png"
+    },
+    {
+      "id": "b2_009",
+      "title": "Festive Sweets Tray",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_009.png"
+    },
+    {
+      "id": "b2_010",
+      "title": "Lotus Diya",
+      "category": "Diwali & Lights",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_010.png"
+    },
+    {
+      "id": "b2_011",
+      "title": "Christmas Tree",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_011.png"
+    },
+    {
+      "id": "b2_012",
+      "title": "Happy Snowman",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_012.png"
+    },
+    {
+      "id": "b2_013",
+      "title": "Santa Hat",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_013.png"
+    },
+    {
+      "id": "b2_014",
+      "title": "Gingerbread House",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_014.png"
+    },
+    {
+      "id": "b2_015",
+      "title": "Candy Cane",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_015.png"
+    },
+    {
+      "id": "b2_016",
+      "title": "Holiday Bell",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_016.png"
+    },
+    {
+      "id": "b2_017",
+      "title": "Holiday Wreath",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_017.png"
+    },
+    {
+      "id": "b2_018",
+      "title": "Cozy Mitten",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_018.png"
+    },
+    {
+      "id": "b2_019",
+      "title": "Cute Reindeer",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_019.png"
+    },
+    {
+      "id": "b2_020",
+      "title": "Giant Snowflake",
+      "category": "Christmas & Winter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_020.png"
+    },
+    {
+      "id": "b2_021",
+      "title": "Birthday Cake",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_021.png"
+    },
+    {
+      "id": "b2_022",
+      "title": "Party Balloons",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_022.png"
+    },
+    {
+      "id": "b2_023",
+      "title": "Birthday Hat",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_023.png"
+    },
+    {
+      "id": "b2_024",
+      "title": "Surprise Gift Box",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_024.png"
+    },
+    {
+      "id": "b2_025",
+      "title": "Party Cupcake",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_025.png"
+    },
+    {
+      "id": "b2_026",
+      "title": "Ice Cream Sundae",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_026.png"
+    },
+    {
+      "id": "b2_027",
+      "title": "Party Banner",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_027.png"
+    },
+    {
+      "id": "b2_028",
+      "title": "Star Pinata",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_028.png"
+    },
+    {
+      "id": "b2_029",
+      "title": "Party Horn",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_029.png"
+    },
+    {
+      "id": "b2_030",
+      "title": "Sweet Lollipop",
+      "category": "Birthday & Party",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_030.png"
+    },
+    {
+      "id": "b2_031",
+      "title": "Easter Egg",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_031.png"
+    },
+    {
+      "id": "b2_032",
+      "title": "Easter Bunny",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_032.png"
+    },
+    {
+      "id": "b2_033",
+      "title": "Egg Basket",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_033.png"
+    },
+    {
+      "id": "b2_034",
+      "title": "Spring Chick",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_034.png"
+    },
+    {
+      "id": "b2_035",
+      "title": "Spring Kite",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_035.png"
+    },
+    {
+      "id": "b2_036",
+      "title": "Tulip Pot",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_036.png"
+    },
+    {
+      "id": "b2_037",
+      "title": "Pinwheel",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_037.png"
+    },
+    {
+      "id": "b2_038",
+      "title": "Spring Rainbow",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_038.png"
+    },
+    {
+      "id": "b2_039",
+      "title": "Garden Birdhouse",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_039.png"
+    },
+    {
+      "id": "b2_040",
+      "title": "Watering Can",
+      "category": "Spring & Easter",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_040.png"
+    },
+    {
+      "id": "b2_041",
+      "title": "Happy Pumpkin",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_041.png"
+    },
+    {
+      "id": "b2_042",
+      "title": "Friendly Ghost",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_042.png"
+    },
+    {
+      "id": "b2_043",
+      "title": "Wizard Hat",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_043.png"
+    },
+    {
+      "id": "b2_044",
+      "title": "Cute Bat",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_044.png"
+    },
+    {
+      "id": "b2_045",
+      "title": "Magic Cauldron",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_045.png"
+    },
+    {
+      "id": "b2_046",
+      "title": "Night Owl",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_046.png"
+    },
+    {
+      "id": "b2_047",
+      "title": "Spider Web",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_047.png"
+    },
+    {
+      "id": "b2_048",
+      "title": "Candy Bucket",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_048.png"
+    },
+    {
+      "id": "b2_049",
+      "title": "Hero Mask",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_049.png"
+    },
+    {
+      "id": "b2_050",
+      "title": "Moonlit Tower",
+      "category": "Halloween & Costumes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_050.png"
+    }
+  ]
+}

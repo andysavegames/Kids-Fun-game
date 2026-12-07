@@ -4,15 +4,19 @@ import android.app.DownloadManager
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.provider.Settings
+import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
+import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.OutputStream
 import java.util.concurrent.TimeUnit
@@ -25,6 +29,11 @@ data class GitHubVersionInfo(
     val apkUrl: String,
     val releaseNotes: String,
     val publishedAt: String
+)
+
+data class DownloadedApkResult(
+    val savedLocationLabel: String,
+    val localApkPath: String
 )
 
 sealed interface UpdateUiState {
@@ -40,7 +49,8 @@ sealed interface UpdateUiState {
     ) : UpdateUiState
     data class Downloaded(
         val releaseInfo: GitHubVersionInfo,
-        val savedLocationLabel: String
+        val savedLocationLabel: String,
+        val localApkPath: String = ""
     ) : UpdateUiState
     data class Error(val message: String) : UpdateUiState
 }
@@ -56,6 +66,62 @@ object GitHubUpdateManager {
         .followRedirects(true)
         .followSslRedirects(true)
         .build()
+
+    fun canRequestPackageInstalls(context: Context): Boolean {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            context.packageManager.canRequestPackageInstalls()
+    }
+
+    fun openInstallUnknownAppsSettings(context: Context): Boolean {
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:${context.packageName}")
+                ).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(intent)
+                true
+            } else {
+                true
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /**
+     * Launches Android's package installer directly for the downloaded APK via FileProvider.
+     * Returns true if the installer started, or false if the user was redirected to grant
+     * "Install unknown apps" permission first.
+     */
+    fun launchApkInstaller(context: Context, apkFilePath: String): Boolean {
+        if (!canRequestPackageInstalls(context)) {
+            openInstallUnknownAppsSettings(context)
+            return false
+        }
+        val apkFile = File(apkFilePath)
+        if (!apkFile.exists()) {
+            return openDownloadsFolder(context)
+        }
+        return try {
+            val contentUri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                apkFile
+            )
+            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(contentUri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(installIntent)
+            true
+        } catch (_: Exception) {
+            openDownloadsFolder(context)
+        }
+    }
 
     suspend fun checkForUpdate(
         currentVersionCode: Int,
@@ -127,14 +193,14 @@ object GitHubUpdateManager {
     }
 
     /**
-     * Downloads the release APK completely inside the app (no browser opened) with live progress,
-     * saving cleanly to the device's Downloads folder via MediaStore (API 29+) with zero storage permissions.
+     * Downloads the release APK inside the app with live progress into a FileProvider-ready
+     * cache file for immediate one-tap installation, and also copies it to Downloads (API 29+).
      */
     suspend fun downloadUpdateInApp(
         context: Context,
         releaseInfo: GitHubVersionInfo,
         onProgress: (downloadedBytes: Long, totalBytes: Long, percent: Int) -> Unit
-    ): Result<String> = withContext(Dispatchers.IO) {
+    ): Result<DownloadedApkResult> = withContext(Dispatchers.IO) {
         try {
             val request = Request.Builder()
                 .url(releaseInfo.apkUrl)
@@ -153,44 +219,47 @@ object GitHubUpdateManager {
                 val totalBytes = body.contentLength()
                 val input = body.byteStream()
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    val resolver = context.contentResolver
-                    val values = ContentValues().apply {
-                        put(MediaStore.Downloads.DISPLAY_NAME, releaseInfo.apkFileName)
-                        put(MediaStore.Downloads.MIME_TYPE, "application/vnd.android.package-archive")
-                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                        put(MediaStore.Downloads.IS_PENDING, 1)
-                    }
-                    val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                        ?: return@withContext Result.failure(
-                            IllegalStateException("Unable to create file in Downloads.")
-                        )
-
-                    try {
-                        resolver.openOutputStream(uri)?.use { out ->
-                            copyWithProgress(input, out, totalBytes, onProgress)
-                        } ?: return@withContext Result.failure(
-                            IllegalStateException("Unable to write to Downloads.")
-                        )
-                        val doneValues = ContentValues().apply {
-                            put(MediaStore.Downloads.IS_PENDING, 0)
-                        }
-                        resolver.update(uri, doneValues, null, null)
-                    } catch (t: Throwable) {
-                        resolver.delete(uri, null, null)
-                        throw t
-                    }
-                    Result.success("Downloads/${releaseInfo.apkFileName}")
-                } else {
-                    val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
-                        ?: context.filesDir
-                    dir.mkdirs()
-                    val target = File(dir, releaseInfo.apkFileName)
-                    FileOutputStream(target).use { out ->
-                        copyWithProgress(input, out, totalBytes, onProgress)
-                    }
-                    Result.success(target.name)
+                val updatesDir = File(context.cacheDir, "apk_updates").apply { mkdirs() }
+                val localApkFile = File(updatesDir, releaseInfo.apkFileName)
+                FileOutputStream(localApkFile).use { out ->
+                    copyWithProgress(input, out, totalBytes, onProgress)
                 }
+
+                // Best-effort copy to public Downloads folder for teacher convenience
+                var locationLabel = releaseInfo.apkFileName
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    try {
+                        val resolver = context.contentResolver
+                        val values = ContentValues().apply {
+                            put(MediaStore.Downloads.DISPLAY_NAME, releaseInfo.apkFileName)
+                            put(MediaStore.Downloads.MIME_TYPE, "application/vnd.android.package-archive")
+                            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                            put(MediaStore.Downloads.IS_PENDING, 1)
+                        }
+                        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                        if (uri != null) {
+                            resolver.openOutputStream(uri)?.use { out ->
+                                FileInputStream(localApkFile).use { it.copyTo(out) }
+                            }
+                            resolver.update(
+                                uri,
+                                ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) },
+                                null,
+                                null
+                            )
+                            locationLabel = "Downloads/${releaseInfo.apkFileName}"
+                        }
+                    } catch (_: Exception) {
+                        // Local FileProvider copy is still ready to install directly
+                    }
+                }
+
+                Result.success(
+                    DownloadedApkResult(
+                        savedLocationLabel = locationLabel,
+                        localApkPath = localApkFile.absolutePath
+                    )
+                )
             }
         } catch (e: Exception) {
             Result.failure(e)

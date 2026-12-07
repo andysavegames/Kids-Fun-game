@@ -68,7 +68,10 @@ private fun DrawableAppRoot(
     val savedArtworks by viewModel.savedArtworks.collectAsStateWithLifecycle()
     val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val soundSettings by viewModel.soundSettings.collectAsStateWithLifecycle()
-    val searchState by viewModel.searchState.collectAsStateWithLifecycle()
+    val bundleCatalogState by viewModel.bundleCatalogState.collectAsStateWithLifecycle()
+    val bundleTemplates = remember(templates) {
+        templates.filter { !it.isBuiltIn && it.bundleId.isNotBlank() }
+    }
     val snackbarHostState = remember { SnackbarHostState() }
 
     var editingPlayerNameIndex by remember { mutableStateOf<Int?>(null) }
@@ -135,10 +138,13 @@ private fun DrawableAppRoot(
                         playerCount = uiState.playerCount,
                         templates = templates,
                         selectedTemplateId = uiState.selectedTemplate?.id,
-                        searchState = searchState,
-                        onSearchQueryChange = viewModel::updateSearchQuery,
-                        onSearchSubmit = viewModel::searchColorableImages,
-                        onSelectSearchResult = viewModel::importSearchResultAndPlay,
+                        bundleCatalogState = bundleCatalogState,
+                        isImportingWebImage = uiState.isImportingImage,
+                        onRefreshBundleCatalog = viewModel::refreshBundleCatalog,
+                        onInstallBundle = viewModel::installBundle,
+                        onRemoveBundle = viewModel::removeBundle,
+                        onImportWebImageUrl = viewModel::importWebImageUrlAndPlay,
+                        onImportCroppedBitmap = viewModel::importBitmapDirectAndPlay,
                         onSelectTemplateAndPlay = viewModel::openGameWithTemplate,
                         onDeleteImportedTemplate = viewModel::deleteImportedTemplate,
                         onImportDrawingClick = launchImportPicker,
@@ -184,6 +190,7 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_COLOR_BY_NUMBER -> {
                                 ColorByNumberStageScreen(
                                     uiState = uiState,
+                                    bundleTemplates = bundleTemplates,
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },
@@ -230,6 +237,7 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_SPEED_COLOR -> {
                                 SpeedColorStageScreen(
                                     uiState = uiState,
+                                    bundleTemplates = bundleTemplates,
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },
@@ -245,6 +253,7 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_TRACE_SHAPES -> {
                                 TraceShapesStageScreen(
                                     uiState = uiState,
+                                    bundleTemplates = bundleTemplates,
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },

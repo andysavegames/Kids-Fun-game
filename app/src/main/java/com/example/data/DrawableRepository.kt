@@ -95,11 +95,19 @@ class DrawableRepository(
         return entity
     }
 
-    suspend fun importTemplateFromBitmap(bitmap: Bitmap, title: String): ColoringTemplateEntity {
+    suspend fun importTemplateFromBitmap(
+        bitmap: Bitmap,
+        title: String,
+        allowSmallCropped: Boolean = false
+    ): ColoringTemplateEntity {
         val cleanTitle = title.trim().ifEmpty { "Coloring Drawing" }.take(36)
         val id = "imported_${UUID.randomUUID()}"
         val file = File(templatesDir, "$id.png")
-        LineArtProcessor.importBitmapToNormalizedTemplateFile(bitmap, file)
+        LineArtProcessor.importBitmapToNormalizedTemplateFile(
+            source = bitmap,
+            targetFile = file,
+            allowSmallCropped = allowSmallCropped
+        )
 
         val entity = ColoringTemplateEntity(
             id = id,
@@ -111,6 +119,31 @@ class DrawableRepository(
         )
         templateDao.insertTemplate(entity)
         return entity
+    }
+
+    fun getBundleDirectory(bundleId: String): File =
+        File(File(context.filesDir, "bundle_templates"), bundleId).apply { mkdirs() }
+
+    suspend fun insertBundleTemplates(templates: List<ColoringTemplateEntity>) {
+        if (templates.isEmpty()) return
+        templateDao.insertTemplates(templates)
+    }
+
+    suspend fun removeBundle(bundleId: String): Int {
+        val existing = templateDao.getTemplatesByBundleId(bundleId)
+        templateDao.deleteTemplatesByBundleId(bundleId)
+        withContext(Dispatchers.IO) {
+            existing.forEach { entity ->
+                if (entity.localFilePath.isNotBlank()) {
+                    runCatching { File(entity.localFilePath).delete() }
+                }
+            }
+            val bundleDir = File(File(context.filesDir, "bundle_templates"), bundleId)
+            if (bundleDir.exists()) {
+                runCatching { bundleDir.deleteRecursively() }
+            }
+        }
+        return existing.size
     }
 
     suspend fun deleteImportedTemplate(template: ColoringTemplateEntity) {

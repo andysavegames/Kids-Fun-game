@@ -1,0 +1,1325 @@
+{
+  "bundleId": "color-fill-bundle-7",
+  "title": "Color Fill Bundle 7: Underwater & Marine Adventures",
+  "version": 1,
+  "itemCount": 100,
+  "status": "placeholder",
+  "description": "Coral Reef Fish, Whales & Dolphins, Sea Turtles, Sharks & Octopuses, Crabs, Jellyfish, Submarines, Sunken Ships, Tide Pools, and Polar Sea Life! Ready for all 4 color-fill games.",
+  "canvasSpec": {
+    "width": 600,
+    "height": 800,
+    "format": "png",
+    "background": "#FFFFFF",
+    "outlineColor": "#111111",
+    "minStrokeWidthPx": 8,
+    "style": "black_and_white_closed_line_art"
+  },
+  "compatibleGames": [
+    "fill_color",
+    "color_by_number",
+    "speed_color",
+    "trace_shapes"
+  ],
+  "items": [
+    {
+      "id": "b7_001",
+      "title": "Happy Clownfish",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_001.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_002",
+      "title": "Blue Tang Swimmer",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_002.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_003",
+      "title": "Striped Angelfish",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_003.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_004",
+      "title": "Puffy Pufferfish",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_004.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_005",
+      "title": "Butterfly Fish Pair",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_005.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_006",
+      "title": "Golden Lionfish",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_006.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_007",
+      "title": "Rainbow Parrotfish",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_007.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_008",
+      "title": "Tiny Seahorse Reef",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_008.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_009",
+      "title": "Coral Garden Fish",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_009.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_010",
+      "title": "Smiling Goldfish",
+      "category": "Coral Reef Fish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_010.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_011",
+      "title": "Jumping Bottlenose Dolphin",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_011.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_012",
+      "title": "Gentle Blue Whale",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_012.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_013",
+      "title": "Spouting Humpback Whale",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_013.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_014",
+      "title": "Baby Beluga Whale",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_014.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_015",
+      "title": "Playful Orca Whale",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_015.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_016",
+      "title": "Narwhal with Horn",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_016.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_017",
+      "title": "Twin Dancing Dolphins",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_017.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_018",
+      "title": "Singing Whale Family",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_018.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_019",
+      "title": "Dolphin Through Hoop",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_019.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_020",
+      "title": "Sleepy Baby Whale",
+      "category": "Whales & Dolphins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_020.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_021",
+      "title": "Smiling Sea Turtle",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_021.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_022",
+      "title": "Baby Hatchling Turtle",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_022.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_023",
+      "title": "Gliding Manta Ray",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_023.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_024",
+      "title": "Spotted Stingray",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_024.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_025",
+      "title": "Coral Shell Turtle",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_025.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_026",
+      "title": "Swimming Eagle Ray",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_026.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_027",
+      "title": "Turtle & Starfish",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_027.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_028",
+      "title": "Happy Loggerhead",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_028.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_029",
+      "title": "Giant Ocean Tortoise",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_029.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_030",
+      "title": "Ocean Glider Duo",
+      "category": "Sea Turtles & Rays",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_030.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_031",
+      "title": "Friendly Baby Shark",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_031.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_032",
+      "title": "Hammerhead Swimmer",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_032.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_033",
+      "title": "Gentle Whale Shark",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_033.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_034",
+      "title": "Eight-Arm Octopus",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_034.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_035",
+      "title": "Waving Giant Squid",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_035.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_036",
+      "title": "Silly Cuttlefish",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_036.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_037",
+      "title": "Surfing Shark Pal",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_037.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_038",
+      "title": "Octopus Playing Drums",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_038.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_039",
+      "title": "Curious Reef Shark",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_039.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_040",
+      "title": "Bubble-Blowing Octopus",
+      "category": "Sharks & Octopuses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_040.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_041",
+      "title": "Pinchy Beach Crab",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_041.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_042",
+      "title": "Hermit Crab Shell",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_042.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_043",
+      "title": "Happy Red Lobster",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_043.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_044",
+      "title": "Pearl Oyster Shell",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_044.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_045",
+      "title": "Spiral Conch Shell",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_045.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_046",
+      "title": "Scallop Fan Shell",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_046.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_047",
+      "title": "Dancing Sand Crab",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_047.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_048",
+      "title": "Smiling Shrimp Buddy",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_048.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_049",
+      "title": "Clam with Shiny Pearl",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_049.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_050",
+      "title": "Starfish & Shells",
+      "category": "Crabs & Shellfish",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_050.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_051",
+      "title": "Floating Bell Jellyfish",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_051.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_052",
+      "title": "Glowing Moon Jelly",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_052.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_053",
+      "title": "Curly Tail Seahorse",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_053.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_054",
+      "title": "Seahorse Crown",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_054.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_055",
+      "title": "Twirling Jellyfish Trio",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_055.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_056",
+      "title": "Sea Anemone Home",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_056.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_057",
+      "title": "Ribbon Sea Dragon",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_057.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_058",
+      "title": "Starry Jellyfish",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_058.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_059",
+      "title": "Bubble Seahorse",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_059.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_060",
+      "title": "Coral Kelp Forest",
+      "category": "Jellyfish & Seahorses",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_060.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_061",
+      "title": "Yellow Explorer Submarine",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_061.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_062",
+      "title": "Mini Bubble Sub",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_062.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_063",
+      "title": "Scuba Diver Wave",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_063.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_064",
+      "title": "Deep-Sea Helmet Diver",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_064.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_065",
+      "title": "Underwater Camera Sub",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_065.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_066",
+      "title": "Ocean Research Boat",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_066.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_067",
+      "title": "Snorkel Kid Swimmer",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_067.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_068",
+      "title": "Submarine Periscope",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_068.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_069",
+      "title": "Diving Bell Explorer",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_069.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_070",
+      "title": "Robot Ocean Rover",
+      "category": "Submarines & Divers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_070.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_071",
+      "title": "Pirate Treasure Chest",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_071.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_072",
+      "title": "Sunken Galleon Ship",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_072.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_073",
+      "title": "Golden Anchor & Rope",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_073.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_074",
+      "title": "Message in a Bottle",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_074.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_075",
+      "title": "Ship Steering Wheel",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_075.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_076",
+      "title": "Lost Royal Crown",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_076.png",
+      "status": "preview_placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_077",
+      "title": "Spyglass & Compass",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_077.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_078",
+      "title": "Coral Covered Cannon",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_078.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_079",
+      "title": "Sunken Lighthouse Bell",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_079.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_080",
+      "title": "Hidden Cave Gems",
+      "category": "Sunken Ships & Treasure",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_080.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_081",
+      "title": "Sandy Beach Castle",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_081.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_082",
+      "title": "Beach Umbrella & Ball",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_082.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_083",
+      "title": "Tide Pool Starfish",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_083.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_084",
+      "title": "Lighthouse on Cliff",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_084.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_085",
+      "title": "Sailboat on Waves",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_085.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_086",
+      "title": "Pelican on Pier",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_086.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_087",
+      "title": "Seagull Over Waves",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_087.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_088",
+      "title": "Bucket & Spade Set",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_088.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_089",
+      "title": "Flip-Flops & Sunglasses",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_089.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_090",
+      "title": "Palm Island Cove",
+      "category": "Beach & Tide Pools",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_090.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_091",
+      "title": "Waddling Emperor Penguin",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_091.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_092",
+      "title": "Happy Baby Seal",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_092.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_093",
+      "title": "Whiskered Walrus",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_093.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_094",
+      "title": "Swimming Polar Bear",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_094.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_095",
+      "title": "Iceberg & Penguin Trio",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_095.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_096",
+      "title": "Arctic Puffin Bird",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_096.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_097",
+      "title": "Sea Otter Holding Shell",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_097.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_098",
+      "title": "Playful Sea Lion",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_098.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_099",
+      "title": "Snowy Whale Tail",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_099.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    },
+    {
+      "id": "b7_100",
+      "title": "Polar Explorer Ship",
+      "category": "Polar Sea Life",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_100.png",
+      "status": "placeholder",
+      "compatibleGames": [
+        "fill_color",
+        "color_by_number",
+        "speed_color",
+        "trace_shapes"
+      ]
+    }
+  ]
+}
