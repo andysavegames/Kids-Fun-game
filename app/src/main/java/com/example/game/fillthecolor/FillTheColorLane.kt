@@ -1,0 +1,1033 @@
+package com.example.game.fillthecolor
+
+import android.graphics.Paint
+import android.graphics.Rect
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.AutoFixNormal
+import androidx.compose.material.icons.rounded.Brush
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ColorLens
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.FormatColorFill
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.R
+import com.example.engine.PreparedLineArt
+import com.example.ui.components.contrastLabelColor
+import com.example.ui.theme.PlayerLaneTheme
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+/**
+ * Interactive "Fill the Color" workspace for a player lane.
+ * - Single Player (isSinglePlayer = true): Spacious landscape side-by-side studio layout
+ *   with a huge full-height drawing sheet on the left and a right-hand vertical tool dock.
+ * - Multiplayer (2–4 players): Maximized vertical drawing canvas with a sleek child-reach
+ *   bottom dock featuring Tools + 5 numbered preset colors (1–5) + Custom Color Picker button.
+ */
+@Composable
+fun FillTheColorLane(
+    playerIndex: Int,
+    isSinglePlayer: Boolean,
+    laneTheme: PlayerLaneTheme,
+    playerState: FillTheColorPlayerState,
+    laneSession: LaneCanvasSession,
+    preparedLineArt: PreparedLineArt?,
+    templateKey: String,
+    isLoadingTemplate: Boolean,
+    onSelectTool: (DrawingTool) -> Unit,
+    onSelectPreset: (Int) -> Unit,
+    onOpenCustomColorPicker: () -> Unit,
+    onTapFill: (Float, Float) -> Unit,
+    onBeginStroke: () -> Unit,
+    onDrawSegment: (Float, Float, Float, Float) -> Unit,
+    onEndStroke: () -> Unit,
+    onUndo: () -> Unit,
+    onClearLane: () -> Unit,
+    onMarkDone: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (isSinglePlayer) {
+        // Dedicated Spacious Single-Player Landscape Layout (Big Drawing + Balanced Side Dock)
+        BoxWithConstraints(
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+        ) {
+            val sideDockWidth = if (maxWidth >= 900.dp) 256.dp else 216.dp
+
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Full-Height Maximized Drawing Sheet
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = Color.White,
+                    shadowElevation = 3.dp,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) {
+                    DrawingCanvasArea(
+                        playerIndex = playerIndex,
+                        laneTheme = laneTheme,
+                        playerState = playerState,
+                        laneSession = laneSession,
+                        preparedLineArt = preparedLineArt,
+                        templateKey = templateKey,
+                        isLoadingTemplate = isLoadingTemplate,
+                        onTapFill = onTapFill,
+                        onBeginStroke = onBeginStroke,
+                        onDrawSegment = onDrawSegment,
+                        onEndStroke = onEndStroke,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(8.dp)
+                    )
+                }
+
+                // Balanced Vertical Studio Dock (Tools + 5 Numbered Presets + Custom Color Picker + Done!)
+                SinglePlayerSideDock(
+                    playerIndex = playerIndex,
+                    accent = MaterialTheme.colorScheme.primary,
+                    playerState = playerState,
+                    onSelectTool = onSelectTool,
+                    onSelectPreset = onSelectPreset,
+                    onOpenCustomColorPicker = onOpenCustomColorPicker,
+                    onUndo = onUndo,
+                    onClearLane = onClearLane,
+                    onMarkDone = onMarkDone,
+                    modifier = Modifier
+                        .width(sideDockWidth)
+                        .fillMaxHeight()
+                )
+            }
+        }
+    } else {
+        // Multiplayer (2-4 Players) Vertical Lane: Big Canvas + Sleek 2-Row Child-Reach Bottom Dock
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .background(Color.White)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .padding(4.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                DrawingCanvasArea(
+                    playerIndex = playerIndex,
+                    laneTheme = laneTheme,
+                    playerState = playerState,
+                    laneSession = laneSession,
+                    preparedLineArt = preparedLineArt,
+                    templateKey = templateKey,
+                    isLoadingTemplate = isLoadingTemplate,
+                    onTapFill = onTapFill,
+                    onBeginStroke = onBeginStroke,
+                    onDrawSegment = onDrawSegment,
+                    onEndStroke = onEndStroke,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color.White)
+                )
+            }
+
+            MultiplayerBottomDock(
+                playerIndex = playerIndex,
+                laneTheme = laneTheme,
+                playerState = playerState,
+                onSelectTool = onSelectTool,
+                onSelectPreset = onSelectPreset,
+                onOpenCustomColorPicker = onOpenCustomColorPicker,
+                onUndo = onUndo,
+                onClearLane = onClearLane,
+                onMarkDone = onMarkDone
+            )
+        }
+    }
+}
+
+@Composable
+private fun DrawingCanvasArea(
+    playerIndex: Int,
+    laneTheme: PlayerLaneTheme,
+    playerState: FillTheColorPlayerState,
+    laneSession: LaneCanvasSession,
+    preparedLineArt: PreparedLineArt?,
+    templateKey: String,
+    isLoadingTemplate: Boolean,
+    onTapFill: (Float, Float) -> Unit,
+    onBeginStroke: () -> Unit,
+    onDrawSegment: (Float, Float, Float, Float) -> Unit,
+    onEndStroke: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val currentTool by rememberUpdatedState(playerState.tool)
+    val currentTapFill by rememberUpdatedState(onTapFill)
+    val currentBeginStroke by rememberUpdatedState(onBeginStroke)
+    val currentDrawSegment by rememberUpdatedState(onDrawSegment)
+    val currentEndStroke by rememberUpdatedState(onEndStroke)
+    val currentArt by rememberUpdatedState(preparedLineArt)
+
+    val bitmapPaint = remember {
+        Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    }
+
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        if (isLoadingTemplate || preparedLineArt == null) {
+            CircularProgressIndicator(
+                color = laneTheme.accent,
+                strokeWidth = 3.dp,
+                modifier = Modifier.size(36.dp)
+            )
+        } else {
+            val revision = playerState.canvasRevision
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .testTag("player_canvas_$playerIndex")
+                    .pointerInput(playerIndex, templateKey) {
+                        awaitPointerEventScope {
+                            val activePointers = mutableMapOf<PointerId, Offset>()
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val art = currentArt ?: continue
+                                val dstRect = computeFittedRect(
+                                    containerSize = size,
+                                    bitmapWidth = art.width,
+                                    bitmapHeight = art.height
+                                )
+                                if (dstRect.width() <= 0 || dstRect.height() <= 0) continue
+
+                                for (change in event.changes) {
+                                    val pos = change.position
+                                    if (change.pressed && !change.previousPressed) {
+                                        val norm = toNormalizedPoint(pos, dstRect)
+                                        if (norm != null) {
+                                            if (currentTool == DrawingTool.FILL) {
+                                                currentTapFill(norm.x, norm.y)
+                                            } else {
+                                                if (activePointers.isEmpty()) {
+                                                    currentBeginStroke()
+                                                }
+                                                activePointers[change.id] = pos
+                                                currentDrawSegment(norm.x, norm.y, norm.x, norm.y)
+                                            }
+                                            change.consume()
+                                        }
+                                    } else if (change.pressed && change.previousPressed) {
+                                        val prev = activePointers[change.id]
+                                        if (prev != null && currentTool != DrawingTool.FILL) {
+                                            if ((pos - prev).getDistanceSquared() >= 2f) {
+                                                val n1 = toClampedNormalizedPoint(prev, dstRect)
+                                                val n2 = toClampedNormalizedPoint(pos, dstRect)
+                                                currentDrawSegment(n1.x, n1.y, n2.x, n2.y)
+                                                activePointers[change.id] = pos
+                                            }
+                                            change.consume()
+                                        }
+                                    } else if (!change.pressed) {
+                                        val removed = activePointers.remove(change.id)
+                                        if (removed != null && activePointers.isEmpty()) {
+                                            currentEndStroke()
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+            ) {
+                @Suppress("UNUSED_VARIABLE")
+                val revTrigger = revision
+                val dstRect = computeFittedRect(
+                    containerSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
+                    bitmapWidth = preparedLineArt.width,
+                    bitmapHeight = preparedLineArt.height
+                )
+                val colorBmp = laneSession.getBitmapForDisplay()
+                val outlineBmp = preparedLineArt.outlineOverlay
+
+                if (!colorBmp.isRecycled && !outlineBmp.isRecycled) {
+                    val srcRect = Rect(0, 0, colorBmp.width, colorBmp.height)
+                    drawIntoCanvas { canvas ->
+                        canvas.nativeCanvas.drawBitmap(colorBmp, srcRect, dstRect, bitmapPaint)
+                        canvas.nativeCanvas.drawBitmap(outlineBmp, srcRect, dstRect, bitmapPaint)
+                    }
+                }
+            }
+
+            // Finish Rank Badge (Gold Trophy for 1st Winner, Silver/Bronze for runner-ups)
+            playerState.finishRank?.let { rank ->
+                val badgeBg = when (rank) {
+                    1 -> Color(0xFFF59E0B)
+                    2 -> Color(0xFF64748B)
+                    else -> Color(0xFF0EA5E9)
+                }
+                val badgeText = when (rank) {
+                    1 -> "1st Winner!"
+                    2 -> "2nd Done"
+                    3 -> "3rd Done"
+                    else -> "${rank}th Done"
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = badgeBg,
+                    shadowElevation = 4.dp,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.EmojiEvents,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = badgeText,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color.White
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SinglePlayerSideDock(
+    playerIndex: Int,
+    accent: Color,
+    playerState: FillTheColorPlayerState,
+    onSelectTool: (DrawingTool) -> Unit,
+    onSelectPreset: (Int) -> Unit,
+    onOpenCustomColorPicker: () -> Unit,
+    onUndo: () -> Unit,
+    onClearLane: () -> Unit,
+    onMarkDone: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 2.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            // Section 1: Tools
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = "Tools",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    LabeledToolButton(
+                        icon = Icons.Rounded.FormatColorFill,
+                        label = stringResource(R.string.tool_fill),
+                        isSelected = playerState.tool == DrawingTool.FILL,
+                        accent = accent,
+                        testTag = "lane_${playerIndex}_tool_fill",
+                        onClick = { onSelectTool(DrawingTool.FILL) },
+                        modifier = Modifier.weight(1f)
+                    )
+                    LabeledToolButton(
+                        icon = Icons.Rounded.Brush,
+                        label = "${stringResource(R.string.tool_brush)} ${playerState.brushSize.label}",
+                        isSelected = playerState.tool == DrawingTool.BRUSH,
+                        accent = accent,
+                        testTag = "lane_${playerIndex}_tool_brush",
+                        onClick = { onSelectTool(DrawingTool.BRUSH) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    LabeledToolButton(
+                        icon = Icons.Rounded.AutoFixNormal,
+                        label = stringResource(R.string.tool_eraser),
+                        isSelected = playerState.tool == DrawingTool.ERASER,
+                        accent = accent,
+                        testTag = "lane_${playerIndex}_tool_eraser",
+                        onClick = { onSelectTool(DrawingTool.ERASER) },
+                        modifier = Modifier.weight(1f)
+                    )
+                    ActionIconButton(
+                        icon = Icons.AutoMirrored.Rounded.Undo,
+                        contentDesc = stringResource(R.string.tool_undo),
+                        enabled = playerState.canUndo,
+                        heightDp = 50.dp,
+                        testTag = "lane_${playerIndex}_undo",
+                        onClick = onUndo,
+                        modifier = Modifier.weight(0.5f)
+                    )
+                    ActionIconButton(
+                        icon = Icons.Rounded.DeleteOutline,
+                        contentDesc = stringResource(R.string.tool_clear),
+                        enabled = true,
+                        heightDp = 50.dp,
+                        testTag = "lane_${playerIndex}_clear",
+                        onClick = onClearLane,
+                        modifier = Modifier.weight(0.5f)
+                    )
+                }
+            }
+
+            // Section 2: 5 Numbered Preset Colors (1–5) + Custom Color Picker
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Presets 1–5",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    // Live Active Color Chip
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(22.dp)
+                                .clip(CircleShape)
+                                .background(playerState.activeColor)
+                                .border(1.5.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
+                        )
+                        Text(
+                            text = playerState.selectedPresetIndex?.let { "#${it + 1}" } ?: "Custom",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+
+                // Row of presets 1, 2, 3
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    for (slotIdx in 0..2) {
+                        NumberedPresetSwatch(
+                            number = slotIdx + 1,
+                            color = playerState.presetColors[slotIdx],
+                            isSelected = playerState.selectedPresetIndex == slotIdx &&
+                                playerState.tool != DrawingTool.ERASER,
+                            sizeDp = 50.dp,
+                            testTag = "lane_${playerIndex}_preset_${slotIdx + 1}",
+                            onClick = { onSelectPreset(slotIdx) }
+                        )
+                    }
+                }
+
+                // Row of presets 4, 5 + Custom Picker Wheel
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    for (slotIdx in 3..4) {
+                        NumberedPresetSwatch(
+                            number = slotIdx + 1,
+                            color = playerState.presetColors[slotIdx],
+                            isSelected = playerState.selectedPresetIndex == slotIdx &&
+                                playerState.tool != DrawingTool.ERASER,
+                            sizeDp = 50.dp,
+                            testTag = "lane_${playerIndex}_preset_${slotIdx + 1}",
+                            onClick = { onSelectPreset(slotIdx) }
+                        )
+                    }
+                    CustomColorWheelButton(
+                        activeColor = playerState.activeColor,
+                        isCustomSelected = playerState.selectedPresetIndex == null &&
+                            playerState.tool != DrawingTool.ERASER,
+                        sizeDp = 50.dp,
+                        testTag = "lane_${playerIndex}_custom_color_button",
+                        onClick = onOpenCustomColorPicker
+                    )
+                }
+
+                // Prominent Custom Color Picker Pill for effortless single-player tapping
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(46.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(onClick = onOpenCustomColorPicker)
+                        .testTag("lane_${playerIndex}_custom_color_pill")
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.ColorLens,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(R.string.tool_custom_color),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+
+                // Done / Complete Drawing Celebration Button
+                val canMarkDone = (playerState.canUndo || playerState.completionPercent > 0) &&
+                    playerState.finishRank == null
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (playerState.finishRank != null) Color(0xFF16A34A)
+                    else if (canMarkDone) MaterialTheme.colorScheme.tertiary
+                    else MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(46.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(enabled = canMarkDone, onClick = onMarkDone)
+                        .testTag("lane_${playerIndex}_done")
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = if (playerState.finishRank != null) Icons.Rounded.EmojiEvents
+                            else Icons.Rounded.CheckCircle,
+                            contentDescription = stringResource(R.string.tool_done),
+                            tint = if (canMarkDone || playerState.finishRank != null) Color.White
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (playerState.finishRank != null) "Completed!"
+                            else stringResource(R.string.tool_done),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = if (canMarkDone || playerState.finishRank != null) Color.White
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MultiplayerBottomDock(
+    playerIndex: Int,
+    laneTheme: PlayerLaneTheme,
+    playerState: FillTheColorPlayerState,
+    onSelectTool: (DrawingTool) -> Unit,
+    onSelectPreset: (Int) -> Unit,
+    onOpenCustomColorPicker: () -> Unit,
+    onUndo: () -> Unit,
+    onClearLane: () -> Unit,
+    onMarkDone: () -> Unit
+) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(laneTheme.softTint)
+            .padding(horizontal = 6.dp, vertical = 6.dp)
+    ) {
+        val isCompactLane = maxWidth < 260.dp
+        val toolHeight = if (isCompactLane) 40.dp else 46.dp
+        val swatchSize = if (isCompactLane) 32.dp else 42.dp
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            // Row 1: Fill, Brush (S/M/L), Eraser, Undo, Clear
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                ToolToggleButton(
+                    icon = Icons.Rounded.FormatColorFill,
+                    contentDesc = stringResource(R.string.tool_fill),
+                    isSelected = playerState.tool == DrawingTool.FILL,
+                    accent = laneTheme.accent,
+                    badge = null,
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_tool_fill",
+                    onClick = { onSelectTool(DrawingTool.FILL) },
+                    modifier = Modifier.weight(1f)
+                )
+                ToolToggleButton(
+                    icon = Icons.Rounded.Brush,
+                    contentDesc = stringResource(R.string.tool_brush),
+                    isSelected = playerState.tool == DrawingTool.BRUSH,
+                    accent = laneTheme.accent,
+                    badge = playerState.brushSize.label,
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_tool_brush",
+                    onClick = { onSelectTool(DrawingTool.BRUSH) },
+                    modifier = Modifier.weight(1f)
+                )
+                ToolToggleButton(
+                    icon = Icons.Rounded.AutoFixNormal,
+                    contentDesc = stringResource(R.string.tool_eraser),
+                    isSelected = playerState.tool == DrawingTool.ERASER,
+                    accent = laneTheme.accent,
+                    badge = null,
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_tool_eraser",
+                    onClick = { onSelectTool(DrawingTool.ERASER) },
+                    modifier = Modifier.weight(1f)
+                )
+                ActionIconButton(
+                    icon = Icons.AutoMirrored.Rounded.Undo,
+                    contentDesc = stringResource(R.string.tool_undo),
+                    enabled = playerState.canUndo,
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_undo",
+                    onClick = onUndo,
+                    modifier = Modifier.weight(1f)
+                )
+                ActionIconButton(
+                    icon = Icons.Rounded.DeleteOutline,
+                    contentDesc = stringResource(R.string.tool_clear),
+                    enabled = true,
+                    heightDp = toolHeight,
+                    testTag = "lane_${playerIndex}_clear",
+                    onClick = onClearLane,
+                    modifier = Modifier.weight(1f)
+                )
+                val canMarkDone = (playerState.canUndo || playerState.completionPercent > 0) &&
+                    playerState.finishRank == null
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = when {
+                        playerState.finishRank == 1 -> Color(0xFFF59E0B)
+                        playerState.finishRank != null -> Color(0xFF16A34A)
+                        canMarkDone -> Color(0xFF16A34A)
+                        else -> Color.White.copy(alpha = 0.55f)
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(toolHeight)
+                        .border(
+                            width = 1.dp,
+                            color = if (canMarkDone || playerState.finishRank != null) Color.Transparent
+                            else MaterialTheme.colorScheme.outlineVariant,
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(enabled = canMarkDone, onClick = onMarkDone)
+                        .testTag("lane_${playerIndex}_done")
+                ) {
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                        Icon(
+                            imageVector = if (playerState.finishRank != null) Icons.Rounded.EmojiEvents
+                            else Icons.Rounded.CheckCircle,
+                            contentDescription = stringResource(R.string.tool_done),
+                            tint = if (canMarkDone || playerState.finishRank != null) Color.White
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+            }
+
+            // Row 2: ONLY 5 Numbered Preset Colors (1–5) + 1 Custom Color Picker Button
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                playerState.presetColors.forEachIndexed { slotIdx, presetColor ->
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        NumberedPresetSwatch(
+                            number = slotIdx + 1,
+                            color = presetColor,
+                            isSelected = playerState.selectedPresetIndex == slotIdx &&
+                                playerState.tool != DrawingTool.ERASER,
+                            sizeDp = swatchSize,
+                            testTag = "lane_${playerIndex}_preset_${slotIdx + 1}",
+                            onClick = { onSelectPreset(slotIdx) }
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier.weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CustomColorWheelButton(
+                        activeColor = playerState.activeColor,
+                        isCustomSelected = playerState.selectedPresetIndex == null &&
+                            playerState.tool != DrawingTool.ERASER,
+                        sizeDp = swatchSize,
+                        testTag = "lane_${playerIndex}_custom_color_button",
+                        onClick = onOpenCustomColorPicker
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NumberedPresetSwatch(
+    number: Int,
+    color: Color,
+    isSelected: Boolean,
+    sizeDp: Dp,
+    testTag: String,
+    onClick: () -> Unit
+) {
+    val scale by animateFloatAsState(
+        targetValue = if (isSelected) 1.12f else 1f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = 450f),
+        label = "presetScale"
+    )
+    val labelText = "Preset $number"
+
+    Box(
+        modifier = Modifier
+            .size(sizeDp + 6.dp)
+            .clickable(onClick = onClick)
+            .semantics { contentDescription = labelText }
+            .testTag(testTag),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(sizeDp)
+                .scale(scale)
+                .clip(CircleShape)
+                .background(color)
+                .border(
+                    width = if (isSelected) 3.dp else 1.5.dp,
+                    color = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.White,
+                    shape = CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "$number",
+                fontSize = if (sizeDp >= 44.dp) 16.sp else 13.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = contrastLabelColor(color)
+            )
+        }
+    }
+}
+
+@Composable
+private fun CustomColorWheelButton(
+    activeColor: Color,
+    isCustomSelected: Boolean,
+    sizeDp: Dp,
+    testTag: String,
+    onClick: () -> Unit
+) {
+    val scale by animateFloatAsState(
+        targetValue = if (isCustomSelected) 1.12f else 1f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = 450f),
+        label = "customScale"
+    )
+    val rainbowRing = remember {
+        Brush.sweepGradient(
+            colors = listOf(
+                Color(0xFFEF4444),
+                Color(0xFFFACC15),
+                Color(0xFF22C55E),
+                Color(0xFF38BDF8),
+                Color(0xFF9333EA),
+                Color(0xFFEC4899),
+                Color(0xFFEF4444)
+            )
+        )
+    }
+
+    Box(
+        modifier = Modifier
+            .size(sizeDp + 6.dp)
+            .clickable(onClick = onClick)
+            .semantics { contentDescription = "Custom Color Picker" }
+            .testTag(testTag),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(sizeDp)
+                .scale(scale)
+                .clip(CircleShape)
+                .background(rainbowRing)
+                .padding(3.dp)
+                .clip(CircleShape)
+                .background(if (isCustomSelected) activeColor else Color.White),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.ColorLens,
+                contentDescription = null,
+                tint = if (isCustomSelected) contrastLabelColor(activeColor)
+                else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(if (sizeDp >= 44.dp) 22.dp else 18.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun LabeledToolButton(
+    icon: ImageVector,
+    label: String,
+    isSelected: Boolean,
+    accent: Color,
+    testTag: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = if (isSelected) accent else MaterialTheme.colorScheme.surfaceContainerLow,
+        shadowElevation = if (isSelected) 2.dp else 0.dp,
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (isSelected) accent else MaterialTheme.colorScheme.outlineVariant
+        ),
+        modifier = modifier
+            .height(50.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .testTag(testTag)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(19.dp)
+            )
+            Spacer(modifier = Modifier.width(5.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+private fun ToolToggleButton(
+    icon: ImageVector,
+    contentDesc: String,
+    isSelected: Boolean,
+    accent: Color,
+    badge: String?,
+    heightDp: Dp,
+    testTag: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (isSelected) accent else Color.White,
+        shadowElevation = if (isSelected) 2.dp else 0.dp,
+        modifier = modifier
+            .height(heightDp)
+            .border(
+                width = 1.dp,
+                color = if (isSelected) accent else MaterialTheme.colorScheme.outlineVariant,
+                shape = RoundedCornerShape(12.dp)
+            )
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .testTag(testTag)
+    ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDesc,
+                tint = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(20.dp)
+            )
+            if (badge != null) {
+                Text(
+                    text = badge,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (isSelected) Color.White else accent,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(end = 4.dp, top = 1.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActionIconButton(
+    icon: ImageVector,
+    contentDesc: String,
+    enabled: Boolean,
+    heightDp: Dp,
+    testTag: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (enabled) Color.White else Color.White.copy(alpha = 0.5f),
+        modifier = modifier
+            .height(heightDp)
+            .border(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outlineVariant,
+                shape = RoundedCornerShape(12.dp)
+            )
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(enabled = enabled, onClick = onClick)
+            .testTag(testTag)
+    ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+            Icon(
+                imageVector = icon,
+                contentDescription = contentDesc,
+                tint = if (enabled) MaterialTheme.colorScheme.onSurface
+                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
+
+private fun computeFittedRect(containerSize: IntSize, bitmapWidth: Int, bitmapHeight: Int): Rect {
+    if (containerSize.width <= 0 || containerSize.height <= 0 || bitmapWidth <= 0 || bitmapHeight <= 0) {
+        return Rect(0, 0, 0, 0)
+    }
+    val scale = min(
+        containerSize.width.toFloat() / bitmapWidth.toFloat(),
+        containerSize.height.toFloat() / bitmapHeight.toFloat()
+    )
+    val dstW = (bitmapWidth * scale).roundToInt()
+    val dstH = (bitmapHeight * scale).roundToInt()
+    val left = (containerSize.width - dstW) / 2
+    val top = (containerSize.height - dstH) / 2
+    return Rect(left, top, left + dstW, top + dstH)
+}
+
+private fun toNormalizedPoint(pos: Offset, dstRect: Rect): Offset? {
+    if (pos.x < dstRect.left || pos.x > dstRect.right || pos.y < dstRect.top || pos.y > dstRect.bottom) {
+        return null
+    }
+    val nx = ((pos.x - dstRect.left) / dstRect.width().toFloat()).coerceIn(0f, 1f)
+    val ny = ((pos.y - dstRect.top) / dstRect.height().toFloat()).coerceIn(0f, 1f)
+    return Offset(nx, ny)
+}
+
+private fun toClampedNormalizedPoint(pos: Offset, dstRect: Rect): Offset {
+    val nx = ((pos.x - dstRect.left) / dstRect.width().toFloat()).coerceIn(0f, 1f)
+    val ny = ((pos.y - dstRect.top) / dstRect.height().toFloat()).coerceIn(0f, 1f)
+    return Offset(nx, ny)
+}

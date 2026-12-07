@@ -1,0 +1,6 @@
+{
+  "name": "Drawable",
+  "description": "4-player landscape smart-board art gaming app for Class 1-5 students featuring Fill the Color, custom blank drawing import, and local gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
