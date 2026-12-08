@@ -1,16 +1,13 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "tag": "v1.0.2",
-  "apkFileName": "Drawable-v1.0.2.apk",
-  "apkUrl": "https://github.com/andysavegames/Kids-Fun-game/releases/download/v1.0.2/Drawable-v1.0.2.apk",
-  "releaseNotes": "BG Lock/Unlock toggle, Color Lock + Erase Object, Bottom Zoom in all 7 games, Sea Creatures 50 unique species, and Startup Update Popup",
+  "versionCode": 7,
+  "versionName": "1.0.6",
+  "tag": "v1.0.6",
+  "apkFileName": "Drawable-v1.0.6.apk",
+  "apkUrl": "https://github.com/andysavegames/Kids-Fun-game/releases/download/v1.0.6/Drawable-v1.0.6.apk",
+  "releaseNotes": "refactor: update bundle 8 content and improve build script",
   "highlights": [
-    "New BG Lock / BG Unlock toggle to protect the background until all parts are colored",
-    "Color-locked regions prevent accidental recoloring; new Erase Object tool clears filled parts cleanly",
-    "Bottom Zoom (+/-) and Pan controls now available across all 7 art games",
-    "Sea Creatures Bundle (Part 1): 50 genuinely unique hand-crafted marine species",
-    "Automatic startup update pop-up showing major new features"
+    "refactor: update bundle 8 content and improve build script",
+    "feat: add bundle management and CI fixes"
   ],
-  "publishedAt": "2026-12-07T14:10:25Z"
+  "publishedAt": "2026-12-08T09:11:27Z"
 }
