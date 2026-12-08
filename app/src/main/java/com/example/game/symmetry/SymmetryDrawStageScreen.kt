@@ -71,7 +71,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.multiplayer.MultiplayerSplitStage
-import com.example.ui.components.CustomColorPickerDialog
+import com.example.ui.components.InlineCustomColorPickerOverlay
 import com.example.ui.components.WinnerCelebrationOverlay
 import com.example.ui.components.contrastLabelColor
 import com.example.ui.theme.DefaultFivePresets
@@ -123,7 +123,6 @@ fun SymmetryDrawStageScreen(
     BackHandler(onBack = onNavigateBack)
 
     var templateIndex by remember { mutableIntStateOf(0) }
-    var customPickerLane by remember { mutableStateOf<Int?>(null) }
     val template = SymmetryTemplate.entries[templateIndex % SymmetryTemplate.entries.size]
 
     val laneStates = remember {
@@ -247,7 +246,26 @@ fun SymmetryDrawStageScreen(
                 onToggleEraser = {
                     laneStates[playerIndex] = state.copy(isEraser = true, isRainbow = false)
                 },
-                onOpenCustomPicker = { customPickerLane = playerIndex },
+                onApplyCustomColor = { picked ->
+                    val cur = laneStates[playerIndex]
+                    laneStates[playerIndex] = cur.copy(
+                        activeColor = picked,
+                        selectedPresetIndex = null,
+                        isRainbow = false,
+                        isEraser = false
+                    )
+                },
+                onAssignCustomPreset = { slot, picked ->
+                    val cur = laneStates[playerIndex]
+                    val newPresets = cur.presets.toMutableList().apply { this[slot] = picked }
+                    laneStates[playerIndex] = cur.copy(
+                        presets = newPresets,
+                        selectedPresetIndex = slot,
+                        activeColor = picked,
+                        isRainbow = false,
+                        isEraser = false
+                    )
+                },
                 onUndo = {
                     if (state.strokes.isNotEmpty()) {
                         laneStates[playerIndex] = state.copy(strokes = state.strokes.dropLast(1))
@@ -277,34 +295,6 @@ fun SymmetryDrawStageScreen(
             )
         }
     }
-
-    customPickerLane?.let { laneIdx ->
-        val st = laneStates[laneIdx]
-        CustomColorPickerDialog(
-            playerIndex = laneIdx,
-            initialColor = st.activeColor,
-            currentPresets = st.presets,
-            onUseColorNow = { picked ->
-                laneStates[laneIdx] = st.copy(
-                    activeColor = picked,
-                    selectedPresetIndex = null,
-                    isRainbow = false,
-                    isEraser = false
-                )
-            },
-            onAssignToPreset = { slot, picked ->
-                val newPresets = st.presets.toMutableList().apply { this[slot] = picked }
-                laneStates[laneIdx] = st.copy(
-                    presets = newPresets,
-                    selectedPresetIndex = slot,
-                    activeColor = picked,
-                    isRainbow = false,
-                    isEraser = false
-                )
-            },
-            onDismiss = { customPickerLane = null }
-        )
-    }
 }
 
 @Composable
@@ -320,13 +310,16 @@ private fun SymmetryLane(
     onSelectPreset: (Int) -> Unit,
     onToggleRainbow: () -> Unit,
     onToggleEraser: () -> Unit,
-    onOpenCustomPicker: () -> Unit,
+    onApplyCustomColor: (Color) -> Unit,
+    onAssignCustomPreset: (Int, Color) -> Unit,
     onUndo: () -> Unit,
     onClear: () -> Unit,
     onMarkDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isDark = LocalIsDarkStudio.current
+    var showCustomPicker by remember(playerIndex) { mutableStateOf(false) }
+    val onOpenCustomPicker: () -> Unit = { showCustomPicker = true }
     val rainbowBrush = remember {
         Brush.sweepGradient(
             listOf(
@@ -336,14 +329,15 @@ private fun SymmetryLane(
         )
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(if (isSinglePlayer) MaterialTheme.colorScheme.background else laneTheme.surfaceTint(isDark))
-            .padding(if (isSinglePlayer) 8.dp else 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(5.dp)
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(if (isSinglePlayer) MaterialTheme.colorScheme.background else laneTheme.surfaceTint(isDark))
+                .padding(if (isSinglePlayer) 8.dp else 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
         // Mirror Drawing Canvas
         ZoomableGameCanvasBox(
             resetKey = template,
@@ -551,6 +545,18 @@ private fun SymmetryLane(
                     }
                 }
             }
+        }
+        }
+
+        if (showCustomPicker && !isBoardLocked) {
+            InlineCustomColorPickerOverlay(
+                playerIndex = playerIndex,
+                initialColor = state.activeColor,
+                currentPresets = state.presets,
+                onUseColorNow = onApplyCustomColor,
+                onAssignToPreset = onAssignCustomPreset,
+                onDismiss = { showCustomPicker = false }
+            )
         }
     }
 }

@@ -144,13 +144,14 @@ fun PlayerCountSelectScreen(
             for (count in 2..4) {
                 val isSelected = count == safeSelected
                 Surface(
+                    onClick = { onSelectPlayerCount(count) },
                     shape = RoundedCornerShape(24.dp),
                     color = if (isSelected) {
-                        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
+                        MaterialTheme.colorScheme.secondaryContainer
                     } else {
                         MaterialTheme.colorScheme.surface
                     },
-                    shadowElevation = if (isSelected) 5.dp else 2.dp,
+                    shadowElevation = if (isSelected) 4.dp else 1.dp,
                     border = BorderStroke(
                         width = if (isSelected) 3.dp else 1.5.dp,
                         color = if (isSelected) {
@@ -162,14 +163,12 @@ fun PlayerCountSelectScreen(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(24.dp))
-                        .clickable { onSelectPlayerCount(count) }
                         .testTag("select_player_count_${count}p")
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(18.dp),
+                            .padding(16.dp),
                         verticalArrangement = Arrangement.SpaceBetween,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
@@ -179,16 +178,19 @@ fun PlayerCountSelectScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Column {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = "$count Players",
                                     style = MaterialTheme.typography.headlineSmall,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1
                                 )
                                 Text(
                                     text = "$count vertical split boards",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1
                                 )
                             }
                             if (isSelected) {
@@ -196,7 +198,7 @@ fun PlayerCountSelectScreen(
                                     imageVector = Icons.Rounded.CheckCircle,
                                     contentDescription = "Selected",
                                     tint = MaterialTheme.colorScheme.secondary,
-                                    modifier = Modifier.size(30.dp)
+                                    modifier = Modifier.size(28.dp)
                                 )
                             }
                         }
@@ -206,9 +208,14 @@ fun PlayerCountSelectScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
-                                .padding(vertical = 14.dp)
+                                .padding(vertical = 12.dp)
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                .background(MaterialTheme.colorScheme.surface)
+                                .border(
+                                    width = 1.dp,
+                                    color = MaterialTheme.colorScheme.outlineVariant,
+                                    shape = RoundedCornerShape(16.dp)
+                                )
                                 .padding(8.dp),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
@@ -225,14 +232,14 @@ fun PlayerCountSelectScreen(
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .size(34.dp)
+                                            .size(32.dp)
                                             .clip(CircleShape)
                                             .background(laneTheme.accent),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
                                             text = "P${idx + 1}",
-                                            style = MaterialTheme.typography.labelLarge,
+                                            style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.ExtraBold,
                                             color = laneTheme.badgeText
                                         )
@@ -252,8 +259,9 @@ fun PlayerCountSelectScreen(
                             Text(
                                 text = if (isSelected) "Selected" else "Tap to Choose",
                                 style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
                                 color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                                modifier = Modifier.padding(horizontal = 18.dp, vertical = 7.dp)
                             )
                         }
                     }
@@ -263,10 +271,10 @@ fun PlayerCountSelectScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Confirm Button
+        // Confirm Button (Cleanly Centered for Consistent Balance Across All Screen Sizes)
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.Center
         ) {
             Button(
                 onClick = { onConfirmPlayerCount(safeSelected) },
@@ -276,7 +284,7 @@ fun PlayerCountSelectScreen(
                 ),
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
-                    .fillMaxWidth(0.5f)
+                    .fillMaxWidth(0.55f)
                     .height(56.dp)
                     .testTag("confirm_player_count_button")
             ) {
@@ -288,7 +296,8 @@ fun PlayerCountSelectScreen(
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = stringResource(R.string.player_count_confirm, safeSelected),
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
                 )
             }
         }

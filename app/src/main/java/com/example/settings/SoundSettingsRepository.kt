@@ -30,7 +30,7 @@ data class SoundSettings(
     val autoCompleteEnabled: Boolean = true,
     val soundStyle: CelebrationSoundStyle = CelebrationSoundStyle.JOYFUL_FANFARE,
     val themeMode: AppThemeMode = AppThemeMode.LIGHT,
-    val autoStartMultiplayerTimer: Boolean = true,
+    val autoStartMultiplayerTimer: Boolean = false,
     val defaultTimerMinutes: Int = 1
 )
 
@@ -61,7 +61,7 @@ class SoundSettingsRepository(private val context: Context) {
             autoCompleteEnabled = prefs[Keys.AUTO_COMPLETE] ?: true,
             soundStyle = style,
             themeMode = theme,
-            autoStartMultiplayerTimer = prefs[Keys.AUTO_START_MP_TIMER] ?: true,
+            autoStartMultiplayerTimer = prefs[Keys.AUTO_START_MP_TIMER] ?: false,
             defaultTimerMinutes = (prefs[Keys.DEFAULT_TIMER_MINUTES] ?: 1).coerceIn(1, 15)
         )
     }

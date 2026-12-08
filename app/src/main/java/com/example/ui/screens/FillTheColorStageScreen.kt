@@ -45,7 +45,6 @@ import com.example.game.fillthecolor.DrawingTool
 import com.example.game.fillthecolor.FillTheColorLane
 import com.example.game.fillthecolor.LaneCanvasSession
 import com.example.multiplayer.MultiplayerSplitStage
-import com.example.ui.components.CustomColorPickerDialog
 import com.example.ui.components.ReferencePreviewFloatingCard
 import com.example.ui.components.TemplatePickerDialog
 import com.example.ui.components.WinnerCelebrationOverlay
@@ -91,7 +90,6 @@ fun FillTheColorStageScreen(
 
     var showTemplateDialog by remember { mutableStateOf(false) }
     var showClearAllConfirm by remember { mutableStateOf(false) }
-    var customPickerPlayerIndex by remember { mutableStateOf<Int?>(null) }
 
     val templateTitle = uiState.selectedTemplate?.title ?: stringResource(R.string.template_dino)
     val templateKey = uiState.selectedTemplate?.id ?: "default"
@@ -239,7 +237,10 @@ fun FillTheColorStageScreen(
                 isBoardLocked = uiState.isBoardLocked,
                 onSelectTool = { tool -> onPlayerSelectTool(playerIndex, tool) },
                 onSelectPreset = { slotIdx -> onPlayerSelectPreset(playerIndex, slotIdx) },
-                onOpenCustomColorPicker = { customPickerPlayerIndex = playerIndex },
+                onApplyCustomColor = { picked -> onPlayerApplyCustomColor(playerIndex, picked) },
+                onAssignCustomColorToPreset = { slotIdx, picked ->
+                    onPlayerAssignCustomColorToPreset(playerIndex, slotIdx, picked)
+                },
                 onTapFill = { nx, ny -> onPlayerTapFill(playerIndex, nx, ny) },
                 onBeginStroke = { onPlayerBeginStroke(playerIndex) },
                 onDrawSegment = { x1, y1, x2, y2 ->
@@ -277,22 +278,6 @@ fun FillTheColorStageScreen(
                 onPlayNewRound = onPlayNewRound
             )
         }
-    }
-
-    customPickerPlayerIndex?.let { activeIdx ->
-        val playerState = uiState.playerStates[activeIdx]
-        CustomColorPickerDialog(
-            playerIndex = activeIdx,
-            initialColor = playerState.activeColor,
-            currentPresets = playerState.presetColors,
-            onUseColorNow = { picked ->
-                onPlayerApplyCustomColor(activeIdx, picked)
-            },
-            onAssignToPreset = { slotIdx, picked ->
-                onPlayerAssignCustomColorToPreset(activeIdx, slotIdx, picked)
-            },
-            onDismiss = { customPickerPlayerIndex = null }
-        )
     }
 
     if (showTemplateDialog) {

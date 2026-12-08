@@ -155,10 +155,11 @@ fun ClassroomTimerDialog(
     defaultMinutes: Int = 1,
     onStartTimer: (Int) -> Unit,
     onTogglePause: () -> Unit,
-    onResetTimer: () -> Unit,
+    onResetTimer: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
     var selectedMinutes by remember(defaultMinutes) { mutableIntStateOf(defaultMinutes) }
+    val displaySeconds = remainingSeconds ?: (selectedMinutes * 60)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -177,25 +178,23 @@ fun ClassroomTimerDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "When time is up, all boards lock automatically! In multiplayer, the student with the highest progress wins with a Hurray celebration.",
+                    text = "Timer stays paused until you click Start. When time is up, all boards lock automatically!",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
 
-                if (remainingSeconds != null) {
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer
-                    ) {
-                        Text(
-                            text = formatTimerClock(remainingSeconds),
-                            style = MaterialTheme.typography.displaySmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp)
-                        )
-                    }
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = formatTimerClock(displaySeconds),
+                        style = MaterialTheme.typography.displaySmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp)
+                    )
                 }
 
                 Row(
@@ -212,7 +211,12 @@ fun ClassroomTimerDialog(
                                 .weight(1f)
                                 .height(48.dp)
                                 .clip(RoundedCornerShape(14.dp))
-                                .clickable { selectedMinutes = mins }
+                                .clickable {
+                                    selectedMinutes = mins
+                                    if (!isRunning) {
+                                        onResetTimer(mins * 60)
+                                    }
+                                }
                                 .testTag("timer_preset_${mins}m")
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -231,33 +235,47 @@ fun ClassroomTimerDialog(
         },
         confirmButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (remainingSeconds != null) {
-                    FilledTonalButton(onClick = onTogglePause) {
+                FilledTonalButton(
+                    onClick = { onResetTimer(selectedMinutes * 60) },
+                    modifier = Modifier.testTag("timer_dialog_reset_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Replay,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Reset")
+                }
+
+                if (isRunning) {
+                    Button(
+                        onClick = onTogglePause,
+                        modifier = Modifier.testTag("timer_pause_button")
+                    ) {
                         Icon(
-                            imageVector = if (isRunning) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            imageVector = Icons.Rounded.Pause,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text(if (isRunning) "Pause" else "Resume")
-                    }
-                    TextButton(onClick = {
-                        onResetTimer()
-                        onDismiss()
-                    }) {
-                        Text("Clear")
+                        Text("Pause")
                     }
                 } else {
                     Button(
                         onClick = {
-                            onStartTimer(selectedMinutes * 60)
+                            if (remainingSeconds != null && remainingSeconds > 0 && remainingSeconds < selectedMinutes * 60) {
+                                onTogglePause()
+                            } else {
+                                onStartTimer(selectedMinutes * 60)
+                            }
                             onDismiss()
                         },
                         modifier = Modifier.testTag("timer_start_button")
                     ) {
                         Icon(imageVector = Icons.Rounded.PlayArrow, contentDescription = null)
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Start $selectedMinutes min")
+                        Text("Start")
                     }
                 }
             }

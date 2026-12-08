@@ -8,20 +8,24 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.multiplayer.ClassroomTimerControls
+import com.example.multiplayer.LocalClassroomTimerControls
+import kotlin.math.min
 import com.example.game.colorbynumber.ColorByNumberStageScreen
 import com.example.game.connectdots.ConnectDotsStageScreen
 import com.example.game.speedcolor.SpeedColorStageScreen
@@ -54,9 +58,40 @@ class MainActivity : ComponentActivity() {
         setContent {
             val viewModel: DrawableViewModel = viewModel()
             val soundSettings by viewModel.soundSettings.collectAsStateWithLifecycle()
-            DrawableTheme(themeMode = soundSettings.themeMode) {
-                DrawableAppRoot(viewModel = viewModel)
+            UniformViewportScaleContainer {
+                DrawableTheme(themeMode = soundSettings.themeMode) {
+                    DrawableAppRoot(viewModel = viewModel)
+                }
             }
+        }
+    }
+}
+
+/**
+ * Normalizes UI density proportionally against a consistent 1120x650 landscape reference canvas
+ * so the app looks identical in layout, font size, card proportions, and 2P–4P split spacing
+ * across small phones, medium tablets, and giant 65"/75"/86" 4K classroom smart boards.
+ */
+@Composable
+private fun UniformViewportScaleContainer(
+    content: @Composable () -> Unit
+) {
+    val baseDensity = LocalDensity.current
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val widthPx = constraints.maxWidth.toFloat()
+        val heightPx = constraints.maxHeight.toFloat()
+        val targetDensity = if (widthPx > 0f && heightPx > 0f) {
+            val scaleW = widthPx / 1120f
+            val scaleH = heightPx / 650f
+            min(scaleW, scaleH).coerceIn(0.55f, 5.5f)
+        } else {
+            baseDensity.density
+        }
+        val uniformDensity = remember(targetDensity) {
+            Density(density = targetDensity, fontScale = 1.0f)
+        }
+        CompositionLocalProvider(LocalDensity provides uniformDensity) {
+            content()
         }
     }
 }
@@ -74,16 +109,8 @@ private fun DrawableAppRoot(
     val bundleTemplates = remember(templates) {
         templates.filter { !it.isBuiltIn && it.bundleId.isNotBlank() }
     }
-    val snackbarHostState = remember { SnackbarHostState() }
-
     var editingPlayerNameIndex by remember { mutableStateOf<Int?>(null) }
     var showTimerDialog by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        viewModel.snackbarMessages.collect { message ->
-            snackbarHostState.showSnackbar(message)
-        }
-    }
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -100,11 +127,19 @@ private fun DrawableAppRoot(
         )
     }
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        modifier = Modifier.fillMaxSize()
-    ) { _ ->
-        Box(modifier = Modifier.fillMaxSize()) {
+    val timerControls = remember(soundSettings.defaultTimerMinutes) {
+        ClassroomTimerControls(
+            defaultMinutes = soundSettings.defaultTimerMinutes,
+            onStartOrToggle = viewModel::startOrToggleClassroomTimer,
+            onResetToPaused = { viewModel.resetTimerToPaused() }
+        )
+    }
+
+    CompositionLocalProvider(LocalClassroomTimerControls provides timerControls) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize()
+        ) { _ ->
+            Box(modifier = Modifier.fillMaxSize()) {
             when (uiState.currentScreen) {
                 DrawableScreen.MODE_SELECT -> {
                     ModeSelectScreen(
@@ -365,7 +400,7 @@ private fun DrawableAppRoot(
                     defaultMinutes = soundSettings.defaultTimerMinutes,
                     onStartTimer = viewModel::startClassroomTimer,
                     onTogglePause = viewModel::toggleTimerPause,
-                    onResetTimer = viewModel::resetClassroomTimer,
+                    onResetTimer = { resetSec -> viewModel.resetTimerToPaused(resetSec) },
                     onDismiss = { showTimerDialog = false }
                 )
             }
@@ -388,6 +423,7 @@ private fun DrawableAppRoot(
                     onDismiss = viewModel::dismissStartupUpdatePopup
                 )
             }
+        }
         }
     }
 }

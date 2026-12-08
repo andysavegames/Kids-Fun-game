@@ -1,1325 +1,610 @@
 {
   "bundleId": "color-fill-bundle-10",
   "title": "Color Fill Bundle 10: Mandalas, Patterns & Nature Art",
-  "version": 1,
+  "version": 2,
+  "status": "ready",
   "itemCount": 100,
-  "status": "placeholder",
-  "description": "Flower Mandalas, Star & Sun Mandalas, Geometric Tiles, Butterfly Symmetry, Leaf Patterns, Ocean Waves, Rangoli, Stained Glass, Animal Silhouettes, and Zen Doodles!",
-  "canvasSpec": {
-    "width": 600,
-    "height": 800,
-    "format": "png",
-    "background": "#FFFFFF",
-    "outlineColor": "#111111",
-    "minStrokeWidthPx": 8,
-    "style": "black_and_white_closed_line_art"
-  },
-  "compatibleGames": [
-    "fill_color",
-    "color_by_number",
-    "speed_color",
-    "trace_shapes"
-  ],
+  "description": "100 completely unique mandalas, geometric tiles & nature art coloring pages \u2014 Lotus & Rose Mandalas, Sun & Moon Wheels, Moroccan & Honeycomb Tiles, Butterfly Symmetry, Botanical Leaves, Great Ocean Waves, Diwali Rangoli, Stained Glass Windows, Patterned Animal Portraits, and Zen Doodles! Zero repeats.",
   "items": [
     {
       "id": "b10_001",
       "title": "Lotus Blossom Mandala",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_001.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_001.png"
     },
     {
       "id": "b10_002",
       "title": "Daisy Ring Mandala",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_002.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_002.png"
     },
     {
       "id": "b10_003",
       "title": "Sunflower Burst Art",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_003.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_003.png"
     },
     {
       "id": "b10_004",
-      "title": "Rose Petal Medallion",
+      "title": "Rose Rosette Mandala",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_004.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_004.png"
     },
     {
       "id": "b10_005",
-      "title": "Tulip Circle Pattern",
+      "title": "Tulip Petal Wheel",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_005.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_005.png"
     },
     {
       "id": "b10_006",
-      "title": "Garden Bloom Wheel",
+      "title": "Cherry Blossom Circle",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_006.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_006.png"
     },
     {
       "id": "b10_007",
-      "title": "Hibiscus Radial Art",
+      "title": "Hibiscus Spiral Bloom",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_007.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_007.png"
     },
     {
       "id": "b10_008",
-      "title": "Marigold Garland Ring",
+      "title": "Marigold Fiesta Ring",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_008.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_008.png"
     },
     {
       "id": "b10_009",
-      "title": "Spring Blossom Crest",
+      "title": "Dahlia Layered Wheel",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_009.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_009.png"
     },
     {
       "id": "b10_010",
-      "title": "Eight-Petal Floral Star",
+      "title": "Water Lily Pond Mandala",
       "category": "Flower Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_010.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_010.png"
     },
     {
       "id": "b10_011",
-      "title": "Radiant Sunburst Wheel",
+      "title": "Radiant Golden Sun",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_011.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_011.png"
     },
     {
       "id": "b10_012",
-      "title": "North Star Compass Art",
+      "title": "Crescent Moon & Stars",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_012.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_012.png"
     },
     {
       "id": "b10_013",
-      "title": "Moon & Stars Mandala",
+      "title": "Nautical Compass Rose",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_013.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_013.png"
     },
     {
       "id": "b10_014",
-      "title": "Twelve-Ray Golden Sun",
+      "title": "Eight-Point Celestial Star",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_014.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_014.png"
     },
     {
       "id": "b10_015",
-      "title": "Twinkling Galaxy Wheel",
+      "title": "Shooting Star Medallion",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_015.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_015.png"
     },
     {
       "id": "b10_016",
-      "title": "Diamond Star Medallion",
+      "title": "Sun & Moon Eclipse Wheel",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_016.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_016.png"
     },
     {
       "id": "b10_017",
-      "title": "Eclipse Circle Pattern",
+      "title": "Snowflake Crystal Star",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_017.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_017.png"
     },
     {
       "id": "b10_018",
-      "title": "Shooting Star Ring",
+      "title": "Diamond Galaxy Burst",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_018.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_018.png"
     },
     {
       "id": "b10_019",
-      "title": "Celestial Halo Design",
+      "title": "Astronomical Zodiac Wheel",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_019.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_019.png"
     },
     {
       "id": "b10_020",
-      "title": "Sparkle Burst Mandala",
+      "title": "Northern Aurora Mandala",
       "category": "Star & Sun Mandalas",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_020.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_020.png"
     },
     {
       "id": "b10_021",
       "title": "Hexagon Honeycomb Tile",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_021.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_021.png"
     },
     {
       "id": "b10_022",
-      "title": "Checkerboard Diamond Grid",
+      "title": "Moroccan Quatrefoil Tile",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_022.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_022.png"
     },
     {
       "id": "b10_023",
-      "title": "Pinwheel Triangle Mosaic",
+      "title": "Pinwheel Quilt Square",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_023.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_023.png"
     },
     {
       "id": "b10_024",
-      "title": "Nested Square Frame",
+      "title": "Isometric Tumbling Cubes",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_024.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_024.png"
     },
     {
       "id": "b10_025",
-      "title": "Octagon Star Quilt",
+      "title": "Celtic Interlace Knot",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_025.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_025.png"
     },
     {
       "id": "b10_026",
-      "title": "Chevron Zigzag Tile",
+      "title": "Chevron Zigzag Tapestry",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_026.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_026.png"
     },
     {
       "id": "b10_027",
-      "title": "Kite & Rhombus Mosaic",
+      "title": "Concentric Diamond Mosaic",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_027.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_027.png"
     },
     {
       "id": "b10_028",
-      "title": "Concentric Circle Grid",
+      "title": "Triangle Kaleidoscope",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_028.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_028.png"
     },
     {
       "id": "b10_029",
-      "title": "Kaleidoscope Window",
+      "title": "Alhambra Octagon Tile",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_029.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_029.png"
     },
     {
       "id": "b10_030",
-      "title": "Tessellated Arrow Tile",
+      "title": "Scalloped Wave Scale Tile",
       "category": "Geometric Tiles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_030.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_030.png"
     },
     {
       "id": "b10_031",
-      "title": "Monarch Wing Symmetry",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_031.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Monarch Butterfly Symmetry",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_031.png"
     },
     {
       "id": "b10_032",
-      "title": "Swallowtail Pattern Wings",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_032.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Swallowtail Garden Wings",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_032.png"
     },
     {
       "id": "b10_033",
-      "title": "Floral Heart Butterfly",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_033.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Dragonfly Glass Wings",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_033.png"
     },
     {
       "id": "b10_034",
-      "title": "Starry Moth Mandala",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_034.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Luna Moth Night Wings",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_034.png"
     },
     {
       "id": "b10_035",
-      "title": "Twin Dragonfly Symmetry",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_035.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Peacock Feather Fan",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_035.png"
     },
     {
       "id": "b10_036",
-      "title": "Stained Glass Butterfly",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_036.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Twin Lovebirds Mirror",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_036.png"
     },
     {
       "id": "b10_037",
-      "title": "Geometric Wing Mosaic",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_037.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Ladybug on Garden Leaf",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_037.png"
     },
     {
       "id": "b10_038",
-      "title": "Garden Pollinator Pair",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_038.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Glowing Firefly Wings",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_038.png"
     },
     {
       "id": "b10_039",
-      "title": "Crown Butterfly Crest",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_039.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Fairy Crown & Wings",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_039.png"
     },
     {
       "id": "b10_040",
-      "title": "Sunbeam Wing Design",
-      "category": "Butterfly Symmetry",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_040.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Royal Winged Scarab",
+      "category": "Butterfly & Wing Symmetry",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_040.png"
     },
     {
       "id": "b10_041",
-      "title": "Tree of Life Circle",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_041.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Tropical Monstera Leaf",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_041.png"
     },
     {
       "id": "b10_042",
-      "title": "Autumn Maple Leaf Art",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_042.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Autumn Maple Leaf",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_042.png"
     },
     {
       "id": "b10_043",
-      "title": "Fern Frond Symmetry",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_043.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Fiddlehead Fern Spiral",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_043.png"
     },
     {
       "id": "b10_044",
-      "title": "Oak Leaf & Acorn Ring",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_044.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Acorn & Oak Wreath",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_044.png"
     },
     {
       "id": "b10_045",
-      "title": "Bamboo Grove Frame",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_045.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Four-Leaf Lucky Clover",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_045.png"
     },
     {
       "id": "b10_046",
-      "title": "Tropical Palm Mandala",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_046.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Zen Bamboo Garden Window",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_046.png"
     },
     {
       "id": "b10_047",
-      "title": "Clover Four-Leaf Crest",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_047.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Evergreen Pine Cone Scales",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_047.png"
     },
     {
       "id": "b10_048",
-      "title": "Pinecone Radial Pattern",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_048.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Japanese Ginkgo Fan Leaves",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_048.png"
     },
     {
       "id": "b10_049",
-      "title": "Vine & Berry Wreath",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_049.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Berry & Ribbon Wreath",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_049.png"
     },
     {
       "id": "b10_050",
-      "title": "Forest Canopy Circle",
-      "category": "Leaf & Tree Patterns",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_050.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Desert Cactus Terrarium",
+      "category": "Leaf & Botanical Patterns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_050.png"
     },
     {
       "id": "b10_051",
-      "title": "Swirling Sea Wave Circle",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_051.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Great Ocean Wave Crest",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_051.png"
     },
     {
       "id": "b10_052",
-      "title": "Seashell Spiral Pattern",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_052.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Nautilus Spiral Shell",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_052.png"
     },
     {
       "id": "b10_053",
-      "title": "Starfish Radial Mosaic",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_053.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Swirling Sea Whirlpool",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_053.png"
     },
     {
       "id": "b10_054",
-      "title": "Coral Reef Medallion",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_054.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Coral Reef Fan Garden",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_054.png"
     },
     {
       "id": "b10_055",
-      "title": "Whale Tail Wave Frame",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_055.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Starfish & Scallop Tile",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_055.png"
     },
     {
       "id": "b10_056",
-      "title": "Fish Scale Pattern Tile",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_056.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Koi Pond Yin-Yang",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_056.png"
     },
     {
       "id": "b10_057",
-      "title": "Lighthouse Sunbeam Ring",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_057.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Seahorse Pearl Symmetry",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_057.png"
     },
     {
       "id": "b10_058",
-      "title": "Anchor & Rope Crest",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_058.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Waterfall Cascade Arch",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_058.png"
     },
     {
       "id": "b10_059",
-      "title": "Bubble Cascade Mandala",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_059.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Ocean Bubble Vortex",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_059.png"
     },
     {
       "id": "b10_060",
-      "title": "Surfing Wave Medallion",
-      "category": "Ocean Wave Art",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_060.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Lighthouse Cove Medallion",
+      "category": "Ocean & Water Waves",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_060.png"
     },
     {
       "id": "b10_061",
-      "title": "Festive Peacock Rangoli",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_061.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Diwali Diya Rangoli",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_061.png"
     },
     {
       "id": "b10_062",
-      "title": "Classic Diya Ring Art",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_062.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Peacock Plume Rangoli",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_062.png"
     },
     {
       "id": "b10_063",
-      "title": "Teardrop Paisley Wheel",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_063.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Paisley Swirl Medallion",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_063.png"
     },
     {
       "id": "b10_064",
-      "title": "Welcome Doorstep Rangoli",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_064.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Lotus Kalash Rangoli",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_064.png"
     },
     {
       "id": "b10_065",
-      "title": "Lotus Kolam Symmetry",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_065.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Eight-Petal Kolam Star",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_065.png"
     },
     {
       "id": "b10_066",
-      "title": "Festival Lantern Mandala",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_066.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Festive Toran Door Arch",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_066.png"
     },
     {
       "id": "b10_067",
-      "title": "Swirl Paisley Medallion",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_067.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Marigold & Bell Mandala",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_067.png"
     },
     {
       "id": "b10_068",
-      "title": "Eight-Point Rangoli Star",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_068.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Spinning Chakri Rangoli",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_068.png"
     },
     {
       "id": "b10_069",
-      "title": "Temple Arch Pattern",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_069.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Royal Elephant Rangoli",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_069.png"
     },
     {
       "id": "b10_070",
-      "title": "Celebration Floral Kolam",
-      "category": "Paisley & Rangoli",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_070.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Sunburst Alpana Ring",
+      "category": "Festive Rangoli & Mehndi",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_070.png"
     },
     {
       "id": "b10_071",
       "title": "Cathedral Rose Window",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_071.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_071.png"
     },
     {
       "id": "b10_072",
-      "title": "Rainbow Arch Glass",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_072.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Archway Tulip Window",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_072.png"
     },
     {
       "id": "b10_073",
-      "title": "Sunlit Meadow Window",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_073.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Sunset Horizon Glass",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_073.png"
     },
     {
       "id": "b10_074",
-      "title": "Castle Crest Glass",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_074.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Sailing Ship Porthole",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_074.png"
     },
     {
       "id": "b10_075",
-      "title": "Heart Medallion Glass",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_075.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Hot-Air Balloon Glass",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_075.png"
     },
     {
       "id": "b10_076",
-      "title": "Lighthouse Glass Panel",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_076.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Alpine Mountain Arch",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_076.png"
     },
     {
       "id": "b10_077",
-      "title": "Garden Gate Stained Art",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_077.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Moonlit Owl Window",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_077.png"
     },
     {
       "id": "b10_078",
-      "title": "Snowflake Window Pane",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_078.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Rainbow Bridge Window",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_078.png"
     },
     {
       "id": "b10_079",
-      "title": "Music Note Glass Frame",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_079.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Angel Wing Harp Window",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_079.png"
     },
     {
       "id": "b10_080",
-      "title": "Birdhouse Glass Window",
-      "category": "Stained Glass Frames",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_080.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Castle Spire Arch Glass",
+      "category": "Stained Glass Windows",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_080.png"
     },
     {
       "id": "b10_081",
-      "title": "Patterned Wise Owl",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_081.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Mandala Elephant Portrait",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_081.png"
     },
     {
       "id": "b10_082",
       "title": "Mosaic Sea Turtle",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_082.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_082.png"
     },
     {
       "id": "b10_083",
-      "title": "Mandala Elephant Crest",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_083.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Folk-Art Forest Owl",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_083.png"
     },
     {
       "id": "b10_084",
-      "title": "Geometric Friendly Fox",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_084.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Geometric Origami Fox",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_084.png"
     },
     {
       "id": "b10_085",
-      "title": "Starry Sitting Cat",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_085.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Mandala Lion Mane",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_085.png"
     },
     {
       "id": "b10_086",
-      "title": "Floral Roaring Lion",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_086.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Patchwork Giraffe Neck",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_086.png"
     },
     {
       "id": "b10_087",
-      "title": "Zentangle Happy Whale",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_087.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Floral Breaching Whale",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_087.png"
     },
     {
       "id": "b10_088",
-      "title": "Patterned Peacock Tail",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_088.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Striped Bengal Tiger Mask",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_088.png"
     },
     {
       "id": "b10_089",
-      "title": "Symmetry Panda Badge",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_089.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Howling Wolf Medallion",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_089.png"
     },
     {
       "id": "b10_090",
-      "title": "Mosaic Jumping Dolphin",
-      "category": "Animal Silhouettes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_090.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Royal Fan Peacock Bird",
+      "category": "Patterned Animal Silhouettes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_090.png"
     },
     {
       "id": "b10_091",
-      "title": "Spiral Ribbon Heart",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_091.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Mushroom Fairy Ring",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_091.png"
     },
     {
       "id": "b10_092",
-      "title": "Layered Rainbow Arch",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_092.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Celtic Tree of Life",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_092.png"
     },
     {
       "id": "b10_093",
-      "title": "Calm Mountain Peaks",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_093.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Quilted River Hills",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_093.png"
     },
     {
       "id": "b10_094",
-      "title": "Hot Air Balloon Mosaic",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_094.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Boho Feathered Dreamcatcher",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_094.png"
     },
     {
       "id": "b10_095",
-      "title": "Feather Plume Pattern",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_095.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Sky Balloons & Clouds",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_095.png"
     },
     {
       "id": "b10_096",
-      "title": "Dreamcatcher Web Ring",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_096.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Zen Stacking River Stones",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_096.png"
     },
     {
       "id": "b10_097",
-      "title": "Hourglass Sand Pattern",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_097.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Sparkling Crystal Geode",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_097.png"
     },
     {
       "id": "b10_098",
-      "title": "Crown Jewel Medallion",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_098.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Festive Paper Lanterns",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_098.png"
     },
     {
       "id": "b10_099",
-      "title": "Compass Rose Emblem",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_099.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Songbird on Blossom Branch",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_099.png"
     },
     {
       "id": "b10_100",
-      "title": "Peace Dove Mosaic",
-      "category": "Zen Doodle Shapes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_100.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Peaceful Moon Pagoda Lake",
+      "category": "Zen Doodles & Nature Art",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_100.png"
     }
   ]
 }

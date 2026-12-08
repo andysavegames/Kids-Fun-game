@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 9,
   "bundles": [
     {
       "id": "color-fill-bundle-1",
@@ -126,49 +126,49 @@
     {
       "id": "color-fill-bundle-9",
       "title": "Color Fill Bundle 9: Yummy Food, Baking & Kitchen",
-      "subtitle": "100 Tasty Drawings \u2022 10 Food Themes",
-      "description": "Fresh Fruits, Garden Vegetables, Cupcakes & Cakes, Ice Cream & Sweets, Breakfast, Pizza, World Snacks, Smoothies, Baking Tools, and Picnic Cafes! Built for classroom art games.",
+      "subtitle": "100 Truly Unique Tasty Drawings \u2022 10 Food Themes",
+      "description": "100 completely unique food, baking & kitchen coloring pages \u2014 Crisp Apples, Pineapples, Garden Vegetables, Cupcakes & Birthday Cakes, Ice Cream & Sweets, Pancakes & Breakfast, Pepperoni Pizza & Pasta, Burgers, Ramen & Tacos, Boba & Smoothies, Baking Mixers, and Picnic Treats! Zero repeats.",
       "itemCount": 100,
-      "version": 1,
-      "status": "placeholder",
+      "version": 2,
+      "status": "ready",
       "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/manifest.json",
       "previewUrls": [
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_001.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_026.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_051.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_076.png"
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_051.png"
       ]
     },
     {
       "id": "color-fill-bundle-10",
       "title": "Color Fill Bundle 10: Mandalas, Patterns & Nature Art",
-      "subtitle": "100 Pattern Drawings \u2022 10 Art Themes",
-      "description": "Flower Mandalas, Star & Sun Mandalas, Geometric Tiles, Butterfly Symmetry, Leaf Patterns, Ocean Waves, Rangoli, Stained Glass, Animal Silhouettes, and Zen Doodles!",
+      "subtitle": "100 Truly Unique Pattern Drawings \u2022 10 Art Themes",
+      "description": "100 completely unique mandalas, geometric tiles & nature art coloring pages \u2014 Lotus & Rose Mandalas, Sun & Moon Wheels, Moroccan & Honeycomb Tiles, Butterfly Symmetry, Botanical Leaves, Great Ocean Waves, Diwali Rangoli, Stained Glass Windows, Patterned Animal Portraits, and Zen Doodles! Zero repeats.",
       "itemCount": 100,
-      "version": 1,
-      "status": "placeholder",
+      "version": 2,
+      "status": "ready",
       "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/manifest.json",
       "previewUrls": [
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_001.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_026.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_051.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_076.png"
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_061.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_081.png"
       ]
     },
     {
       "id": "color-fill-bundle-11",
       "title": "Color Fill Bundle 11: Superheroes, Sports & Music Stars",
-      "subtitle": "100 Action Drawings \u2022 10 Active Themes",
-      "description": "Kid Superheroes, Hero Shields, Cricket & Football, Basketball & Tennis, Cycling & Skating, Swimming & Gymnastics, Guitars, Drums, Dance Stage, and Trophies & Medals!",
+      "subtitle": "100 Truly Unique Action Drawings \u2022 10 Active Themes",
+      "description": "100 completely unique superhero, sports & music star coloring pages \u2014 Flying Kid Heroes, Captain Star Shield, Cricket Bats & Soccer Goals, Basketball & Tennis, Bicycles & Skates, Swimming & Gymnastics, Electric Guitars, Drum Kits, Disco & DJ Gear, and Champion Trophies! Zero repeats.",
       "itemCount": 100,
-      "version": 1,
-      "status": "placeholder",
+      "version": 2,
+      "status": "ready",
       "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/manifest.json",
       "previewUrls": [
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_001.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_026.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_051.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_076.png"
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_061.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_091.png"
       ]
     }
   ]

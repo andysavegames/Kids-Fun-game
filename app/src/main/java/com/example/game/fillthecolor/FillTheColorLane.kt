@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.engine.PreparedLineArt
+import com.example.ui.components.InlineCustomColorPickerOverlay
 import com.example.ui.components.contrastLabelColor
 import com.example.ui.theme.LocalIsDarkStudio
 import com.example.ui.theme.PlayerLaneTheme
@@ -104,7 +105,8 @@ fun FillTheColorLane(
     isBoardLocked: Boolean = false,
     onSelectTool: (DrawingTool) -> Unit,
     onSelectPreset: (Int) -> Unit,
-    onOpenCustomColorPicker: () -> Unit,
+    onApplyCustomColor: (Color) -> Unit,
+    onAssignCustomColorToPreset: (Int, Color) -> Unit,
     onTapFill: (Float, Float) -> Unit,
     onBeginStroke: () -> Unit,
     onDrawSegment: (Float, Float, Float, Float) -> Unit,
@@ -116,30 +118,87 @@ fun FillTheColorLane(
     onToggleBackgroundLock: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    if (isSinglePlayer) {
-        // Dedicated Spacious Single-Player Landscape Layout (Big Drawing + Balanced Side Dock)
-        BoxWithConstraints(
-            modifier = modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        ) {
-            val sideDockWidth = if (maxWidth >= 900.dp) 256.dp else 216.dp
+    var showCustomColorPicker by remember(playerIndex) { mutableStateOf(false) }
 
-            Row(
+    Box(modifier = modifier.fillMaxSize()) {
+        if (isSinglePlayer) {
+            // Dedicated Spacious Single-Player Landscape Layout (Big Drawing + Balanced Side Dock)
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
-                // Full-Height Maximized Drawing Sheet
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = Color.White,
-                    shadowElevation = 3.dp,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                val sideDockWidth = if (maxWidth >= 900.dp) 256.dp else 216.dp
+
+                Row(
                     modifier = Modifier
+                        .fillMaxSize()
+                        .padding(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    // Full-Height Maximized Drawing Sheet
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = Color.White,
+                        shadowElevation = 3.dp,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    ) {
+                        DrawingCanvasArea(
+                            playerIndex = playerIndex,
+                            laneTheme = laneTheme,
+                            playerState = playerState,
+                            laneSession = laneSession,
+                            preparedLineArt = preparedLineArt,
+                            templateKey = templateKey,
+                            isLoadingTemplate = isLoadingTemplate,
+                            isBoardLocked = isBoardLocked,
+                            onTapFill = onTapFill,
+                            onBeginStroke = onBeginStroke,
+                            onDrawSegment = onDrawSegment,
+                            onEndStroke = onEndStroke,
+                            onToggleBackgroundLock = onToggleBackgroundLock,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(8.dp)
+                        )
+                    }
+
+                    // Balanced Vertical Studio Dock (Tools + 5 Numbered Presets + Custom Color Picker + BG Lock + Done!)
+                    SinglePlayerSideDock(
+                        playerIndex = playerIndex,
+                        accent = MaterialTheme.colorScheme.primary,
+                        playerState = playerState,
+                        onSelectTool = onSelectTool,
+                        onSelectPreset = onSelectPreset,
+                        onOpenCustomColorPicker = { showCustomColorPicker = true },
+                        onToggleBackgroundLock = onToggleBackgroundLock,
+                        onUndo = onUndo,
+                        onRedo = onRedo,
+                        onClearLane = onClearLane,
+                        onMarkDone = onMarkDone,
+                        modifier = Modifier
+                            .width(sideDockWidth)
+                            .fillMaxHeight()
+                    )
+                }
+            }
+        } else {
+            // Multiplayer (2-4 Players) Vertical Lane: Big Canvas + Sleek 2-Row Child-Reach Bottom Dock
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.White)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
                         .weight(1f)
-                        .fillMaxHeight()
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .padding(4.dp),
+                    contentAlignment = Alignment.Center
                 ) {
                     DrawingCanvasArea(
                         playerIndex = playerIndex,
@@ -157,75 +216,35 @@ fun FillTheColorLane(
                         onToggleBackgroundLock = onToggleBackgroundLock,
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(8.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.White)
                     )
                 }
 
-                // Balanced Vertical Studio Dock (Tools + 5 Numbered Presets + Custom Color Picker + Done!)
-                SinglePlayerSideDock(
-                    playerIndex = playerIndex,
-                    accent = MaterialTheme.colorScheme.primary,
-                    playerState = playerState,
-                    onSelectTool = onSelectTool,
-                    onSelectPreset = onSelectPreset,
-                    onOpenCustomColorPicker = onOpenCustomColorPicker,
-                    onUndo = onUndo,
-                    onRedo = onRedo,
-                    onClearLane = onClearLane,
-                    onMarkDone = onMarkDone,
-                    modifier = Modifier
-                        .width(sideDockWidth)
-                        .fillMaxHeight()
-                )
-            }
-        }
-    } else {
-        // Multiplayer (2-4 Players) Vertical Lane: Big Canvas + Sleek 2-Row Child-Reach Bottom Dock
-        Column(
-            modifier = modifier
-                .fillMaxSize()
-                .background(Color.White)
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(4.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                DrawingCanvasArea(
+                MultiplayerBottomDock(
                     playerIndex = playerIndex,
                     laneTheme = laneTheme,
                     playerState = playerState,
-                    laneSession = laneSession,
-                    preparedLineArt = preparedLineArt,
-                    templateKey = templateKey,
-                    isLoadingTemplate = isLoadingTemplate,
-                    isBoardLocked = isBoardLocked,
-                    onTapFill = onTapFill,
-                    onBeginStroke = onBeginStroke,
-                    onDrawSegment = onDrawSegment,
-                    onEndStroke = onEndStroke,
-                    onToggleBackgroundLock = onToggleBackgroundLock,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color.White)
+                    onSelectTool = onSelectTool,
+                    onSelectPreset = onSelectPreset,
+                    onOpenCustomColorPicker = { showCustomColorPicker = true },
+                    onUndo = onUndo,
+                    onRedo = onRedo,
+                    onClearLane = onClearLane,
+                    onMarkDone = onMarkDone
                 )
             }
+        }
 
-            MultiplayerBottomDock(
+        // Separate, independent Custom Color Picker Window strictly scoped inside THIS player's field
+        if (showCustomColorPicker && !isBoardLocked) {
+            InlineCustomColorPickerOverlay(
                 playerIndex = playerIndex,
-                laneTheme = laneTheme,
-                playerState = playerState,
-                onSelectTool = onSelectTool,
-                onSelectPreset = onSelectPreset,
-                onOpenCustomColorPicker = onOpenCustomColorPicker,
-                onUndo = onUndo,
-                onRedo = onRedo,
-                onClearLane = onClearLane,
-                onMarkDone = onMarkDone
+                initialColor = playerState.activeColor,
+                currentPresets = playerState.presetColors,
+                onUseColorNow = onApplyCustomColor,
+                onAssignToPreset = onAssignCustomColorToPreset,
+                onDismiss = { showCustomColorPicker = false }
             )
         }
     }
@@ -658,6 +677,7 @@ private fun SinglePlayerSideDock(
     onSelectTool: (DrawingTool) -> Unit,
     onSelectPreset: (Int) -> Unit,
     onOpenCustomColorPicker: () -> Unit,
+    onToggleBackgroundLock: () -> Unit,
     onUndo: () -> Unit,
     onRedo: () -> Unit,
     onClearLane: () -> Unit,
@@ -864,7 +884,7 @@ private fun SinglePlayerSideDock(
                     border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(46.dp)
+                        .height(44.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .clickable(onClick = onOpenCustomColorPicker)
                         .testTag("lane_${playerIndex}_custom_color_pill")
@@ -885,6 +905,47 @@ private fun SinglePlayerSideDock(
                             text = stringResource(R.string.tool_custom_color),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+
+                // Clear Background Color Lock / Unlock Toggle Button
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = if (playerState.isBackgroundUnlocked) Color(0xFF16A34A)
+                    else MaterialTheme.colorScheme.surfaceContainer,
+                    border = BorderStroke(
+                        1.5.dp,
+                        if (playerState.isBackgroundUnlocked) Color(0xFF15803D)
+                        else MaterialTheme.colorScheme.outline
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(42.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(onClick = onToggleBackgroundLock)
+                        .testTag("lane_${playerIndex}_dock_bg_lock_button")
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = if (playerState.isBackgroundUnlocked) Icons.Rounded.LockOpen
+                            else Icons.Rounded.Lock,
+                            contentDescription = if (playerState.isBackgroundUnlocked) "Background Unlocked" else "Background Locked",
+                            tint = if (playerState.isBackgroundUnlocked) Color.White
+                            else MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (playerState.isBackgroundUnlocked) "BG Unlocked" else "BG Locked",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = if (playerState.isBackgroundUnlocked) Color.White
+                            else MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }

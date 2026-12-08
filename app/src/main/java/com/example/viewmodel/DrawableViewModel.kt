@@ -86,6 +86,7 @@ data class DrawableUiState(
     val isSavingArtworks: Boolean = false,
     val pendingImportUri: Uri? = null,
     val winnerCelebration: WinnerCelebrationState? = null,
+    val timerTotalSeconds: Int? = null,
     val timerRemainingSeconds: Int? = null,
     val isTimerRunning: Boolean = false,
     val isBoardLocked: Boolean = false,
@@ -399,22 +400,31 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     }
 
     private fun maybeAutoStartMultiplayerTimer() {
+        // Timer only starts manually when the user clicks the Timer icon or Start button.
+        // Pre-populate the paused timer readout without starting the countdown.
         val state = _uiState.value
         val settings = soundSettings.value
-        if (state.currentScreen == DrawableScreen.GAME_STAGE &&
-            state.playerCount >= 2 &&
-            settings.autoStartMultiplayerTimer
-        ) {
-            startClassroomTimer(settings.defaultTimerMinutes * 60)
+        if (state.currentScreen == DrawableScreen.GAME_STAGE && state.timerRemainingSeconds == null) {
+            val defaultSec = settings.defaultTimerMinutes * 60
+            _uiState.update {
+                it.copy(
+                    timerTotalSeconds = defaultSec,
+                    timerRemainingSeconds = defaultSec,
+                    isTimerRunning = false,
+                    isBoardLocked = false
+                )
+            }
         }
     }
 
     fun startClassroomTimer(totalSeconds: Int) {
         timerJob?.cancel()
         recycleShowcaseSnapshots()
+        val safeSeconds = totalSeconds.coerceAtLeast(10)
         _uiState.update {
             it.copy(
-                timerRemainingSeconds = totalSeconds,
+                timerTotalSeconds = safeSeconds,
+                timerRemainingSeconds = safeSeconds,
                 isTimerRunning = true,
                 isBoardLocked = false,
                 showTimerShowcase = false,
@@ -424,6 +434,17 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
             )
         }
         launchTimerLoop()
+    }
+
+    fun startOrToggleClassroomTimer() {
+        val state = _uiState.value
+        val remaining = state.timerRemainingSeconds
+        if (remaining == null || remaining <= 0) {
+            val total = state.timerTotalSeconds ?: (soundSettings.value.defaultTimerMinutes * 60)
+            startClassroomTimer(total)
+        } else {
+            toggleTimerPause()
+        }
     }
 
     fun toggleTimerPause() {
@@ -438,11 +459,36 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    /**
+     * Resets the countdown back to its full selected duration and keeps it PAUSED
+     * until the user explicitly taps Start.
+     */
+    fun resetTimerToPaused(overrideTotalSeconds: Int? = null) {
+        timerJob?.cancel()
+        recycleShowcaseSnapshots()
+        val targetTotal = (overrideTotalSeconds
+            ?: _uiState.value.timerTotalSeconds
+            ?: (soundSettings.value.defaultTimerMinutes * 60)).coerceAtLeast(10)
+        _uiState.update {
+            it.copy(
+                timerTotalSeconds = targetTotal,
+                timerRemainingSeconds = targetTotal,
+                isTimerRunning = false,
+                isBoardLocked = false,
+                showTimerShowcase = false,
+                showcaseSnapshots = emptyList(),
+                showcaseProgressPercents = emptyList(),
+                showcaseWinnerIndices = emptyList()
+            )
+        }
+    }
+
     fun resetClassroomTimer() {
         timerJob?.cancel()
         recycleShowcaseSnapshots()
         _uiState.update {
             it.copy(
+                timerTotalSeconds = null,
                 timerRemainingSeconds = null,
                 isTimerRunning = false,
                 isBoardLocked = false,
@@ -456,9 +502,11 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun dismissShowcaseAndUnlock() {
         recycleShowcaseSnapshots()
+        val resetSec = _uiState.value.timerTotalSeconds ?: (soundSettings.value.defaultTimerMinutes * 60)
         _uiState.update {
             it.copy(
-                timerRemainingSeconds = null,
+                timerTotalSeconds = resetSec,
+                timerRemainingSeconds = resetSec,
                 isTimerRunning = false,
                 isBoardLocked = false,
                 showTimerShowcase = false,
@@ -960,12 +1008,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     fun togglePlayerBackgroundLock(playerIndex: Int) {
         if (_uiState.value.isBoardLocked) return
         val currentlyUnlocked = _uiState.value.playerStates.getOrNull(playerIndex)?.isBackgroundUnlocked ?: false
-        val nextUnlocked = !currentlyUnlocked
-        updatePlayerState(playerIndex) { it.copy(isBackgroundUnlocked = nextUnlocked) }
-        val name = getPlayerDisplayName(playerIndex)
-        _snackbarMessages.tryEmit(
-            if (nextUnlocked) "$name: Background color unlocked!" else "$name: Background color locked."
-        )
+        updatePlayerState(playerIndex) { it.copy(isBackgroundUnlocked = !currentlyUnlocked) }
     }
 
     fun toggleAllBackgroundLock() {
@@ -980,10 +1023,6 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 }
             )
         }
-        _snackbarMessages.tryEmit(
-            if (shouldUnlock) "Background unlocked! Players can now color the background."
-            else "Background locked."
-        )
     }
 
     fun selectPlayerPreset(playerIndex: Int, presetIndex: Int) {
@@ -1080,16 +1119,12 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                     evaluatePlayerProgress(playerIndex)
                 }
                 FloodFillResult.BACKGROUND_LOCKED -> {
+                    // Silent visual lock (no blocking popup message over the color palette)
                     celebrationAudioManager.playGentleNudgeSound(soundSettings.value)
-                    _snackbarMessages.tryEmit(
-                        "Background is locked! Turn on BG Unlock once all parts are colored."
-                    )
                 }
                 FloodFillResult.ALREADY_COLORED -> {
+                    // Silent protection for already-colored regions (no blocking snackbar)
                     celebrationAudioManager.playGentleNudgeSound(soundSettings.value)
-                    _snackbarMessages.tryEmit(
-                        "Part already colored! Use Erase Object to clear it before recoloring."
-                    )
                 }
                 FloodFillResult.NO_CHANGE -> Unit
             }

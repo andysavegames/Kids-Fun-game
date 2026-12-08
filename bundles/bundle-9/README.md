@@ -1,117 +1,106 @@
 # Color Fill Bundle 9: Yummy Food, Baking & Kitchen
 
-- **Bundle ID:** `color-fill-bundle-9`
-- **Total Slots:** `100` drawings (10 themes x 10 drawings)
-- **Status:** Placeholder metadata + offline color-fillable vector recipes ready; 4 preview PNGs rendered (`b9_001.png, b9_026.png, b9_051.png, b9_076.png`).
-- **Compatible Modes:** Fill the Color (with 80% background unlock), Color by Number, Speed Color Challenge, Trace Shapes.
+100 completely unique food, baking & kitchen coloring pages — Crisp Apples, Pineapples, Garden Vegetables, Cupcakes & Birthday Cakes, Ice Cream & Sweets, Pancakes & Breakfast, Pepperoni Pizza & Pasta, Burgers, Ramen & Tacos, Boba & Smoothies, Baking Mixers, and Picnic Treats! Zero repeats.
 
-## Artwork Replacement Spec
+## Complete Yummy Food & Kitchen Collection (100 Unique Drawings)
 
-- Canvas: `600 x 800` px PNG, pure `#FFFFFF` white background
-- Line Art: `#111111` closed outlines (`>= 8px` stroke) so flood-fill stays neatly inside each region
-- Drop final PNGs into `images/<id>.png` and change `"status": "ready"` in `manifest.json`.
-
-## 100 Image Slot Checklist
-
-| Slot | File | Title | Category |
-|------|------|-------|----------|
-| `b9_001` | `images/b9_001.png` | Crunchy Red Apple | Fresh Fruits |
-| `b9_002` | `images/b9_002.png` | Bunch of Sweet Grapes | Fresh Fruits |
-| `b9_003` | `images/b9_003.png` | Smiling Yellow Banana | Fresh Fruits |
-| `b9_004` | `images/b9_004.png` | Juicy Watermelon Slice | Fresh Fruits |
-| `b9_005` | `images/b9_005.png` | Tropical Crown Pineapple | Fresh Fruits |
-| `b9_006` | `images/b9_006.png` | Berry Sweet Strawberry | Fresh Fruits |
-| `b9_007` | `images/b9_007.png` | Sunny Orange Slice | Fresh Fruits |
-| `b9_008` | `images/b9_008.png` | Twin Cherries Stem | Fresh Fruits |
-| `b9_009` | `images/b9_009.png` | Golden Mango Fruit | Fresh Fruits |
-| `b9_010` | `images/b9_010.png` | Fuzzy Kiwi Half | Fresh Fruits |
-| `b9_011` | `images/b9_011.png` | Crunchy Orange Carrot | Garden Vegetables |
-| `b9_012` | `images/b9_012.png` | Fluffy Broccoli Tree | Garden Vegetables |
-| `b9_013` | `images/b9_013.png` | Plump Garden Tomato | Garden Vegetables |
-| `b9_014` | `images/b9_014.png` | Sweet Corn on Cob | Garden Vegetables |
-| `b9_015` | `images/b9_015.png` | Smiling Bell Pepper | Garden Vegetables |
-| `b9_016` | `images/b9_016.png` | Purple Eggplant | Garden Vegetables |
-| `b9_017` | `images/b9_017.png` | Crisp Pea Pod Trio | Garden Vegetables |
-| `b9_018` | `images/b9_018.png` | Round Pumpkin Harvest | Garden Vegetables |
-| `b9_019` | `images/b9_019.png` | Leafy Lettuce Head | Garden Vegetables |
-| `b9_020` | `images/b9_020.png` | Cute Button Mushroom | Garden Vegetables |
-| `b9_021` | `images/b9_021.png` | Sprinkle Swirl Cupcake | Cupcakes & Cakes |
-| `b9_022` | `images/b9_022.png` | Three-Tier Birthday Cake | Cupcakes & Cakes |
-| `b9_023` | `images/b9_023.png` | Cherry-Topped Muffin | Cupcakes & Cakes |
-| `b9_024` | `images/b9_024.png` | Strawberry Shortcake | Cupcakes & Cakes |
-| `b9_025` | `images/b9_025.png` | Chocolate Layer Slice | Cupcakes & Cakes |
-| `b9_026` | `images/b9_026.png` | Star Cookie Cake | Cupcakes & Cakes |
-| `b9_027` | `images/b9_027.png` | Rainbow Frosting Cupcake | Cupcakes & Cakes |
-| `b9_028` | `images/b9_028.png` | Heart Bakery Cake | Cupcakes & Cakes |
-| `b9_029` | `images/b9_029.png` | Mini Donut Tower | Cupcakes & Cakes |
-| `b9_030` | `images/b9_030.png` | Candles Celebration Cake | Cupcakes & Cakes |
-| `b9_031` | `images/b9_031.png` | Triple Scoop Waffle Cone | Ice Cream & Sweets |
-| `b9_032` | `images/b9_032.png` | Swirly Soft-Serve Cone | Ice Cream & Sweets |
-| `b9_033` | `images/b9_033.png` | Fruity Striped Popsicle | Ice Cream & Sweets |
-| `b9_034` | `images/b9_034.png` | Big Swirl Lollipop | Ice Cream & Sweets |
-| `b9_035` | `images/b9_035.png` | Ice Cream Sundae Bowl | Ice Cream & Sweets |
-| `b9_036` | `images/b9_036.png` | Glazed Sprinkle Donut | Ice Cream & Sweets |
-| `b9_037` | `images/b9_037.png` | Wrapped Candy Piece | Ice Cream & Sweets |
-| `b9_038` | `images/b9_038.png` | Chocolate Bar Squares | Ice Cream & Sweets |
-| `b9_039` | `images/b9_039.png` | Cotton Candy Cloud | Ice Cream & Sweets |
-| `b9_040` | `images/b9_040.png` | Gingerbread Cookie Pal | Ice Cream & Sweets |
-| `b9_041` | `images/b9_041.png` | Stack of Fluffy Pancakes | Breakfast Favorites |
-| `b9_042` | `images/b9_042.png` | Golden Crispy Waffle | Breakfast Favorites |
-| `b9_043` | `images/b9_043.png` | Sunny-Side Egg & Toast | Breakfast Favorites |
-| `b9_044` | `images/b9_044.png` | Bowl of Cereal & Spoon | Breakfast Favorites |
-| `b9_045` | `images/b9_045.png` | Warm Buttered Croissant | Breakfast Favorites |
-| `b9_046` | `images/b9_046.png` | Blueberry Bagel Half | Breakfast Favorites |
-| `b9_047` | `images/b9_047.png` | Fruit Yogurt Parfait | Breakfast Favorites |
-| `b9_048` | `images/b9_048.png` | Oatmeal Bowl & Berries | Breakfast Favorites |
-| `b9_049` | `images/b9_049.png` | French Toast Squares | Breakfast Favorites |
-| `b9_050` | `images/b9_050.png` | Breakfast Tray Set | Breakfast Favorites |
-| `b9_051` | `images/b9_051.png` | Cheesy Pepperoni Pizza | Pizza & Lunchbox |
-| `b9_052` | `images/b9_052.png` | Triangular Pizza Slice | Pizza & Lunchbox |
-| `b9_053` | `images/b9_053.png` | Stacked Veggie Burger | Pizza & Lunchbox |
-| `b9_054` | `images/b9_054.png` | Club Sandwich Layers | Pizza & Lunchbox |
-| `b9_055` | `images/b9_055.png` | Crunchy French Fries | Pizza & Lunchbox |
-| `b9_056` | `images/b9_056.png` | Happy Bento Lunchbox | Pizza & Lunchbox |
-| `b9_057` | `images/b9_057.png` | Grilled Cheese Toast | Pizza & Lunchbox |
-| `b9_058` | `images/b9_058.png` | Hot Dog with Mustard | Pizza & Lunchbox |
-| `b9_059` | `images/b9_059.png` | Crispy Chicken Nuggets | Pizza & Lunchbox |
-| `b9_060` | `images/b9_060.png` | Pasta Bowl & Fork | Pizza & Lunchbox |
-| `b9_061` | `images/b9_061.png` | Steaming Noodle Bowl | World Snacks & Meals |
-| `b9_062` | `images/b9_062.png` | Crunchy Folded Taco | World Snacks & Meals |
-| `b9_063` | `images/b9_063.png` | Cute Sushi Roll Trio | World Snacks & Meals |
-| `b9_064` | `images/b9_064.png` | Crispy Samosa Plate | World Snacks & Meals |
-| `b9_065` | `images/b9_065.png` | Warm Soft Pretzel | World Snacks & Meals |
-| `b9_066` | `images/b9_066.png` | Steamed Dumpling Basket | World Snacks & Meals |
-| `b9_067` | `images/b9_067.png` | Fluffy Idli & Bowl | World Snacks & Meals |
-| `b9_068` | `images/b9_068.png` | Veggie Wrap Roll | World Snacks & Meals |
-| `b9_069` | `images/b9_069.png` | Popcorn Movie Bucket | World Snacks & Meals |
-| `b9_070` | `images/b9_070.png` | Cheese Nachos Dip | World Snacks & Meals |
-| `b9_071` | `images/b9_071.png` | Berry Smoothie & Straw | Drinks & Smoothies |
-| `b9_072` | `images/b9_072.png` | Milkshake with Cherry | Drinks & Smoothies |
-| `b9_073` | `images/b9_073.png` | Warm Cocoa Mug | Drinks & Smoothies |
-| `b9_074` | `images/b9_074.png` | Fresh Lemonade Pitcher | Drinks & Smoothies |
-| `b9_075` | `images/b9_075.png` | Coconut Beach Drink | Drinks & Smoothies |
-| `b9_076` | `images/b9_076.png` | Juice Box with Straw | Drinks & Smoothies |
-| `b9_077` | `images/b9_077.png` | Bubble Boba Tea Cup | Drinks & Smoothies |
-| `b9_078` | `images/b9_078.png` | Teapot & Teacup Pair | Drinks & Smoothies |
-| `b9_079` | `images/b9_079.png` | Watermelon Cooler Glass | Drinks & Smoothies |
-| `b9_080` | `images/b9_080.png` | Milk Bottle & Cookie | Drinks & Smoothies |
-| `b9_081` | `images/b9_081.png` | Wooden Rolling Pin | Baking & Kitchen Tools |
-| `b9_082` | `images/b9_082.png` | Chef Hat & Whisk | Baking & Kitchen Tools |
-| `b9_083` | `images/b9_083.png` | Mixing Bowl & Spoon | Baking & Kitchen Tools |
-| `b9_084` | `images/b9_084.png` | Cookie Cutter Stars | Baking & Kitchen Tools |
-| `b9_085` | `images/b9_085.png` | Classic Kitchen Toaster | Baking & Kitchen Tools |
-| `b9_086` | `images/b9_086.png` | Whistling Tea Kettle | Baking & Kitchen Tools |
-| `b9_087` | `images/b9_087.png` | Baking Oven Mitt | Baking & Kitchen Tools |
-| `b9_088` | `images/b9_088.png` | Measuring Cup Set | Baking & Kitchen Tools |
-| `b9_089` | `images/b9_089.png` | Frying Pan & Spatula | Baking & Kitchen Tools |
-| `b9_090` | `images/b9_090.png` | Birthday Cake Stand | Baking & Kitchen Tools |
-| `b9_091` | `images/b9_091.png` | Woven Picnic Basket | Picnic & Cafes |
-| `b9_092` | `images/b9_092.png` | Ice Cream Cart Stand | Picnic & Cafes |
-| `b9_093` | `images/b9_093.png` | Bakery Shop Awning | Picnic & Cafes |
-| `b9_094` | `images/b9_094.png` | Lemonade Stand Sign | Picnic & Cafes |
-| `b9_095` | `images/b9_095.png` | Food Truck Window | Picnic & Cafes |
-| `b9_096` | `images/b9_096.png` | Cafe Table & Umbrellas | Picnic & Cafes |
-| `b9_097` | `images/b9_097.png` | Picnic Blanket Feast | Picnic & Cafes |
-| `b9_098` | `images/b9_098.png` | Fruit Market Stall | Picnic & Cafes |
-| `b9_099` | `images/b9_099.png` | Chef Serving Platter | Picnic & Cafes |
-| `b9_100` | `images/b9_100.png` | Farmers Market Crate | Picnic & Cafes |
+- `b9_001` — **Crisp Apple with Leaf** (Fresh Fruits)
+- `b9_002` — **Sweet Banana Bunch** (Fresh Fruits)
+- `b9_003` — **Ripe Garden Strawberry** (Fresh Fruits)
+- `b9_004` — **Juicy Watermelon Slice** (Fresh Fruits)
+- `b9_005` — **Crowned Tropical Pineapple** (Fresh Fruits)
+- `b9_006` — **Vineyard Grape Bunch** (Fresh Fruits)
+- `b9_007` — **Fuzzy Summer Peach** (Fresh Fruits)
+- `b9_008` — **Ripe Orchard Pear** (Fresh Fruits)
+- `b9_009` — **Twin Glossy Cherries** (Fresh Fruits)
+- `b9_010` — **Sliced Kiwi Fruit** (Fresh Fruits)
+- `b9_011` — **Crunchy Leafy Carrot** (Garden Vegetables)
+- `b9_012` — **Fresh Broccoli Floret** (Garden Vegetables)
+- `b9_013` — **Sweet Corn on the Cob** (Garden Vegetables)
+- `b9_014` — **Plump Garden Tomato** (Garden Vegetables)
+- `b9_015` — **Glossy Purple Eggplant** (Garden Vegetables)
+- `b9_016` — **Crisp Bell Pepper** (Garden Vegetables)
+- `b9_017` — **Smiling Harvest Pumpkin** (Garden Vegetables)
+- `b9_018` — **Polka-Dot Mushroom** (Garden Vegetables)
+- `b9_019` — **Striped Garden Onion** (Garden Vegetables)
+- `b9_020` — **Happy Peas in a Pod** (Garden Vegetables)
+- `b9_021` — **Swirl Frosting Cupcake** (Cupcakes & Cakes)
+- `b9_022` — **Three-Tier Birthday Cake** (Cupcakes & Cakes)
+- `b9_023` — **Strawberry Shortcake Slice** (Cupcakes & Cakes)
+- `b9_024` — **Glazed Sprinkle Donut** (Cupcakes & Cakes)
+- `b9_025` — **Berry Cheesecake Wedge** (Cupcakes & Cakes)
+- `b9_026` — **Gingerbread Cookie Man** (Cupcakes & Cakes)
+- `b9_027` — **Rainbow Layer Cake** (Cupcakes & Cakes)
+- `b9_028` — **Chocolate Chip Cookie** (Cupcakes & Cakes)
+- `b9_029` — **Glazed Cinnamon Roll** (Cupcakes & Cakes)
+- `b9_030` — **French Macaron Tower** (Cupcakes & Cakes)
+- `b9_031` — **Triple-Scoop Ice Cream Cone** (Ice Cream & Sweets)
+- `b9_032` — **Striped Ice Popsicle** (Ice Cream & Sweets)
+- `b9_033` — **Banana Split Sundae** (Ice Cream & Sweets)
+- `b9_034` — **Carnival Swirl Lollipop** (Ice Cream & Sweets)
+- `b9_035` — **Festive Candy Cane Duo** (Ice Cream & Sweets)
+- `b9_036` — **Wrapped Hard Candy** (Ice Cream & Sweets)
+- `b9_037` — **Cute Gummy Bear Treat** (Ice Cream & Sweets)
+- `b9_038` — **Fluffy Cotton Candy Cloud** (Ice Cream & Sweets)
+- `b9_039` — **Diner Cherry Milkshake** (Ice Cream & Sweets)
+- `b9_040` — **Unwrapped Chocolate Bar** (Ice Cream & Sweets)
+- `b9_041` — **Maple Syrup Pancake Stack** (Breakfast Favorites)
+- `b9_042` — **Belgian Grid Waffle** (Breakfast Favorites)
+- `b9_043` — **Sunny-Side Egg in Pan** (Breakfast Favorites)
+- `b9_044` — **Smiling Jam Toast** (Breakfast Favorites)
+- `b9_045` — **Cereal Bowl & Spoon** (Breakfast Favorites)
+- `b9_046` — **Warm Flaky Croissant** (Breakfast Favorites)
+- `b9_047` — **Eggs & Strips Breakfast Plate** (Breakfast Favorites)
+- `b9_048` — **Sesame Cream-Cheese Bagel** (Breakfast Favorites)
+- `b9_049` — **Blueberry Bakery Muffin** (Breakfast Favorites)
+- `b9_050` — **Warm Fruit Porridge Bowl** (Breakfast Favorites)
+- `b9_051` — **Cheesy Pepperoni Pizza Slice** (Pizza & Pasta)
+- `b9_052` — **Whole Family Pizza Pie** (Pizza & Pasta)
+- `b9_053` — **Spaghetti & Meatballs Plate** (Pizza & Pasta)
+- `b9_054` — **Bow-Tie Farfalle Pasta** (Pizza & Pasta)
+- `b9_055` — **Macaroni & Cheese Bowl** (Pizza & Pasta)
+- `b9_056` — **Layered Lasagna Square** (Pizza & Pasta)
+- `b9_057` — **Stuffed Ravioli Pillows** (Pizza & Pasta)
+- `b9_058` — **Garlic Breadsticks Basket** (Pizza & Pasta)
+- `b9_059` — **Wood-Fired Pizza Oven** (Pizza & Pasta)
+- `b9_060` — **Classic Cheese Calzone** (Pizza & Pasta)
+- `b9_061` — **Double-Decker Cheeseburger** (World Snacks & Street Food)
+- `b9_062` — **Crispy French Fries Box** (World Snacks & Street Food)
+- `b9_063` — **Mustard & Ketchup Hot Dog** (World Snacks & Street Food)
+- `b9_064` — **Crunchy Fiesta Taco** (World Snacks & Street Food)
+- `b9_065` — **Steaming Ramen Noodle Bowl** (World Snacks & Street Food)
+- `b9_066` — **Sushi Roll & Chopsticks** (World Snacks & Street Food)
+- `b9_067` — **Steamed Dumpling Basket** (World Snacks & Street Food)
+- `b9_068` — **Twisted Bakery Pretzel** (World Snacks & Street Food)
+- `b9_069` — **Crispy Samosa & Chutney** (World Snacks & Street Food)
+- `b9_070` — **Cinema Popcorn Bucket** (World Snacks & Street Food)
+- `b9_071` — **Tropical Berry Smoothie** (Smoothies & Drinks)
+- `b9_072` — **Boba Bubble Tea Cup** (Smoothies & Drinks)
+- `b9_073` — **Fresh Lemonade Pitcher** (Smoothies & Drinks)
+- `b9_074` — **Marshmallow Hot Cocoa Mug** (Smoothies & Drinks)
+- `b9_075` — **School Milk Carton & Glass** (Smoothies & Drinks)
+- `b9_076` — **Tropical Coconut Drink** (Smoothies & Drinks)
+- `b9_077` — **Citrus Orange Juice Glass** (Smoothies & Drinks)
+- `b9_078` — **Floral Ceramic Teapot** (Smoothies & Drinks)
+- `b9_079` — **Sparkling Soda Can** (Smoothies & Drinks)
+- `b9_080` — **Striped Ice Slushie Cup** (Smoothies & Drinks)
+- `b9_081` — **Puffy Baker Chef Hat** (Baking Tools & Kitchen)
+- `b9_082` — **Wooden Rolling Pin & Dough** (Baking Tools & Kitchen)
+- `b9_083` — **Wire Balloon Whisk** (Baking Tools & Kitchen)
+- `b9_084` — **Stand Kitchen Mixer** (Baking Tools & Kitchen)
+- `b9_085` — **Oven Mitt & Spatula** (Baking Tools & Kitchen)
+- `b9_086` — **Pocket Kitchen Apron** (Baking Tools & Kitchen)
+- `b9_087` — **Retro Pop-Up Toaster** (Baking Tools & Kitchen)
+- `b9_088` — **Countertop Fruit Blender** (Baking Tools & Kitchen)
+- `b9_089` — **Steaming Soup Stock Pot** (Baking Tools & Kitchen)
+- `b9_090` — **Cookie Cutters & Measuring Cup** (Baking Tools & Kitchen)
+- `b9_091` — **Woven Picnic Basket** (Picnic & Cafe Treats)
+- `b9_092` — **Double-Decker Club Sandwich** (Picnic & Cafe Treats)
+- `b9_093` — **Fresh Fruit Salad Bowl** (Picnic & Cafe Treats)
+- `b9_094` — **Wedge of Swiss Cheese** (Picnic & Cafe Treats)
+- `b9_095` — **French Baguette Bread Loaf** (Picnic & Cafe Treats)
+- `b9_096` — **Strawberry Jam Glass Jar** (Picnic & Cafe Treats)
+- `b9_097` — **Honey Pot & Wooden Dipper** (Picnic & Cafe Treats)
+- `b9_098` — **Bakery Cake Stand Dome** (Picnic & Cafe Treats)
+- `b9_099` — **Cozy Cafe Latte Cup** (Picnic & Cafe Treats)
+- `b9_100` — **Golden Lunch Bento Box** (Picnic & Cafe Treats)

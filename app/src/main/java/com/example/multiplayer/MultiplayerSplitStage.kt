@@ -25,6 +25,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,6 +36,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,11 +52,19 @@ import com.example.ui.theme.LocalIsDarkStudio
 import com.example.ui.theme.PlayerLaneTheme
 import com.example.ui.theme.PlayerLaneThemes
 
+data class ClassroomTimerControls(
+    val defaultMinutes: Int = 1,
+    val onStartOrToggle: () -> Unit = {},
+    val onResetToPaused: () -> Unit = {}
+)
+
+val LocalClassroomTimerControls = staticCompositionLocalOf { ClassroomTimerControls() }
+
 /**
  * Default reusable 1-to-4 player classroom stage for ALL 7 games in Drawable.
  * Equipped with:
  * - Tappable Student Name Tags (Player 1–4 badges) in both Single Player and Multiplayer modes.
- * - Built-in Classroom Countdown Timer button & live countdown chip.
+ * - Built-in Classroom Countdown Timer with manual Start/Pause + Reset controls.
  * - Automatic Dark/Light Studio contrast support and board-lock indicator when time is up.
  */
 @Composable
@@ -179,49 +191,97 @@ fun MultiplayerSplitStage(
                     }
                 }
 
-                // Classroom Countdown Timer Chip
-                val isUrgent = timerRemainingSeconds != null && timerRemainingSeconds in 1..15
+                // Classroom Countdown Timer Control Pill (Manual Start/Pause + Reset + Duration Picker)
+                val timerControls = LocalClassroomTimerControls.current
+                val displaySeconds = timerRemainingSeconds ?: (timerControls.defaultMinutes * 60)
+                val isUrgent = timerRemainingSeconds != null && isTimerRunning && timerRemainingSeconds in 1..15
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = when {
                         isUrgent -> MaterialTheme.colorScheme.error
-                        timerRemainingSeconds != null -> MaterialTheme.colorScheme.secondaryContainer
+                        isTimerRunning -> MaterialTheme.colorScheme.secondaryContainer
                         else -> MaterialTheme.colorScheme.surfaceVariant
                     },
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(onClick = onTimerClick)
-                        .testTag("stage_timer_button")
+                    modifier = Modifier.testTag("stage_timer_pill")
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 3.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        horizontalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        Icon(
-                            imageVector = if (isBoardLocked) Icons.Rounded.Lock else Icons.Rounded.Timer,
-                            contentDescription = "Classroom Timer",
-                            tint = when {
-                                isUrgent -> Color.White
-                                timerRemainingSeconds != null -> MaterialTheme.colorScheme.onSecondaryContainer
-                                else -> MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                            modifier = Modifier.size(17.dp)
-                        )
-                        Text(
-                            text = when {
-                                timerRemainingSeconds != null -> formatTimerClock(timerRemainingSeconds) +
-                                    if (!isTimerRunning && timerRemainingSeconds > 0) " ❚❚" else ""
-                                else -> "Timer"
-                            },
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = when {
-                                isUrgent -> Color.White
-                                timerRemainingSeconds != null -> MaterialTheme.colorScheme.onSecondaryContainer
-                                else -> MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
+                        // Tapping the clock readout opens the duration picker (1m / 2m / 3m / 5m / 10m)
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(9.dp))
+                                .clickable(onClick = onTimerClick)
+                                .padding(horizontal = 7.dp, vertical = 4.dp)
+                                .testTag("stage_timer_button"),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isBoardLocked) Icons.Rounded.Lock else Icons.Rounded.Timer,
+                                contentDescription = "Configure Classroom Timer",
+                                tint = when {
+                                    isUrgent -> Color.White
+                                    isTimerRunning -> MaterialTheme.colorScheme.onSecondaryContainer
+                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = formatTimerClock(displaySeconds),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = when {
+                                    isUrgent -> Color.White
+                                    isTimerRunning -> MaterialTheme.colorScheme.onSecondaryContainer
+                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                            )
+                        }
+
+                        // Explicit Start / Pause Button (Timer ONLY starts when user taps Start!)
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(
+                                    if (isTimerRunning) MaterialTheme.colorScheme.secondary
+                                    else MaterialTheme.colorScheme.primary
+                                )
+                                .clickable(onClick = timerControls.onStartOrToggle)
+                                .testTag("stage_timer_start_pause_button"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = if (isTimerRunning) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                contentDescription = if (isTimerRunning) "Pause Timer" else "Start Timer",
+                                tint = Color.White,
+                                modifier = Modifier.size(17.dp)
+                            )
+                        }
+
+                        // Explicit Reset Timer Button (resets back to full duration and stays paused)
+                        Box(
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(
+                                    if (isUrgent) Color.White.copy(alpha = 0.2f)
+                                    else MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                                )
+                                .clickable(onClick = timerControls.onResetToPaused)
+                                .testTag("stage_timer_reset_button"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Replay,
+                                contentDescription = "Reset Timer",
+                                tint = if (isUrgent) Color.White else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
                     }
                 }
 

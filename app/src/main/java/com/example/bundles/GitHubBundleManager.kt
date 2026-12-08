@@ -42,9 +42,9 @@ object GitHubBundleManager {
         "color-fill-bundle-6" to listOf("b6_001", "b6_011", "b6_021", "b6_031"),
         "color-fill-bundle-7" to listOf("b7_001", "b7_003", "b7_059", "b7_077"),
         "color-fill-bundle-8" to listOf("b8_001", "b8_011", "b8_031", "b8_041"),
-        "color-fill-bundle-9" to listOf("b9_001", "b9_026", "b9_051", "b9_076"),
-        "color-fill-bundle-10" to listOf("b10_001", "b10_026", "b10_051", "b10_076"),
-        "color-fill-bundle-11" to listOf("b11_001", "b11_026", "b11_051", "b11_076")
+        "color-fill-bundle-9" to listOf("b9_001", "b9_021", "b9_031", "b9_051"),
+        "color-fill-bundle-10" to listOf("b10_001", "b10_031", "b10_061", "b10_081"),
+        "color-fill-bundle-11" to listOf("b11_001", "b11_021", "b11_061", "b11_091")
     )
 
     private val folderByBundleId = mapOf(
@@ -201,48 +201,48 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-9",
             title = "Color Fill Bundle 9: Yummy Food, Baking & Kitchen",
-            subtitle = "100 Tasty Drawings • 10 Food Themes",
-            description = "Fresh Fruits, Garden Vegetables, Cupcakes & Cakes, Ice Cream & Sweets, Breakfast, Pizza, World Snacks, Smoothies, Baking Tools, and Picnic Cafes! Built for classroom art games.",
+            subtitle = "100 Truly Unique Tasty Drawings • 10 Food Themes",
+            description = "100 completely unique food, baking & kitchen coloring pages — Crisp Apples, Pineapples, Garden Vegetables, Cupcakes & Birthday Cakes, Ice Cream & Sweets, Pancakes & Breakfast, Pepperoni Pizza & Pasta, Burgers, Ramen & Tacos, Boba & Smoothies, Baking Mixers, and Picnic Treats! Zero repeats.",
             itemCount = 100,
-            version = 1,
+            version = 2,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-9/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-9/images/b9_001.png",
-                "$RAW_BUNDLES_BASE/bundle-9/images/b9_026.png",
-                "$RAW_BUNDLES_BASE/bundle-9/images/b9_051.png",
-                "$RAW_BUNDLES_BASE/bundle-9/images/b9_076.png"
+                "$RAW_BUNDLES_BASE/bundle-9/images/b9_021.png",
+                "$RAW_BUNDLES_BASE/bundle-9/images/b9_031.png",
+                "$RAW_BUNDLES_BASE/bundle-9/images/b9_051.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-9"].orEmpty()
         ),
         RemoteBundleInfo(
             id = "color-fill-bundle-10",
             title = "Color Fill Bundle 10: Mandalas, Patterns & Nature Art",
-            subtitle = "100 Pattern Drawings • 10 Art Themes",
-            description = "Flower Mandalas, Star & Sun Mandalas, Geometric Tiles, Butterfly Symmetry, Leaf Patterns, Ocean Waves, Rangoli, Stained Glass, Animal Silhouettes, and Zen Doodles!",
+            subtitle = "100 Truly Unique Pattern Drawings • 10 Art Themes",
+            description = "100 completely unique mandalas, geometric tiles & nature art coloring pages — Lotus & Rose Mandalas, Sun & Moon Wheels, Moroccan & Honeycomb Tiles, Butterfly Symmetry, Botanical Leaves, Great Ocean Waves, Diwali Rangoli, Stained Glass Windows, Patterned Animal Portraits, and Zen Doodles! Zero repeats.",
             itemCount = 100,
-            version = 1,
+            version = 2,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-10/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-10/images/b10_001.png",
-                "$RAW_BUNDLES_BASE/bundle-10/images/b10_026.png",
-                "$RAW_BUNDLES_BASE/bundle-10/images/b10_051.png",
-                "$RAW_BUNDLES_BASE/bundle-10/images/b10_076.png"
+                "$RAW_BUNDLES_BASE/bundle-10/images/b10_031.png",
+                "$RAW_BUNDLES_BASE/bundle-10/images/b10_061.png",
+                "$RAW_BUNDLES_BASE/bundle-10/images/b10_081.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-10"].orEmpty()
         ),
         RemoteBundleInfo(
             id = "color-fill-bundle-11",
             title = "Color Fill Bundle 11: Superheroes, Sports & Music Stars",
-            subtitle = "100 Action Drawings • 10 Active Themes",
-            description = "Kid Superheroes, Hero Shields, Cricket & Football, Basketball & Tennis, Cycling & Skating, Swimming & Gymnastics, Guitars, Drums, Dance Stage, and Trophies & Medals!",
+            subtitle = "100 Truly Unique Action Drawings • 10 Active Themes",
+            description = "100 completely unique superhero, sports & music star coloring pages — Flying Kid Heroes, Captain Star Shield, Cricket Bats & Soccer Goals, Basketball & Tennis, Bicycles & Skates, Swimming & Gymnastics, Electric Guitars, Drum Kits, Disco & DJ Gear, and Champion Trophies! Zero repeats.",
             itemCount = 100,
-            version = 1,
+            version = 2,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-11/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-11/images/b11_001.png",
-                "$RAW_BUNDLES_BASE/bundle-11/images/b11_026.png",
-                "$RAW_BUNDLES_BASE/bundle-11/images/b11_051.png",
-                "$RAW_BUNDLES_BASE/bundle-11/images/b11_076.png"
+                "$RAW_BUNDLES_BASE/bundle-11/images/b11_021.png",
+                "$RAW_BUNDLES_BASE/bundle-11/images/b11_061.png",
+                "$RAW_BUNDLES_BASE/bundle-11/images/b11_091.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-11"].orEmpty()
         )
