@@ -41,7 +41,7 @@ object GitHubBundleManager {
         "color-fill-bundle-5" to listOf("b5_001", "b5_011", "b5_021", "b5_041"),
         "color-fill-bundle-6" to listOf("b6_001", "b6_011", "b6_021", "b6_031"),
         "color-fill-bundle-7" to listOf("b7_001", "b7_003", "b7_059", "b7_077"),
-        "color-fill-bundle-8" to listOf("b8_001", "b8_026", "b8_051", "b8_076"),
+        "color-fill-bundle-8" to listOf("b8_001", "b8_011", "b8_031", "b8_041"),
         "color-fill-bundle-9" to listOf("b9_001", "b9_026", "b9_051", "b9_076"),
         "color-fill-bundle-10" to listOf("b10_001", "b10_026", "b10_051", "b10_076"),
         "color-fill-bundle-11" to listOf("b11_001", "b11_026", "b11_051", "b11_076")
@@ -185,16 +185,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-8",
             title = "Color Fill Bundle 8: Outer Space & Sci-Fi Explorers",
-            subtitle = "100 Cosmic Drawings • 10 Space Themes",
-            description = "Rockets & Shuttles, Planets & Moons, Astronauts, Friendly Aliens, UFOs, Space Stations, Robots, Constellations, Moon Bases, and Futuristic Gadgets! Compatible with all color-fill modes.",
+            subtitle = "100 Truly Unique Cosmic Drawings • 10 Space Themes",
+            description = "100 completely unique cosmic & sci-fi coloring pages — Apollo Rockets, Space Shuttle, Mars Rover, Ringed Saturn, Earth, Astronauts, Space Pets, Friendly Aliens, UFOs, Space Stations, Robots & Mechs, Galaxies, Black Holes, Moon Biodomes, and Sci-Fi Gadgets! Zero repeats.",
             itemCount = 100,
-            version = 1,
+            version = 2,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-8/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-8/images/b8_001.png",
-                "$RAW_BUNDLES_BASE/bundle-8/images/b8_026.png",
-                "$RAW_BUNDLES_BASE/bundle-8/images/b8_051.png",
-                "$RAW_BUNDLES_BASE/bundle-8/images/b8_076.png"
+                "$RAW_BUNDLES_BASE/bundle-8/images/b8_011.png",
+                "$RAW_BUNDLES_BASE/bundle-8/images/b8_031.png",
+                "$RAW_BUNDLES_BASE/bundle-8/images/b8_041.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-8"].orEmpty()
         ),

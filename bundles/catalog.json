@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "bundles": [
     {
       "id": "color-fill-bundle-1",
@@ -110,17 +110,17 @@
     {
       "id": "color-fill-bundle-8",
       "title": "Color Fill Bundle 8: Outer Space & Sci-Fi Explorers",
-      "subtitle": "100 Cosmic Drawings \u2022 10 Space Themes",
-      "description": "Rockets & Shuttles, Planets & Moons, Astronauts, Friendly Aliens, UFOs, Space Stations, Robots, Constellations, Moon Bases, and Futuristic Gadgets! Compatible with all color-fill modes.",
+      "subtitle": "100 Truly Unique Cosmic Drawings \u2022 10 Space Themes",
+      "description": "100 completely unique cosmic & sci-fi coloring pages \u2014 Apollo Rockets, Space Shuttle, Mars Rover, Ringed Saturn, Earth, Astronauts, Space Pets, Friendly Aliens, UFOs, Space Stations, Robots & Mechs, Galaxies, Black Holes, Moon Biodomes, and Sci-Fi Gadgets! Zero repeats.",
       "itemCount": 100,
-      "version": 1,
-      "status": "placeholder",
+      "version": 2,
+      "status": "ready",
       "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/manifest.json",
       "previewUrls": [
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_001.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_026.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_051.png",
-        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_076.png"
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_041.png"
       ]
     },
     {

@@ -302,19 +302,6 @@ private fun DrawableAppRoot(
                     )
                 }
 
-                DrawableScreen.PACKAGES -> {
-                    PackagesScreen(
-                        bundleTemplates = bundleTemplates,
-                        selectedTemplateId = uiState.selectedTemplate?.id,
-                        catalogState = bundleCatalogState,
-                        onRefreshCatalog = viewModel::refreshBundleCatalog,
-                        onInstallBundle = viewModel::installBundle,
-                        onRemoveBundle = viewModel::removeBundle,
-                        onSelectTemplateAndPlay = viewModel::openTemplateFromPackages,
-                        onNavigateBack = viewModel::navigateToModeSelect
-                    )
-                }
-
                 DrawableScreen.GALLERY -> {
                     GalleryScreen(
                         artworks = savedArtworks,

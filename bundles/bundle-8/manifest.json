@@ -1,1325 +1,610 @@
 {
   "bundleId": "color-fill-bundle-8",
   "title": "Color Fill Bundle 8: Outer Space & Sci-Fi Explorers",
-  "version": 1,
+  "version": 2,
+  "status": "ready",
   "itemCount": 100,
-  "status": "placeholder",
-  "description": "Rockets & Shuttles, Planets & Moons, Astronauts, Friendly Aliens, UFOs, Space Stations, Robots, Constellations, Moon Bases, and Futuristic Gadgets! Compatible with all color-fill modes.",
-  "canvasSpec": {
-    "width": 600,
-    "height": 800,
-    "format": "png",
-    "background": "#FFFFFF",
-    "outlineColor": "#111111",
-    "minStrokeWidthPx": 8,
-    "style": "black_and_white_closed_line_art"
-  },
-  "compatibleGames": [
-    "fill_color",
-    "color_by_number",
-    "speed_color",
-    "trace_shapes"
-  ],
+  "description": "100 completely unique cosmic & sci-fi coloring pages \u2014 Apollo Rockets, Space Shuttle, Mars Rover, Ringed Saturn, Earth, Astronauts, Space Pets, Friendly Aliens, UFOs, Space Stations, Robots & Mechs, Galaxies, Black Holes, Moon Biodomes, and Sci-Fi Gadgets! Zero repeats.",
   "items": [
     {
       "id": "b8_001",
-      "title": "Blast-Off Space Rocket",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_001.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Classic Apollo Rocket",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_001.png"
     },
     {
       "id": "b8_002",
-      "title": "Twin Booster Shuttle",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_002.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Space Shuttle Orbiter",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_002.png"
     },
     {
       "id": "b8_003",
-      "title": "Retro Moon Rocket",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_003.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Twin-Booster Heavy Rocket",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_003.png"
     },
     {
       "id": "b8_004",
-      "title": "Star Cruiser Ship",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_004.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Retro Finned Moonship",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_004.png"
     },
     {
       "id": "b8_005",
-      "title": "Launchpad Countdown",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_005.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Lunar Lander Module",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_005.png"
     },
     {
       "id": "b8_006",
-      "title": "Mini Pocket Rocket",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_006.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Mars Rover Explorer",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_006.png"
     },
     {
       "id": "b8_007",
-      "title": "Orbital Cargo Shuttle",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_007.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Parachute Space Capsule",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_007.png"
     },
     {
       "id": "b8_008",
-      "title": "Comet Chaser Jet",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_008.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Solar Sail Spacecraft",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_008.png"
     },
     {
       "id": "b8_009",
-      "title": "Supersonic Space Plane",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_009.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Ion X-Wing Starfighter",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_009.png"
     },
     {
       "id": "b8_010",
-      "title": "Double-Fin Explorer",
-      "category": "Rockets & Shuttles",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_010.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Deep-Space Voyager Probe",
+      "category": "Rockets & Spacecraft",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_010.png"
     },
     {
       "id": "b8_011",
       "title": "Ringed Planet Saturn",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_011.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_011.png"
     },
     {
       "id": "b8_012",
-      "title": "Smiling Planet Earth",
+      "title": "Sleepy Crescent Moon",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_012.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_012.png"
     },
     {
       "id": "b8_013",
-      "title": "Cratered Full Moon",
+      "title": "Swirly Giant Jupiter",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_013.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_013.png"
     },
     {
       "id": "b8_014",
-      "title": "Red Planet Mars",
+      "title": "Sideways Tilted Uranus",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_014.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_014.png"
     },
     {
       "id": "b8_015",
-      "title": "Swirling Gas Jupiter",
+      "title": "Earth from Orbit",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_015.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_015.png"
     },
     {
       "id": "b8_016",
-      "title": "Ice Giant Neptune",
+      "title": "Dusty Red Planet Mars",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_016.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_016.png"
     },
     {
       "id": "b8_017",
-      "title": "Crescent Sleepy Moon",
+      "title": "Binary Twin Planets",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_017.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_017.png"
     },
     {
       "id": "b8_018",
-      "title": "Solar System Parade",
+      "title": "Windy Ice Planet Neptune",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_018.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_018.png"
     },
     {
       "id": "b8_019",
-      "title": "Twin Moons Orbit",
+      "title": "Smiling Radiant Sun",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_019.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_019.png"
     },
     {
       "id": "b8_020",
-      "title": "Bright Blazing Sun",
+      "title": "Asteroid Belt Cluster",
       "category": "Planets & Moons",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_020.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_020.png"
     },
     {
       "id": "b8_021",
-      "title": "Waving Kid Astronaut",
+      "title": "Moonwalk Astronaut with Flag",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_021.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_021.png"
     },
     {
       "id": "b8_022",
-      "title": "Moon Flag Explorer",
+      "title": "Jetpack Spacewalker",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_022.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_022.png"
     },
     {
       "id": "b8_023",
-      "title": "Floating Spacewalker",
+      "title": "Astronaut Helmet Visor",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_023.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_023.png"
     },
     {
       "id": "b8_024",
-      "title": "Jetpack Astronaut",
+      "title": "Space Dog Astro-Pup",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_024.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_024.png"
     },
     {
       "id": "b8_025",
-      "title": "Space Dog in Helmet",
+      "title": "Space Cat Astro-Kitty",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_025.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_025.png"
     },
     {
       "id": "b8_026",
-      "title": "Space Cat Explorer",
+      "title": "Comet-Riding Astronaut",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_026.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_026.png"
     },
     {
       "id": "b8_027",
-      "title": "Astronaut Taking Photo",
+      "title": "Moon-Bounce Astronaut",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_027.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_027.png"
     },
     {
       "id": "b8_028",
-      "title": "Zero-Gravity Jump",
+      "title": "Lunar Boot & Moonprints",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_028.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_028.png"
     },
     {
       "id": "b8_029",
-      "title": "Moon Rock Collector",
+      "title": "Space Tree Terrarium Dome",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_029.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_029.png"
     },
     {
       "id": "b8_030",
-      "title": "Space Helmet Portrait",
+      "title": "Space Bear Explorer",
       "category": "Astronauts & Spacewalks",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_030.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_030.png"
     },
     {
       "id": "b8_031",
-      "title": "Three-Eyed Happy Alien",
+      "title": "Three-Eyed Green Martian",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_031.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_031.png"
     },
     {
       "id": "b8_032",
-      "title": "Antenna Mars Buddy",
+      "title": "Wobbly Jelly Blob Alien",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_032.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_032.png"
     },
     {
       "id": "b8_033",
-      "title": "Dancing Green Martian",
+      "title": "Six-Tentacle Space Octopus",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_033.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_033.png"
     },
     {
       "id": "b8_034",
-      "title": "Tentacle Space Friend",
+      "title": "Star-Headed Cosmic Kid",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_034.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_034.png"
     },
     {
       "id": "b8_035",
-      "title": "Alien Holding Star",
+      "title": "Twin-Horned Moon Monster",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_035.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_035.png"
     },
     {
       "id": "b8_036",
-      "title": "Baby Alien in Pod",
+      "title": "Floating Cosmic Jelly-Ghost",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_036.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_036.png"
     },
     {
       "id": "b8_037",
-      "title": "Smiling Moon Monster",
+      "title": "Cyclops Space Kid",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_037.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_037.png"
     },
     {
       "id": "b8_038",
-      "title": "Music-Loving Alien",
+      "title": "Four-Armed Alien Scientist",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_038.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_038.png"
     },
     {
       "id": "b8_039",
-      "title": "Alien Picnic Family",
+      "title": "Crystal-Crowned Alien Royal",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_039.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_039.png"
     },
     {
       "id": "b8_040",
-      "title": "Waving Galaxy Pal",
+      "title": "Hatching Space-Egg Baby",
       "category": "Friendly Aliens",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_040.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_040.png"
     },
     {
       "id": "b8_041",
-      "title": "Classic Flying Saucer",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_041.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Classic UFO Tractor Beam",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_041.png"
     },
     {
       "id": "b8_042",
-      "title": "Beam-Up UFO Ship",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_042.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Double-Decker Alien Saucer",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_042.png"
     },
     {
       "id": "b8_043",
-      "title": "Starlight Cruiser",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_043.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Tripod Alien Walker Ship",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_043.png"
     },
     {
       "id": "b8_044",
-      "title": "Galaxy Explorer Saucer",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_044.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Ring-Portal Star Cruiser",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_044.png"
     },
     {
       "id": "b8_045",
-      "title": "Twin-Dome Spaceship",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_045.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "UFO Beaming a Silly Cow",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_045.png"
     },
     {
       "id": "b8_046",
-      "title": "Rainbow Trail UFO",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_046.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Mini Zippy Scout Pod",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_046.png"
     },
     {
       "id": "b8_047",
-      "title": "Interstellar Voyager",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_047.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Crescent Moon Alien Ship",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_047.png"
     },
     {
       "id": "b8_048",
-      "title": "Mini Scout Saucer",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_048.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Floating Pyramid Mothership",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_048.png"
     },
     {
       "id": "b8_049",
-      "title": "Crystal Star Fighter",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_049.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Bubble-Dome Glass Ship",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_049.png"
     },
     {
       "id": "b8_050",
-      "title": "Orbital Ring Ship",
-      "category": "UFOs & Starships",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_050.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Crystal Star Glider",
+      "category": "UFOs & Flying Saucers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_050.png"
     },
     {
       "id": "b8_051",
-      "title": "Solar Panel Space Station",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_051.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "International Space Station",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_051.png"
     },
     {
       "id": "b8_052",
-      "title": "Six-Wheel Mars Rover",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_052.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Rotating Wheel Space Habitat",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_052.png"
     },
     {
       "id": "b8_053",
-      "title": "Orbiting Satellite Dish",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_053.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Dish Communications Satellite",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_053.png"
     },
     {
       "id": "b8_054",
-      "title": "Space Telescope Lens",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_054.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Hexagon Space Telescope",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_054.png"
     },
     {
       "id": "b8_055",
-      "title": "Moon Buggy Explorer",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_055.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Hubble Orbiting Telescope",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_055.png"
     },
     {
       "id": "b8_056",
-      "title": "Docking Space Module",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_056.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Orbital Docking Airlock Ring",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_056.png"
     },
     {
       "id": "b8_057",
-      "title": "Antenna Relay Tower",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_057.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Weather Radar Satellite",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_057.png"
     },
     {
       "id": "b8_058",
-      "title": "Cargo Drone Pod",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_058.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Space Elevator Tower",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_058.png"
     },
     {
       "id": "b8_059",
-      "title": "Gravity Wheel Station",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_059.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Asteroid Mining Rig",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_059.png"
     },
     {
       "id": "b8_060",
-      "title": "Solar Sail Craft",
-      "category": "Space Stations & Rovers",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_060.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Deep-Space Beacon Spire",
+      "category": "Space Stations & Satellites",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_060.png"
     },
     {
       "id": "b8_061",
-      "title": "Smiling Helper Robot",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_061.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Retro Boxy Tin Robot",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_061.png"
     },
     {
       "id": "b8_062",
-      "title": "Hovering Drone Bot",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_062.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Rolling Wheel Astro-Droid",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_062.png"
     },
     {
       "id": "b8_063",
-      "title": "Repair Wrench Robot",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_063.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Spider Explorer Bot",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_063.png"
     },
     {
       "id": "b8_064",
-      "title": "Square Retro Bot",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_064.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Flying Propeller Drone Buddy",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_064.png"
     },
     {
       "id": "b8_065",
-      "title": "Roller-Skate Robot",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_065.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Giant Friendly Space Mech",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_065.png"
     },
     {
       "id": "b8_066",
-      "title": "Mega Friendly Mech",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_066.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Jetpack Helper Bot",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_066.png"
     },
     {
       "id": "b8_067",
-      "title": "Mini Cube Companion",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_067.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Tank-Tread Cargo Bot",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_067.png"
     },
     {
       "id": "b8_068",
-      "title": "Music Speaker Bot",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_068.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Floating Halo AI Orb",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_068.png"
     },
     {
       "id": "b8_069",
-      "title": "Astro-Pet Robo Pup",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_069.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Claw-Arm Repair Robot",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_069.png"
     },
     {
       "id": "b8_070",
-      "title": "Jet-Boost Robot",
-      "category": "Robots & Mech Buddies",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_070.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Musical Boombox Antenna Bot",
+      "category": "Space Robots & Mechs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_070.png"
     },
     {
       "id": "b8_071",
-      "title": "Shooting Star Trail",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_071.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Grand Spiral Galaxy",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_071.png"
     },
     {
       "id": "b8_072",
-      "title": "Smiling Five-Point Star",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_072.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Blazing Shooting Comet",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_072.png"
     },
     {
       "id": "b8_073",
-      "title": "Big Dipper Sky Map",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_073.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Black Hole Accretion Vortex",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_073.png"
     },
     {
       "id": "b8_074",
-      "title": "Glowing Comet Tail",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_074.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Supernova Starburst Explosion",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_074.png"
     },
     {
       "id": "b8_075",
-      "title": "Spiral Galaxy Swirl",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_075.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Cosmic Nebula Cloud Pillar",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_075.png"
     },
     {
       "id": "b8_076",
-      "title": "Meteor Shower Night",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_076.png",
-      "status": "preview_placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Big Dipper Constellation",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_076.png"
     },
     {
       "id": "b8_077",
-      "title": "Crescent & Stars Mobile",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_077.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Celestial Moon-Phase Wheel",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_077.png"
     },
     {
       "id": "b8_078",
-      "title": "Orion Star Pattern",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_078.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Solar Eclipse Ring of Fire",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_078.png"
     },
     {
       "id": "b8_079",
-      "title": "Nebula Cloud Burst",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_079.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Meteor Shower Trio",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_079.png"
     },
     {
       "id": "b8_080",
-      "title": "Wishing Star Lantern",
-      "category": "Stars & Constellations",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_080.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Wormhole Portal Tunnel",
+      "category": "Stars, Galaxies & Cosmic Wonders",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_080.png"
     },
     {
       "id": "b8_081",
-      "title": "Glass Moon Greenhouse",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_081.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Geodesic Moon Biodome",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_081.png"
     },
     {
       "id": "b8_082",
-      "title": "Mars Habitat Dome",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_082.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Lunar Crater Outpost",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_082.png"
     },
     {
       "id": "b8_083",
-      "title": "Crater Radar Base",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_083.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Space Greenhouse Dome",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_083.png"
     },
     {
       "id": "b8_084",
-      "title": "Spaceport Control Tower",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_084.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Mars Rocket Launch Pad",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_084.png"
     },
     {
       "id": "b8_085",
-      "title": "Lunar Fuel Depot",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_085.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Underground Martian Base",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_085.png"
     },
     {
       "id": "b8_086",
-      "title": "Floating Sky Colony",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_086.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Lunar Solar Farm Array",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_086.png"
     },
     {
       "id": "b8_087",
-      "title": "Asteroid Mining Camp",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_087.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Moon Buggy Garage Hangar",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_087.png"
     },
     {
       "id": "b8_088",
-      "title": "Stargazer Observatory",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_088.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Cosmic Space Lighthouse",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_088.png"
     },
     {
       "id": "b8_089",
-      "title": "Solar Farm Array",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_089.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Martian Water Tank Tower",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_089.png"
     },
     {
       "id": "b8_090",
-      "title": "Welcome to Mars Sign",
-      "category": "Space Bases & Domes",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_090.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Astro-Lab Dome Observatory",
+      "category": "Moon & Mars Bases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_090.png"
     },
     {
       "id": "b8_091",
-      "title": "Space Laser Compass",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_091.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Kid Bubble Ray-Gun Toy",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_091.png"
     },
     {
       "id": "b8_092",
-      "title": "Holo-Map Wristwatch",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_092.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Hologram Space Wristwatch",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_092.png"
     },
     {
       "id": "b8_093",
-      "title": "Anti-Gravity Boots",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_093.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Anti-Gravity Hoverboard",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_093.png"
     },
     {
       "id": "b8_094",
-      "title": "Starlight Jetpack",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_094.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Twin-Tank Cosmic Jetpack",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_094.png"
     },
     {
       "id": "b8_095",
-      "title": "Cosmic Ray Scanner",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_095.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Galactic Star Compass",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_095.png"
     },
     {
       "id": "b8_096",
-      "title": "Energy Crystal Cell",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_096.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Star-Map Hologram Tablet",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_096.png"
     },
     {
       "id": "b8_097",
-      "title": "Teleport Pad Portal",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_097.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Crystal Energy Sword",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_097.png"
     },
     {
       "id": "b8_098",
-      "title": "Hover Skateboard",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_098.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Teleportation Pad Platform",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_098.png"
     },
     {
       "id": "b8_099",
-      "title": "Translator Earbuds",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_099.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Plasma Energy Battery Cell",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_099.png"
     },
     {
       "id": "b8_100",
-      "title": "Galaxy Badge Emblem",
-      "category": "Futuristic Gadgets",
-      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_100.png",
-      "status": "placeholder",
-      "compatibleGames": [
-        "fill_color",
-        "color_by_number",
-        "speed_color",
-        "trace_shapes"
-      ]
+      "title": "Space Explorer Comm Radio",
+      "category": "Futuristic Sci-Fi Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_100.png"
     }
   ]
 }
