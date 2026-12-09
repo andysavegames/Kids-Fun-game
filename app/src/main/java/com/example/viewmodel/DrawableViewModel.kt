@@ -28,6 +28,8 @@ import com.example.game.fillthecolor.DrawingTool
 import com.example.game.fillthecolor.FillTheColorPlayerState
 import com.example.game.fillthecolor.FloodFillResult
 import com.example.game.fillthecolor.LaneCanvasSession
+import com.example.game.fillthecolor.MAX_BRUSH_STROKE_PX
+import com.example.game.fillthecolor.MIN_BRUSH_STROKE_PX
 import com.example.multiplayer.DrawableGameDescriptor
 import com.example.multiplayer.DrawableGameRegistry
 import com.example.search.ColoringSearchRepository
@@ -367,6 +369,15 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun setDefaultTimerMinutes(minutes: Int) {
         viewModelScope.launch { soundSettingsRepository.setDefaultTimerMinutes(minutes) }
+    }
+
+    fun setTwoFingerPanZoomEnabled(enabled: Boolean) {
+        viewModelScope.launch { soundSettingsRepository.setTwoFingerPanZoomEnabled(enabled) }
+    }
+
+    fun toggleTwoFingerPanZoom() {
+        val next = !soundSettings.value.twoFingerPanZoomEnabled
+        viewModelScope.launch { soundSettingsRepository.setTwoFingerPanZoomEnabled(next) }
     }
 
     fun previewCelebrationSound() {
@@ -997,11 +1008,28 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun selectPlayerTool(playerIndex: Int, tool: DrawingTool) {
         updatePlayerState(playerIndex) { current ->
-            if ((tool == DrawingTool.BRUSH || tool == DrawingTool.RAINBOW_BRUSH) && current.tool == tool) {
-                current.copy(brushSize = current.brushSize.next())
+            if (tool == DrawingTool.RAINBOW_BRUSH && current.tool == tool) {
+                val nextSize = current.brushSize.next()
+                current.copy(brushSize = nextSize, brushStrokePx = nextSize.strokePx)
             } else {
                 current.copy(tool = tool)
             }
+        }
+    }
+
+    fun setPlayerBrushStrokePx(playerIndex: Int, strokePx: Float) {
+        if (_uiState.value.isBoardLocked) return
+        val clamped = strokePx.coerceIn(MIN_BRUSH_STROKE_PX, MAX_BRUSH_STROKE_PX)
+        val bucket = when {
+            clamped <= 16f -> BrushSize.SMALL
+            clamped <= 34f -> BrushSize.MEDIUM
+            else -> BrushSize.LARGE
+        }
+        updatePlayerState(playerIndex) { current ->
+            current.copy(
+                brushStrokePx = clamped,
+                brushSize = bucket
+            )
         }
     }
 
@@ -1154,7 +1182,11 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         val isEraser = playerState.tool == DrawingTool.ERASER
         val isRainbow = playerState.tool == DrawingTool.RAINBOW_BRUSH
         val colorArgb = playerState.activeColor.toArgb()
-        val strokePx = if (isEraser) playerState.brushSize.strokePx * 1.4f else playerState.brushSize.strokePx
+        val strokePx = if (isEraser) {
+            (playerState.brushStrokePx * 1.35f).coerceIn(10f, 84f)
+        } else {
+            playerState.brushStrokePx
+        }
 
         laneSessions[playerIndex].drawStrokeSegment(
             startNormX = startNormX,

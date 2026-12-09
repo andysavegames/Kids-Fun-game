@@ -28,14 +28,30 @@ import com.example.multiplayer.LocalClassroomTimerControls
 import kotlin.math.min
 import com.example.game.colorbynumber.ColorByNumberStageScreen
 import com.example.game.connectdots.ConnectDotsStageScreen
+import com.example.game.fractionpizza.FractionPizzaStageScreen
+import com.example.game.jigsawpuzzle.JigsawPuzzleStageScreen
+import com.example.game.mandala.MandalaKaleidoscopeStageScreen
+import com.example.game.mathrace.MathRaceStageScreen
+import com.example.game.mazerunner.MazeRunnerStageScreen
+import com.example.game.memoryflip.MemoryFlipStageScreen
+import com.example.game.patternquest.PatternQuestStageScreen
+import com.example.game.phonicsmatch.PhonicsMatchStageScreen
+import com.example.game.pixelart.PixelArtStageScreen
+import com.example.game.scratchreveal.ScratchRevealStageScreen
 import com.example.game.speedcolor.SpeedColorStageScreen
+import com.example.game.spellingpop.SpellingPopStageScreen
+import com.example.game.spotthedifference.SpotTheDifferenceStageScreen
 import com.example.game.stickercollage.StickerCollageStageScreen
 import com.example.game.symmetry.SymmetryDrawStageScreen
 import com.example.game.traceshapes.TraceShapesStageScreen
+import com.example.game.wordscramble.WordScrambleStageScreen
+import com.example.game.wordsearch.WordSearchStageScreen
 import com.example.multiplayer.DrawableGameRegistry
+import com.example.ui.components.CanvasGestureControls
 import com.example.ui.components.ClassroomTimerDialog
 import com.example.ui.components.ConfettiShowcaseOverlay
 import com.example.ui.components.ImportNameDialog
+import com.example.ui.components.LocalCanvasGestureControls
 import com.example.ui.components.ProcessingImportOverlay
 import com.example.ui.components.StartupUpdateDialog
 import com.example.ui.components.StudentNameEditDialog
@@ -135,7 +151,17 @@ private fun DrawableAppRoot(
         )
     }
 
-    CompositionLocalProvider(LocalClassroomTimerControls provides timerControls) {
+    val canvasGestureControls = remember(soundSettings.twoFingerPanZoomEnabled) {
+        CanvasGestureControls(
+            twoFingerPanZoomEnabled = soundSettings.twoFingerPanZoomEnabled,
+            onToggleTwoFingerPanZoom = viewModel::toggleTwoFingerPanZoom
+        )
+    }
+
+    CompositionLocalProvider(
+        LocalClassroomTimerControls provides timerControls,
+        LocalCanvasGestureControls provides canvasGestureControls
+    ) {
         Scaffold(
             modifier = Modifier.fillMaxSize()
         ) { _ ->
@@ -210,6 +236,7 @@ private fun DrawableAppRoot(
                                     onSaveAllClick = viewModel::saveAllActiveArtworks,
                                     onResetAllBoardsAndPresets = viewModel::clearAllActiveLanesAndResetPresets,
                                     onPlayerSelectTool = viewModel::selectPlayerTool,
+                                    onPlayerBrushStrokeChange = viewModel::setPlayerBrushStrokePx,
                                     onPlayerSelectPreset = viewModel::selectPlayerPreset,
                                     onPlayerApplyCustomColor = viewModel::applyPlayerCustomColor,
                                     onPlayerAssignCustomColorToPreset = viewModel::assignCustomColorToPreset,
@@ -320,6 +347,240 @@ private fun DrawableAppRoot(
                                     onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider
                                 )
                             }
+
+                            DrawableGameRegistry.GAME_PIXEL_ART -> {
+                                PixelArtStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_MAZE_RUNNER -> {
+                                MazeRunnerStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_MANDALA_KALEIDOSCOPE -> {
+                                MandalaKaleidoscopeStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_SCRATCH_REVEAL -> {
+                                ScratchRevealStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_SPELLING_POP -> {
+                                SpellingPopStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_MATH_RACE -> {
+                                MathRaceStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_MEMORY_FLIP -> {
+                                MemoryFlipStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_PATTERN_QUEST -> {
+                                PatternQuestStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_WORD_SEARCH -> {
+                                WordSearchStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_FRACTION_PIZZA -> {
+                                FractionPizzaStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_SPOT_DIFFERENCE -> {
+                                SpotTheDifferenceStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_PHONICS_MATCH -> {
+                                PhonicsMatchStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_JIGSAW_PUZZLE -> {
+                                JigsawPuzzleStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
+
+                            DrawableGameRegistry.GAME_WORD_SCRAMBLE -> {
+                                WordScrambleStageScreen(
+                                    uiState = uiState,
+                                    onNavigateBack = viewModel::navigateBackFromStage,
+                                    onPlayerCountChange = viewModel::setPlayerCount,
+                                    onEditPlayerName = { editingPlayerNameIndex = it },
+                                    onTimerClick = { showTimerDialog = true },
+                                    onPlayTapPop = viewModel::playTapPopSound,
+                                    onPlayGentleNudge = viewModel::playGentleNudgeSound,
+                                    onTriggerWinner = viewModel::triggerGameWinner,
+                                    onSaveArtworks = viewModel::saveRenderedArtworks,
+                                    onDismissWinnerCelebration = viewModel::dismissWinnerCelebration,
+                                    onRegisterSnapshotProvider = viewModel::registerGameSnapshotProvider,
+                                    onRegisterProgressProvider = viewModel::registerGameProgressProvider
+                                )
+                            }
                         }
                     }
                 }
@@ -360,6 +621,7 @@ private fun DrawableAppRoot(
                         onPreviewCelebrationSound = viewModel::previewCelebrationSound,
                         onSetAutoStartMultiplayerTimer = viewModel::setAutoStartMultiplayerTimer,
                         onSetDefaultTimerMinutes = viewModel::setDefaultTimerMinutes,
+                        onSetTwoFingerPanZoomEnabled = viewModel::setTwoFingerPanZoomEnabled,
                         onCheckForUpdate = { viewModel.checkForGitHubUpdate() },
                         onDownloadUpdate = viewModel::downloadGitHubUpdate,
                         onNavigateBack = viewModel::navigateToModeSelect

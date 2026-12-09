@@ -44,7 +44,16 @@ object GitHubBundleManager {
         "color-fill-bundle-8" to listOf("b8_001", "b8_011", "b8_031", "b8_041"),
         "color-fill-bundle-9" to listOf("b9_001", "b9_021", "b9_031", "b9_051"),
         "color-fill-bundle-10" to listOf("b10_001", "b10_031", "b10_061", "b10_081"),
-        "color-fill-bundle-11" to listOf("b11_001", "b11_021", "b11_061", "b11_091")
+        "color-fill-bundle-11" to listOf("b11_001", "b11_021", "b11_061", "b11_091"),
+        "color-fill-bundle-12" to listOf("b12_001", "b12_011", "b12_021", "b12_061"),
+        "color-fill-bundle-13" to listOf("b13_001", "b13_011", "b13_032", "b13_091"),
+        "color-fill-bundle-14" to listOf("b14_001", "b14_042", "b14_071", "b14_091"),
+        "color-fill-bundle-15" to listOf("b15_001", "b15_011", "b15_031", "b15_051"),
+        "color-fill-bundle-16" to listOf("b16_001", "b16_021", "b16_051", "b16_091"),
+        "color-fill-bundle-17" to listOf("b17_001", "b17_011", "b17_031", "b17_041"),
+        "color-fill-bundle-18" to listOf("b18_001", "b18_011", "b18_031", "b18_051"),
+        "color-fill-bundle-19" to listOf("b19_001", "b19_011", "b19_041", "b19_071"),
+        "color-fill-bundle-20" to listOf("b20_001", "b20_011", "b20_051", "b20_082")
     )
 
     private val folderByBundleId = mapOf(
@@ -58,8 +67,37 @@ object GitHubBundleManager {
         "color-fill-bundle-8" to "bundle-8",
         "color-fill-bundle-9" to "bundle-9",
         "color-fill-bundle-10" to "bundle-10",
-        "color-fill-bundle-11" to "bundle-11"
+        "color-fill-bundle-11" to "bundle-11",
+        "color-fill-bundle-12" to "bundle-12",
+        "color-fill-bundle-13" to "bundle-13",
+        "color-fill-bundle-14" to "bundle-14",
+        "color-fill-bundle-15" to "bundle-15",
+        "color-fill-bundle-16" to "bundle-16",
+        "color-fill-bundle-17" to "bundle-17",
+        "color-fill-bundle-18" to "bundle-18",
+        "color-fill-bundle-19" to "bundle-19",
+        "color-fill-bundle-20" to "bundle-20"
     )
+
+    private val knownDifficultyByBundleId = mapOf(
+        "color-fill-bundle-12" to BundleDifficulty.MEDIUM,
+        "color-fill-bundle-13" to BundleDifficulty.MEDIUM,
+        "color-fill-bundle-14" to BundleDifficulty.MEDIUM,
+        "color-fill-bundle-15" to BundleDifficulty.MEDIUM,
+        "color-fill-bundle-16" to BundleDifficulty.HARD,
+        "color-fill-bundle-17" to BundleDifficulty.MEDIUM,
+        "color-fill-bundle-18" to BundleDifficulty.HARD,
+        "color-fill-bundle-19" to BundleDifficulty.MEDIUM,
+        "color-fill-bundle-20" to BundleDifficulty.HARD
+    )
+
+    fun resolveDifficulty(
+        bundleId: String,
+        catalogBundles: List<RemoteBundleInfo>
+    ): BundleDifficulty {
+        catalogBundles.firstOrNull { it.id == bundleId }?.let { return it.difficulty }
+        return knownDifficultyByBundleId[bundleId] ?: BundleDifficulty.NORMAL
+    }
 
     private val client: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -244,7 +282,161 @@ object GitHubBundleManager {
                 "$RAW_BUNDLES_BASE/bundle-11/images/b11_061.png",
                 "$RAW_BUNDLES_BASE/bundle-11/images/b11_091.png"
             ),
-            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-11"].orEmpty()
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-11"].orEmpty(),
+            difficulty = BundleDifficulty.NORMAL
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-12",
+            title = "Medium Bundle 12: Wild Habitats & Wildlife Scenes",
+            subtitle = "100 Detailed Medium Wildlife Scenes • 10 Biomes",
+            description = "100 richer medium-level wildlife-in-habitat coloring pages across Savanna, Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Outback, Bamboo Highlands & Coastal Cliffs! Every scene pairs a distinct species with layered habitat details.",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-12/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-12/images/b12_001.png",
+                "$RAW_BUNDLES_BASE/bundle-12/images/b12_011.png",
+                "$RAW_BUNDLES_BASE/bundle-12/images/b12_021.png",
+                "$RAW_BUNDLES_BASE/bundle-12/images/b12_061.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-12"].orEmpty(),
+            difficulty = BundleDifficulty.MEDIUM
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-13",
+            title = "Medium Bundle 13: World Landmarks & Architecture",
+            subtitle = "100 Detailed Medium Landmarks • 10 Architectural Themes",
+            description = "100 medium-detail world landmarks & architectural coloring scenes — Eiffel Tower, Taj Mahal, Great Pyramids, Colosseum, Kyoto Pagoda, Golden Gate Bridge, Fairytale Castles, St. Basil Domes, Cozy World Houses, Grand Fountains, Ferris Wheels & Spaceport Towers!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-13/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-13/images/b13_001.png",
+                "$RAW_BUNDLES_BASE/bundle-13/images/b13_011.png",
+                "$RAW_BUNDLES_BASE/bundle-13/images/b13_032.png",
+                "$RAW_BUNDLES_BASE/bundle-13/images/b13_091.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-13"].orEmpty(),
+            difficulty = BundleDifficulty.MEDIUM
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-14",
+            title = "Medium Bundle 14: Botanical Gardens & Floral Art",
+            subtitle = "100 Detailed Medium Botanical Pages • 10 Floral Themes",
+            description = "100 medium-detail botanical & floral art coloring pages — Roses & Peonies, Sunflowers & Meadows, Tropical Hibiscus & Orchids, Spring Tulips & Cherry Blossoms, Succulents & Terrariums, Lush Ferns, Fruit Orchard Branches, Zen Bonsai Trees, Woodland Mushrooms & Floral Wreaths!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-14/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-14/images/b14_001.png",
+                "$RAW_BUNDLES_BASE/bundle-14/images/b14_042.png",
+                "$RAW_BUNDLES_BASE/bundle-14/images/b14_071.png",
+                "$RAW_BUNDLES_BASE/bundle-14/images/b14_091.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-14"].orEmpty(),
+            difficulty = BundleDifficulty.MEDIUM
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-15",
+            title = "Medium Bundle 15: World Cultures & Global Traditions",
+            subtitle = "100 Detailed Medium Cultural Drawings • 10 Global Regions",
+            description = "100 medium-detail cultural heritage coloring pages — Diwali Diyas, Japanese Fans, African Masks, Matryoshka Dolls, Mayan Calendars, Moroccan Lanterns, Hawaiian Ukuleles, Global Instruments, World Feasts & Sky Lanterns!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-15/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_001.png",
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_011.png",
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_031.png",
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_051.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-15"].orEmpty(),
+            difficulty = BundleDifficulty.MEDIUM
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-16",
+            title = "Hard Bundle 16: Intricate Mandalas 2 — Master Collection",
+            subtitle = "100 Intricate Hard-Level Mandalas • 10 Sacred Geometry Themes",
+            description = "100 dense, intricate Hard-level coloring mandalas — Cathedral Rose Windows, Four-Tier Sacred Lotuses, Celestial Astrolabes, Celtic Star Knots, Royal Paisley Mehndi, Moroccan Zellige Stars, Botanical Lace, Peacock Feathers, Wave Wheels & 24-Fold Kaleidoscopes!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-16/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-16/images/b16_001.png",
+                "$RAW_BUNDLES_BASE/bundle-16/images/b16_021.png",
+                "$RAW_BUNDLES_BASE/bundle-16/images/b16_051.png",
+                "$RAW_BUNDLES_BASE/bundle-16/images/b16_091.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-16"].orEmpty(),
+            difficulty = BundleDifficulty.HARD
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-17",
+            title = "Medium Bundle 17: Rainforest Life & Jungle Canopy",
+            subtitle = "100 Detailed Medium Rainforest Drawings • 10 Jungle Themes",
+            description = "100 vibrant medium-detail rainforest coloring pages — Toucans & Macaws, Red-Eyed Tree Frogs, Jaguars & Ocelots, Hanging Sloths, Blue Morpho Butterflies, Jungle Waterfalls, River Dolphins, Chameleons, Hummingbirds & Tapirs!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-17/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-17/images/b17_001.png",
+                "$RAW_BUNDLES_BASE/bundle-17/images/b17_011.png",
+                "$RAW_BUNDLES_BASE/bundle-17/images/b17_031.png",
+                "$RAW_BUNDLES_BASE/bundle-17/images/b17_041.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-17"].orEmpty(),
+            difficulty = BundleDifficulty.MEDIUM
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-18",
+            title = "Hard Bundle 18: Mythical Creatures & Legends",
+            subtitle = "100 Intricate Hard-Level Fantasy Drawings • 10 Mythic Realms",
+            description = "100 intricate Hard-level mythical creature coloring pages — Crowned Dragons, Rising Phoenixes, Heraldic Griffins, Winged Pegasus & Unicorns, Deep-Sea Krakens, Nine-Tail Kitsune, Armored Sea Serpents, Enchanted Owls, Thunderbirds & Astral Lions!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-18/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-18/images/b18_001.png",
+                "$RAW_BUNDLES_BASE/bundle-18/images/b18_011.png",
+                "$RAW_BUNDLES_BASE/bundle-18/images/b18_031.png",
+                "$RAW_BUNDLES_BASE/bundle-18/images/b18_051.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-18"].orEmpty(),
+            difficulty = BundleDifficulty.HARD
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-19",
+            title = "Medium Bundle 19: Classic Vehicles & Vintage Rides",
+            subtitle = "100 Detailed Medium Vintage Vehicles • 10 Classic Themes",
+            description = "100 charming medium-detail vintage vehicle coloring pages — 1930s Roadsters, Retro Camper Vans, Classic Beetles, Double-Decker Buses, Stunt Biplanes, Italian Scooters, Farm Tractors, Paddle Steamboats, Ice Cream Trucks & Grand Prix Racers!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-19/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-19/images/b19_001.png",
+                "$RAW_BUNDLES_BASE/bundle-19/images/b19_011.png",
+                "$RAW_BUNDLES_BASE/bundle-19/images/b19_041.png",
+                "$RAW_BUNDLES_BASE/bundle-19/images/b19_071.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-19"].orEmpty(),
+            difficulty = BundleDifficulty.MEDIUM
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-20",
+            title = "Hard Bundle 20: Detailed Vehicles & Trains — Engineering Edition",
+            subtitle = "100 Intricate Hard-Level Machines & Trains • 10 Engineering Themes",
+            description = "100 intricate Hard-level mechanical coloring pages — 4-6-2 Steam Locomotives, Shinkansen Bullet Trains, Stone Arch Viaducts, Freight Railyards, Heritage Trams, Aerial Fire Ladders, Crawler Cranes, 4-Funnel Ocean Liners, Space Shuttles & Suspension Bridges!",
+            itemCount = 100,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-20/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-20/images/b20_001.png",
+                "$RAW_BUNDLES_BASE/bundle-20/images/b20_011.png",
+                "$RAW_BUNDLES_BASE/bundle-20/images/b20_051.png",
+                "$RAW_BUNDLES_BASE/bundle-20/images/b20_082.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-20"].orEmpty(),
+            difficulty = BundleDifficulty.HARD
         )
     )
 
@@ -310,6 +502,12 @@ object GitHubBundleManager {
                     val u = previewArr.optString(p).trim()
                     if (u.isNotEmpty()) previews.add(u)
                 }
+                val rawDiff = obj.optString("difficulty", "").trim()
+                val resolvedDiff = if (rawDiff.isNotEmpty()) {
+                    BundleDifficulty.fromKey(rawDiff)
+                } else {
+                    knownDifficultyByBundleId[id] ?: BundleDifficulty.NORMAL
+                }
                 add(
                     RemoteBundleInfo(
                         id = id,
@@ -320,7 +518,8 @@ object GitHubBundleManager {
                         version = obj.optInt("version", 1),
                         manifestUrl = obj.optString("manifestUrl", ""),
                         previewUrls = previews,
-                        offlinePreviewIds = offlinePreviewIdsByBundle[id].orEmpty()
+                        offlinePreviewIds = offlinePreviewIdsByBundle[id].orEmpty(),
+                        difficulty = resolvedDiff
                     )
                 )
             }

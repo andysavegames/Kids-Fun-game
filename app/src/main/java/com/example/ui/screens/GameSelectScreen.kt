@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -37,6 +39,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,14 +51,18 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.multiplayer.DrawableGameDescriptor
 import com.example.multiplayer.DrawableGameRegistry
+import com.example.multiplayer.GameCategory
 
 /**
- * Step 2: Select any of Drawable's 7 Art Games (available in both Single Player & 2–4 Player Multiplayer).
+ * Categorized Game Hub: Filter Drawable's 11 classroom games by subject tab
+ * (All, Art, Puzzle, Math, English) in both Single Player and 2P–4P Split-Screen.
  */
 @Composable
 fun GameSelectScreen(
@@ -62,6 +73,13 @@ fun GameSelectScreen(
     BackHandler(onBack = onNavigateBack)
 
     val isSinglePlayer = playerCount == 1
+    var selectedCategoryName by rememberSaveable { mutableStateOf(GameCategory.ALL.name) }
+    val selectedCategory = remember(selectedCategoryName) {
+        GameCategory.entries.firstOrNull { it.name == selectedCategoryName } ?: GameCategory.ALL
+    }
+    val visibleGames = remember(selectedCategory) {
+        DrawableGameRegistry.gamesForCategory(selectedCategory)
+    }
 
     Column(
         modifier = Modifier
@@ -138,17 +156,83 @@ fun GameSelectScreen(
             }
         }
 
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Subject Category Filter Tabs: All, Art, Puzzle, Math, English
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            GameCategory.entries.forEach { category ->
+                val isSelected = category == selectedCategory
+                val count = remember(category) {
+                    DrawableGameRegistry.gamesForCategory(category).size
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = if (isSelected) category.accentColor else MaterialTheme.colorScheme.surface,
+                    shadowElevation = if (isSelected) 3.dp else 1.dp,
+                    border = BorderStroke(
+                        width = if (isSelected) 1.5.dp else 1.dp,
+                        color = if (isSelected) category.accentColor else MaterialTheme.colorScheme.outlineVariant
+                    ),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .clickable { selectedCategoryName = category.name }
+                        .testTag("game_category_tab_${category.name.lowercase()}")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = category.icon,
+                            contentDescription = null,
+                            tint = if (isSelected) Color.White else category.accentColor,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = category.label,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
+                        )
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(
+                                    if (isSelected) Color.White.copy(alpha = 0.24f)
+                                    else category.accentColor.copy(alpha = 0.12f)
+                                )
+                                .padding(horizontal = 6.dp, vertical = 1.dp)
+                        ) {
+                            Text(
+                                text = "$count",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (isSelected) Color.White else category.accentColor
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Responsive 7-Game Grid (shows 3-4 cards per row on landscape smart boards)
+        // Responsive Filtered Game Grid
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 256.dp),
+            columns = GridCells.Adaptive(minSize = 250.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
             contentPadding = PaddingValues(bottom = 14.dp),
             modifier = Modifier.fillMaxSize()
         ) {
-            items(DrawableGameRegistry.registeredGames, key = { it.id }) { game ->
+            items(visibleGames, key = { it.id }) { game ->
                 Surface(
                     shape = RoundedCornerShape(22.dp),
                     color = MaterialTheme.colorScheme.surface,
@@ -161,16 +245,16 @@ fun GameSelectScreen(
                         .testTag("game_card_${game.id}")
                 ) {
                     Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        modifier = Modifier.padding(15.dp),
+                        verticalArrangement = Arrangement.spacedBy(9.dp)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(11.dp)
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(50.dp)
+                                    .size(48.dp)
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(game.accentColor),
                                 contentAlignment = Alignment.Center
@@ -179,22 +263,38 @@ fun GameSelectScreen(
                                     imageVector = game.icon,
                                     contentDescription = null,
                                     tint = Color.White,
-                                    modifier = Modifier.size(28.dp)
+                                    modifier = Modifier.size(26.dp)
                                 )
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = stringResource(game.titleRes),
                                     style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Text(
-                                    text = if (isSinglePlayer) "Single Player Studio" else "$playerCount-Player Split-Screen",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = game.accentColor
-                                )
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(top = 2.dp)
+                                ) {
+                                    game.categories.forEach { cat ->
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = cat.accentColor.copy(alpha = 0.13f)
+                                        ) {
+                                            Text(
+                                                text = cat.label,
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = cat.accentColor,
+                                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -216,15 +316,15 @@ fun GameSelectScreen(
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(46.dp)
+                                .height(44.dp)
                                 .testTag("select_game_${game.id}_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.PlayArrow,
                                 contentDescription = null,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier.size(19.dp)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Spacer(modifier = Modifier.width(5.dp))
                             Text(
                                 text = if (game.requiresDrawingPicker) "Choose Drawing" else "Play Now",
                                 style = MaterialTheme.typography.titleSmall

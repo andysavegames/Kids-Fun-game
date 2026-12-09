@@ -31,7 +31,8 @@ data class SoundSettings(
     val soundStyle: CelebrationSoundStyle = CelebrationSoundStyle.JOYFUL_FANFARE,
     val themeMode: AppThemeMode = AppThemeMode.LIGHT,
     val autoStartMultiplayerTimer: Boolean = false,
-    val defaultTimerMinutes: Int = 1
+    val defaultTimerMinutes: Int = 1,
+    val twoFingerPanZoomEnabled: Boolean = true
 )
 
 class SoundSettingsRepository(private val context: Context) {
@@ -45,6 +46,7 @@ class SoundSettingsRepository(private val context: Context) {
         val THEME_MODE = stringPreferencesKey("app_theme_mode")
         val AUTO_START_MP_TIMER = booleanPreferencesKey("auto_start_mp_timer")
         val DEFAULT_TIMER_MINUTES = intPreferencesKey("default_timer_minutes")
+        val TWO_FINGER_PAN_ZOOM = booleanPreferencesKey("two_finger_pan_zoom_enabled")
     }
 
     val soundSettings: Flow<SoundSettings> = context.drawableSettingsDataStore.data.map { prefs ->
@@ -62,7 +64,8 @@ class SoundSettingsRepository(private val context: Context) {
             soundStyle = style,
             themeMode = theme,
             autoStartMultiplayerTimer = prefs[Keys.AUTO_START_MP_TIMER] ?: false,
-            defaultTimerMinutes = (prefs[Keys.DEFAULT_TIMER_MINUTES] ?: 1).coerceIn(1, 15)
+            defaultTimerMinutes = (prefs[Keys.DEFAULT_TIMER_MINUTES] ?: 1).coerceIn(1, 15),
+            twoFingerPanZoomEnabled = prefs[Keys.TWO_FINGER_PAN_ZOOM] ?: true
         )
     }
 
@@ -96,5 +99,9 @@ class SoundSettingsRepository(private val context: Context) {
 
     suspend fun setDefaultTimerMinutes(minutes: Int) {
         context.drawableSettingsDataStore.edit { it[Keys.DEFAULT_TIMER_MINUTES] = minutes.coerceIn(1, 15) }
+    }
+
+    suspend fun setTwoFingerPanZoomEnabled(enabled: Boolean) {
+        context.drawableSettingsDataStore.edit { it[Keys.TWO_FINGER_PAN_ZOOM] = enabled }
     }
 }

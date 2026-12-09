@@ -113,6 +113,7 @@ fun SettingsScreen(
     onPreviewCelebrationSound: () -> Unit,
     onSetAutoStartMultiplayerTimer: (Boolean) -> Unit,
     onSetDefaultTimerMinutes: (Int) -> Unit,
+    onSetTwoFingerPanZoomEnabled: (Boolean) -> Unit,
     onCheckForUpdate: () -> Unit,
     onDownloadUpdate: () -> Unit,
     onNavigateBack: () -> Unit
@@ -328,7 +329,9 @@ fun SettingsScreen(
             SettingsGroup.APPEARANCE -> {
                 AppearanceGroupContent(
                     selectedMode = soundSettings.themeMode,
+                    twoFingerPanZoomEnabled = soundSettings.twoFingerPanZoomEnabled,
                     onSelectMode = onSetThemeMode,
+                    onSetTwoFingerPanZoomEnabled = onSetTwoFingerPanZoomEnabled,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
@@ -480,14 +483,22 @@ private fun SettingsGroupCard(
 @Composable
 private fun AppearanceGroupContent(
     selectedMode: AppThemeMode,
+    twoFingerPanZoomEnabled: Boolean,
     onSelectMode: (AppThemeMode) -> Unit,
+    onSetTwoFingerPanZoomEnabled: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    Column(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        AppThemeMode.entries.forEach { mode ->
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            AppThemeMode.entries.forEach { mode ->
             val isSelected = mode == selectedMode
             val icon = when (mode) {
                 AppThemeMode.LIGHT -> Icons.Rounded.LightMode
@@ -585,6 +596,26 @@ private fun AppearanceGroupContent(
                         }
                     }
                 }
+            }
+        }
+        }
+
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Box(modifier = Modifier.padding(10.dp)) {
+                SettingsSwitchRow(
+                    icon = Icons.Rounded.TouchApp,
+                    title = stringResource(R.string.settings_two_finger_title),
+                    description = stringResource(R.string.settings_two_finger_desc),
+                    checked = twoFingerPanZoomEnabled,
+                    onCheckedChange = onSetTwoFingerPanZoomEnabled,
+                    testTag = "settings_switch_two_finger_pan_zoom"
+                )
             }
         }
     }

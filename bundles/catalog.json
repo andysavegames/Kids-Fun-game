@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 12,
   "bundles": [
     {
       "id": "color-fill-bundle-1",
@@ -14,7 +14,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/images/b1_011.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/images/b1_031.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-1/images/b1_061.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-2",
@@ -29,7 +30,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_011.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_021.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-2/images/b2_031.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-3",
@@ -44,7 +46,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_002.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_028.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-3/images/b3_044.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-4",
@@ -59,7 +62,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_011.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_021.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-4/images/b4_032.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-5",
@@ -74,7 +78,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_011.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_021.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-5/images/b5_041.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-6",
@@ -89,7 +94,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/images/b6_011.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/images/b6_021.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-6/images/b6_031.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-7",
@@ -105,7 +111,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_003.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_059.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-7/images/b7_077.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-8",
@@ -121,7 +128,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_011.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_031.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-8/images/b8_041.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-9",
@@ -137,7 +145,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_021.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_031.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-9/images/b9_051.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-10",
@@ -153,7 +162,8 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_031.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_061.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-10/images/b10_081.png"
-      ]
+      ],
+      "difficulty": "normal"
     },
     {
       "id": "color-fill-bundle-11",
@@ -169,7 +179,162 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_021.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_061.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-11/images/b11_091.png"
+      ],
+      "difficulty": "normal"
+    },
+    {
+      "id": "color-fill-bundle-12",
+      "title": "Medium Bundle 12: Wild Habitats & Wildlife Scenes",
+      "subtitle": "100 Detailed Medium Wildlife Scenes \u2022 10 Biomes",
+      "description": "100 richer medium-level wildlife-in-habitat coloring pages across Savanna, Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Outback, Bamboo Highlands & Coastal Cliffs! Every scene pairs a distinct species with layered habitat details.",
+      "difficulty": "medium",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-12/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-12/images/b12_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-12/images/b12_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-12/images/b12_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-12/images/b12_061.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-13",
+      "title": "Medium Bundle 13: World Landmarks & Architecture",
+      "subtitle": "100 Detailed Medium Landmarks \u2022 10 Architectural Themes",
+      "description": "100 medium-detail world landmarks & architectural coloring scenes \u2014 Eiffel Tower, Taj Mahal, Great Pyramids, Colosseum, Kyoto Pagoda, Golden Gate Bridge, Fairytale Castles, St. Basil Domes, Cozy World Houses, Grand Fountains, Ferris Wheels & Spaceport Towers!",
+      "difficulty": "medium",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-13/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-13/images/b13_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-13/images/b13_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-13/images/b13_032.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-13/images/b13_091.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-14",
+      "title": "Medium Bundle 14: Botanical Gardens & Floral Art",
+      "subtitle": "100 Detailed Medium Botanical Pages \u2022 10 Floral Themes",
+      "description": "100 medium-detail botanical & floral art coloring pages \u2014 Roses & Peonies, Sunflowers & Meadows, Tropical Hibiscus & Orchids, Spring Tulips & Cherry Blossoms, Succulents & Terrariums, Lush Ferns, Fruit Orchard Branches, Zen Bonsai Trees, Woodland Mushrooms & Floral Wreaths!",
+      "difficulty": "medium",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-14/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-14/images/b14_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-14/images/b14_042.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-14/images/b14_071.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-14/images/b14_091.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-15",
+      "title": "Medium Bundle 15: World Cultures & Global Traditions",
+      "subtitle": "100 Detailed Medium Cultural Drawings \u2022 10 Global Regions",
+      "description": "100 medium-detail cultural heritage coloring pages \u2014 Diwali Diyas, Japanese Fans, African Masks, Matryoshka Dolls, Mayan Calendars, Moroccan Lanterns, Hawaiian Ukuleles, Global Instruments, World Feasts & Sky Lanterns!",
+      "difficulty": "medium",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-15/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-15/images/b15_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-15/images/b15_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-15/images/b15_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-15/images/b15_051.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-16",
+      "title": "Hard Bundle 16: Intricate Mandalas 2 \u2014 Master Collection",
+      "subtitle": "100 Intricate Hard-Level Mandalas \u2022 10 Sacred Geometry Themes",
+      "description": "100 dense, intricate Hard-level coloring mandalas \u2014 Cathedral Rose Windows, Four-Tier Sacred Lotuses, Celestial Astrolabes, Celtic Star Knots, Royal Paisley Mehndi, Moroccan Zellige Stars, Botanical Lace, Peacock Feathers, Wave Wheels & 24-Fold Kaleidoscopes!",
+      "difficulty": "hard",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_051.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_091.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-17",
+      "title": "Medium Bundle 17: Rainforest Life & Jungle Canopy",
+      "subtitle": "100 Detailed Medium Rainforest Drawings \u2022 10 Jungle Themes",
+      "description": "100 vibrant medium-detail rainforest coloring pages \u2014 Toucans & Macaws, Red-Eyed Tree Frogs, Jaguars & Ocelots, Hanging Sloths, Blue Morpho Butterflies, Jungle Waterfalls, River Dolphins, Chameleons, Hummingbirds & Tapirs!",
+      "difficulty": "medium",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-17/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-17/images/b17_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-17/images/b17_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-17/images/b17_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-17/images/b17_041.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-18",
+      "title": "Hard Bundle 18: Mythical Creatures & Legends",
+      "subtitle": "100 Intricate Hard-Level Fantasy Drawings \u2022 10 Mythic Realms",
+      "description": "100 intricate Hard-level mythical creature coloring pages \u2014 Crowned Dragons, Rising Phoenixes, Heraldic Griffins, Winged Pegasus & Unicorns, Deep-Sea Krakens, Nine-Tail Kitsune, Armored Sea Serpents, Enchanted Owls, Thunderbirds & Astral Lions!",
+      "difficulty": "hard",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_051.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-19",
+      "title": "Medium Bundle 19: Classic Vehicles & Vintage Rides",
+      "subtitle": "100 Detailed Medium Vintage Vehicles \u2022 10 Classic Themes",
+      "description": "100 charming medium-detail vintage vehicle coloring pages \u2014 1930s Roadsters, Retro Camper Vans, Classic Beetles, Double-Decker Buses, Stunt Biplanes, Italian Scooters, Farm Tractors, Paddle Steamboats, Ice Cream Trucks & Grand Prix Racers!",
+      "difficulty": "medium",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-19/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-19/images/b19_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-19/images/b19_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-19/images/b19_041.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-19/images/b19_071.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-20",
+      "title": "Hard Bundle 20: Detailed Vehicles & Trains \u2014 Engineering Edition",
+      "subtitle": "100 Intricate Hard-Level Machines & Trains \u2022 10 Engineering Themes",
+      "description": "100 intricate Hard-level mechanical coloring pages \u2014 4-6-2 Steam Locomotives, Shinkansen Bullet Trains, Stone Arch Viaducts, Freight Railyards, Heritage Trams, Aerial Fire Ladders, Crawler Cranes, 4-Funnel Ocean Liners, Space Shuttles & Suspension Bridges!",
+      "difficulty": "hard",
+      "itemCount": 100,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-20/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-20/images/b20_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-20/images/b20_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-20/images/b20_051.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-20/images/b20_082.png"
       ]
     }
-  ]
+  ],
+  "catalogVersion": 18
 }

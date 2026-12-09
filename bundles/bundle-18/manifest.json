@@ -1,0 +1,611 @@
+{
+  "bundleId": "color-fill-bundle-18",
+  "title": "Hard Bundle 18: Mythical Creatures & Legends",
+  "subtitle": "100 Intricate Hard-Level Fantasy Drawings \u2022 10 Mythic Realms",
+  "description": "100 intricate Hard-level mythical creature coloring pages \u2014 Crowned Dragons, Rising Phoenixes, Heraldic Griffins, Winged Pegasus & Unicorns, Deep-Sea Krakens, Nine-Tail Kitsune, Armored Sea Serpents, Enchanted Owls, Thunderbirds & Astral Lions!",
+  "difficulty": "hard",
+  "version": 1,
+  "itemCount": 100,
+  "items": [
+    {
+      "id": "b18_001",
+      "title": "Crowned Sky Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_001.png"
+    },
+    {
+      "id": "b18_002",
+      "title": "Scaled Fire Wyvern",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_002.png"
+    },
+    {
+      "id": "b18_003",
+      "title": "Celestial Emerald Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_003.png"
+    },
+    {
+      "id": "b18_004",
+      "title": "Runic Mountain Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_004.png"
+    },
+    {
+      "id": "b18_005",
+      "title": "Solar Crest Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_005.png"
+    },
+    {
+      "id": "b18_006",
+      "title": "Ancient Star Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_006.png"
+    },
+    {
+      "id": "b18_007",
+      "title": "Winged Storm Drake",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_007.png"
+    },
+    {
+      "id": "b18_008",
+      "title": "Armored Citadels Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_008.png"
+    },
+    {
+      "id": "b18_009",
+      "title": "Frost Spire Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_009.png"
+    },
+    {
+      "id": "b18_010",
+      "title": "Emperor Flame Dragon",
+      "category": "Imperial Dragons",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_010.png"
+    },
+    {
+      "id": "b18_011",
+      "title": "Rising Sun Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_011.png"
+    },
+    {
+      "id": "b18_012",
+      "title": "Golden Plume Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_012.png"
+    },
+    {
+      "id": "b18_013",
+      "title": "Solar Flare Firebird",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_013.png"
+    },
+    {
+      "id": "b18_014",
+      "title": "Crimson Halo Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_014.png"
+    },
+    {
+      "id": "b18_015",
+      "title": "Starlight Ash Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_015.png"
+    },
+    {
+      "id": "b18_016",
+      "title": "Imperial Flame Bird",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_016.png"
+    },
+    {
+      "id": "b18_017",
+      "title": "Dawn Horizon Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_017.png"
+    },
+    {
+      "id": "b18_018",
+      "title": "Radiant Crest Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_018.png"
+    },
+    {
+      "id": "b18_019",
+      "title": "Celestial Feather Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_019.png"
+    },
+    {
+      "id": "b18_020",
+      "title": "Eternal Rebirth Phoenix",
+      "category": "Fiery Phoenixes",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_020.png"
+    },
+    {
+      "id": "b18_021",
+      "title": "Heraldic Crest Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_021.png"
+    },
+    {
+      "id": "b18_022",
+      "title": "Armored Shield Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_022.png"
+    },
+    {
+      "id": "b18_023",
+      "title": "Golden Talon Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_023.png"
+    },
+    {
+      "id": "b18_024",
+      "title": "Sky Citadel Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_024.png"
+    },
+    {
+      "id": "b18_025",
+      "title": "Royal Crown Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_025.png"
+    },
+    {
+      "id": "b18_026",
+      "title": "Alpine Winged Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_026.png"
+    },
+    {
+      "id": "b18_027",
+      "title": "Guardian Keep Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_027.png"
+    },
+    {
+      "id": "b18_028",
+      "title": "Star-Shield Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_028.png"
+    },
+    {
+      "id": "b18_029",
+      "title": "Storm Wing Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_029.png"
+    },
+    {
+      "id": "b18_030",
+      "title": "Sovereign Legend Griffin",
+      "category": "Royal Griffins",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_030.png"
+    },
+    {
+      "id": "b18_031",
+      "title": "Winged Cloud Pegasus",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_031.png"
+    },
+    {
+      "id": "b18_032",
+      "title": "Crescent Moon Unicorn",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_032.png"
+    },
+    {
+      "id": "b18_033",
+      "title": "Starlit Sky Pegasus",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_033.png"
+    },
+    {
+      "id": "b18_034",
+      "title": "Enchanted Grove Unicorn",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_034.png"
+    },
+    {
+      "id": "b18_035",
+      "title": "Celestial Wing Pegasus",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_035.png"
+    },
+    {
+      "id": "b18_036",
+      "title": "Crystal Horn Unicorn",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_036.png"
+    },
+    {
+      "id": "b18_037",
+      "title": "Solar Halo Pegasus",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_037.png"
+    },
+    {
+      "id": "b18_038",
+      "title": "Silver Mane Unicorn",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_038.png"
+    },
+    {
+      "id": "b18_039",
+      "title": "Olympian Flight Pegasus",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_039.png"
+    },
+    {
+      "id": "b18_040",
+      "title": "Royal Legend Unicorn",
+      "category": "Pegasus & Unicorns",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_040.png"
+    },
+    {
+      "id": "b18_041",
+      "title": "Abyssal Compass Kraken",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_041.png"
+    },
+    {
+      "id": "b18_042",
+      "title": "Octagram Reef Kraken",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_042.png"
+    },
+    {
+      "id": "b18_043",
+      "title": "Storm Wave Leviathan",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_043.png"
+    },
+    {
+      "id": "b18_044",
+      "title": "Sunken Galleon Kraken",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_044.png"
+    },
+    {
+      "id": "b18_045",
+      "title": "Tidal Vortex Kraken",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_045.png"
+    },
+    {
+      "id": "b18_046",
+      "title": "Jewel Crown Kraken",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_046.png"
+    },
+    {
+      "id": "b18_047",
+      "title": "Deep Trench Giant",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_047.png"
+    },
+    {
+      "id": "b18_048",
+      "title": "Midnight Ocean Kraken",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_048.png"
+    },
+    {
+      "id": "b18_049",
+      "title": "Starfish Crest Kraken",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_049.png"
+    },
+    {
+      "id": "b18_050",
+      "title": "Ancient Sea Titan",
+      "category": "Deep-Sea Krakens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_050.png"
+    },
+    {
+      "id": "b18_051",
+      "title": "Moonlit Nine-Tail Fox",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_051.png"
+    },
+    {
+      "id": "b18_052",
+      "title": "Spirit Shrine Kitsune",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_052.png"
+    },
+    {
+      "id": "b18_053",
+      "title": "Starlight Tail Kitsune",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_053.png"
+    },
+    {
+      "id": "b18_054",
+      "title": "Sakura Orb Kitsune",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_054.png"
+    },
+    {
+      "id": "b18_055",
+      "title": "Celestial Shrine Fox",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_055.png"
+    },
+    {
+      "id": "b18_056",
+      "title": "Golden Flame Kitsune",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_056.png"
+    },
+    {
+      "id": "b18_057",
+      "title": "Autumn Lantern Kitsune",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_057.png"
+    },
+    {
+      "id": "b18_058",
+      "title": "Mystic Halo Kitsune",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_058.png"
+    },
+    {
+      "id": "b18_059",
+      "title": "Sacred Forest Kitsune",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_059.png"
+    },
+    {
+      "id": "b18_060",
+      "title": "Imperial Spirit Fox",
+      "category": "Nine-Tail Kitsune",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_060.png"
+    },
+    {
+      "id": "b18_061",
+      "title": "Coiling Ocean Leviathan",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_061.png"
+    },
+    {
+      "id": "b18_062",
+      "title": "Spined Tide Serpent",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_062.png"
+    },
+    {
+      "id": "b18_063",
+      "title": "Nordic Wave Jormungandr",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_063.png"
+    },
+    {
+      "id": "b18_064",
+      "title": "Coral Crest Serpent",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_064.png"
+    },
+    {
+      "id": "b18_065",
+      "title": "Storm Surge Wyrm",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_065.png"
+    },
+    {
+      "id": "b18_066",
+      "title": "Emerald Abyss Serpent",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_066.png"
+    },
+    {
+      "id": "b18_067",
+      "title": "Tempest Horned Serpent",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_067.png"
+    },
+    {
+      "id": "b18_068",
+      "title": "Moon Tide Leviathan",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_068.png"
+    },
+    {
+      "id": "b18_069",
+      "title": "Scaled Reef Dragon",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_069.png"
+    },
+    {
+      "id": "b18_070",
+      "title": "Mythic Deep Serpent",
+      "category": "Armored Sea Serpents",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_070.png"
+    },
+    {
+      "id": "b18_071",
+      "title": "Astral Filigree Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_071.png"
+    },
+    {
+      "id": "b18_072",
+      "title": "Crescent Keeper Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_072.png"
+    },
+    {
+      "id": "b18_073",
+      "title": "Starry Plume Guardian",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_073.png"
+    },
+    {
+      "id": "b18_074",
+      "title": "Wizard Tower Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_074.png"
+    },
+    {
+      "id": "b18_075",
+      "title": "Moonbeam Feather Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_075.png"
+    },
+    {
+      "id": "b18_076",
+      "title": "Runic Wisdom Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_076.png"
+    },
+    {
+      "id": "b18_077",
+      "title": "Crystal Eye Guardian",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_077.png"
+    },
+    {
+      "id": "b18_078",
+      "title": "Twilight Forest Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_078.png"
+    },
+    {
+      "id": "b18_079",
+      "title": "Solar Halo Snowy Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_079.png"
+    },
+    {
+      "id": "b18_080",
+      "title": "Grand Mystic Owl",
+      "category": "Enchanted Guardian Owls",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_080.png"
+    },
+    {
+      "id": "b18_081",
+      "title": "Lightning Wing Thunderbird",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_081.png"
+    },
+    {
+      "id": "b18_082",
+      "title": "Geometric Sky Spirit",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_082.png"
+    },
+    {
+      "id": "b18_083",
+      "title": "Storm Cloud Garuda",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_083.png"
+    },
+    {
+      "id": "b18_084",
+      "title": "Solar Diamond Thunderbird",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_084.png"
+    },
+    {
+      "id": "b18_085",
+      "title": "Mountain Peak Spirit",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_085.png"
+    },
+    {
+      "id": "b18_086",
+      "title": "Thunder Crest Totem",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_086.png"
+    },
+    {
+      "id": "b18_087",
+      "title": "Tempest Feather Bird",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_087.png"
+    },
+    {
+      "id": "b18_088",
+      "title": "Starry Sky Guardian",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_088.png"
+    },
+    {
+      "id": "b18_089",
+      "title": "Sacred Wind Thunderbird",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_089.png"
+    },
+    {
+      "id": "b18_090",
+      "title": "Grand Horizon Spirit",
+      "category": "Thunderbirds & Sky Spirits",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_090.png"
+    },
+    {
+      "id": "b18_091",
+      "title": "Solar Mane Astral Lion",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_091.png"
+    },
+    {
+      "id": "b18_092",
+      "title": "Crowned Zodiac Beast",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_092.png"
+    },
+    {
+      "id": "b18_093",
+      "title": "Celestial Sphinx Crest",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_093.png"
+    },
+    {
+      "id": "b18_094",
+      "title": "Radiant Chimera Shield",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_094.png"
+    },
+    {
+      "id": "b18_095",
+      "title": "Star-Wheel Guardian",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_095.png"
+    },
+    {
+      "id": "b18_096",
+      "title": "Golden Manticore Medallion",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_096.png"
+    },
+    {
+      "id": "b18_097",
+      "title": "Eclipse Crown Lion",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_097.png"
+    },
+    {
+      "id": "b18_098",
+      "title": "Royal Mythic Sentinel",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_098.png"
+    },
+    {
+      "id": "b18_099",
+      "title": "Prismatic Beast Crest",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_099.png"
+    },
+    {
+      "id": "b18_100",
+      "title": "Grand Legend Medallion",
+      "category": "Astral Beasts & Chimeras",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-18/images/b18_100.png"
+    }
+  ]
+}

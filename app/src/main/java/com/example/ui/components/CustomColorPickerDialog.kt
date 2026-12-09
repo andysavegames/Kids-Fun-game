@@ -1,16 +1,19 @@
 package com.example.ui.components
 
 import android.graphics.Color as AndroidColor
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,16 +23,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,25 +45,24 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.R
-import com.example.ui.theme.CustomPickerQuickSwatches
 import com.example.ui.theme.PlayerLaneThemes
 
 /**
- * Interactive Custom Color Picker for a player lane:
- * - 2D Saturation/Brightness color field + Rainbow Hue Slider + 18 quick swatches
- * - "Use Color Now" applies the color immediately
- * - "Save to Preset Slot 1–5" assigns the chosen custom color directly to preset 1..5
- *   (which resets automatically when Reset All / Clear All is clicked)
+ * Compact, refined Custom Color Picker Dialog (mini 2D color pad, rainbow hue bar,
+ * 5 numbered preset slots, and Apply button).
  */
 @Composable
 fun CustomColorPickerDialog(
@@ -73,294 +73,22 @@ fun CustomColorPickerDialog(
     onAssignToPreset: (presetIndex: Int, Color) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val initialHsv = remember(initialColor) {
-        FloatArray(3).also { AndroidColor.colorToHSV(initialColor.toArgb(), it) }
-    }
-    var hue by remember { mutableFloatStateOf(initialHsv[0]) }
-    var saturation by remember { mutableFloatStateOf(initialHsv[1].coerceAtLeast(0.15f)) }
-    var value by remember { mutableFloatStateOf(initialHsv[2].coerceAtLeast(0.25f)) }
-
-    val pickedColor = Color(AndroidColor.HSVToColor(floatArrayOf(hue, saturation, value)))
-    val pureHueColor = Color(AndroidColor.HSVToColor(floatArrayOf(hue, 1f, 1f)))
-
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = MaterialTheme.colorScheme.background,
-            tonalElevation = 6.dp,
+        CompactColorPickerCard(
+            playerIndex = playerIndex,
+            initialColor = initialColor,
+            currentPresets = currentPresets,
+            isCompactLane = false,
+            onUseColorNow = onUseColorNow,
+            onAssignToPreset = onAssignToPreset,
+            onDismiss = onDismiss,
             modifier = Modifier
-                .fillMaxWidth(0.84f)
-                .widthIn(max = 760.dp)
-                .padding(14.dp)
+                .widthIn(min = 240.dp, max = 276.dp)
                 .testTag("custom_color_picker_dialog")
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                // Header
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .background(pickedColor)
-                                .border(2.dp, MaterialTheme.colorScheme.onBackground, CircleShape)
-                        )
-                        Text(
-                            text = stringResource(R.string.custom_picker_title, playerIndex + 1),
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                    }
-                    IconButton(onClick = onDismiss) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = stringResource(R.string.action_close)
-                        )
-                    }
-                }
-
-                // Main Landscape 2-Column Picker Body
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(18.dp)
-                ) {
-                    // Left Column: 2D Saturation/Value Field + Rainbow Hue Bar
-                    Column(
-                        modifier = Modifier.weight(1.1f),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        // 2D Saturation x Value Color Pad
-                        Canvas(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(180.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
-                                .pointerInput(Unit) {
-                                    detectTapGestures { offset ->
-                                        saturation = (offset.x / size.width).coerceIn(0f, 1f)
-                                        value = (1f - offset.y / size.height).coerceIn(0f, 1f)
-                                    }
-                                }
-                                .pointerInput(Unit) {
-                                    detectDragGestures { change, _ ->
-                                        change.consume()
-                                        saturation = (change.position.x / size.width).coerceIn(0f, 1f)
-                                        value = (1f - change.position.y / size.height).coerceIn(0f, 1f)
-                                    }
-                                }
-                                .testTag("custom_picker_sv_pad")
-                        ) {
-                            // Horizontal white -> pure hue
-                            drawRect(
-                                brush = Brush.horizontalGradient(
-                                    colors = listOf(Color.White, pureHueColor)
-                                )
-                            )
-                            // Vertical transparent -> black
-                            drawRect(
-                                brush = Brush.verticalGradient(
-                                    colors = listOf(Color.Transparent, Color.Black)
-                                )
-                            )
-                            val cx = saturation * size.width
-                            val cy = (1f - value) * size.height
-                            drawCircle(
-                                color = Color.White,
-                                radius = 11.dp.toPx(),
-                                center = Offset(cx, cy)
-                            )
-                            drawCircle(
-                                color = pickedColor,
-                                radius = 8.dp.toPx(),
-                                center = Offset(cx, cy)
-                            )
-                        }
-
-                        // Rainbow Hue Strip
-                        val hueColors = remember {
-                            listOf(
-                                Color(0xFFFF0000),
-                                Color(0xFFFFFF00),
-                                Color(0xFF00FF00),
-                                Color(0xFF00FFFF),
-                                Color(0xFF0000FF),
-                                Color(0xFFFF00FF),
-                                Color(0xFFFF0000)
-                            )
-                        }
-                        Canvas(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(36.dp)
-                                .clip(RoundedCornerShape(18.dp))
-                                .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
-                                .pointerInput(Unit) {
-                                    detectTapGestures { offset ->
-                                        hue = ((offset.x / size.width).coerceIn(0f, 1f)) * 360f
-                                    }
-                                }
-                                .pointerInput(Unit) {
-                                    detectDragGestures { change, _ ->
-                                        change.consume()
-                                        hue = ((change.position.x / size.width).coerceIn(0f, 1f)) * 360f
-                                    }
-                                }
-                                .testTag("custom_picker_hue_bar")
-                        ) {
-                            drawRect(brush = Brush.horizontalGradient(hueColors))
-                            val hx = (hue / 360f) * size.width
-                            drawCircle(
-                                color = Color.White,
-                                radius = 14.dp.toPx(),
-                                center = Offset(hx, size.height / 2f)
-                            )
-                            drawCircle(
-                                color = pureHueColor,
-                                radius = 10.dp.toPx(),
-                                center = Offset(hx, size.height / 2f)
-                            )
-                        }
-                    }
-
-                    // Right Column: Quick Swatches + Save to Preset 1-5 + Use Now
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text(
-                            text = "Quick Colors",
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        // 3 rows x 6 quick color circles
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            CustomPickerQuickSwatches.chunked(6).forEachIndexed { rowIdx, rowColors ->
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    rowColors.forEachIndexed { colIdx, swatch ->
-                                        Box(
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .height(34.dp)
-                                                .clip(CircleShape)
-                                                .background(swatch)
-                                                .border(
-                                                    width = 1.5.dp,
-                                                    color = Color.White,
-                                                    shape = CircleShape
-                                                )
-                                                .clickable {
-                                                    val hsv = FloatArray(3)
-                                                    AndroidColor.colorToHSV(swatch.toArgb(), hsv)
-                                                    hue = hsv[0]
-                                                    saturation = hsv[1]
-                                                    value = hsv[2]
-                                                }
-                                                .testTag("quick_swatch_${rowIdx * 6 + colIdx}")
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        // Save Picked Custom Color to Preset 1–5
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.surface,
-                            border = androidx.compose.foundation.BorderStroke(
-                                1.dp,
-                                MaterialTheme.colorScheme.outlineVariant
-                            )
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.custom_picker_set_preset),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    currentPresets.forEachIndexed { slotIdx, slotColor ->
-                                        Box(
-                                            modifier = Modifier
-                                                .size(46.dp)
-                                                .clip(CircleShape)
-                                                .background(slotColor)
-                                                .border(
-                                                    width = 2.dp,
-                                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                                                    shape = CircleShape
-                                                )
-                                                .clickable {
-                                                    onAssignToPreset(slotIdx, pickedColor)
-                                                    onDismiss()
-                                                }
-                                                .testTag("assign_preset_slot_${slotIdx + 1}"),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text(
-                                                text = "${slotIdx + 1}",
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = contrastLabelColor(slotColor)
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // Use Picked Color Now
-                        Button(
-                            onClick = {
-                                onUseColorNow(pickedColor)
-                                onDismiss()
-                            },
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp)
-                                .testTag("custom_picker_use_now_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Check,
-                                contentDescription = null,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = stringResource(R.string.custom_picker_use_now),
-                                style = MaterialTheme.typography.titleSmall
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        )
     }
 }
 
@@ -369,9 +97,9 @@ fun contrastLabelColor(background: Color): Color {
 }
 
 /**
- * Independent, per-field Custom Color Picker Window rendered INSIDE a single player's lane.
- * In 2–4 player split-screen mode, every player can open and use their own custom color window
- * simultaneously without blocking or interfering with any other player's board.
+ * Compact, independent per-player Custom Color Picker Popover rendered strictly INSIDE
+ * a single player's lane so neighboring players in 2P–4P split-screen are never blocked.
+ * Features a sleek mini 2D color pad, slim rainbow hue bar, 5 numbered preset slots, and Apply.
  */
 @Composable
 fun InlineCustomColorPickerOverlay(
@@ -383,16 +111,75 @@ fun InlineCustomColorPickerOverlay(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    BoxWithConstraints(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.22f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            )
+            .testTag("inline_custom_color_picker_lane_$playerIndex")
+    ) {
+        val isSingleOrWide = maxWidth >= 520.dp
+        val isMediumLane = maxWidth >= 340.dp
+        val isCompactLane = maxWidth < 340.dp
+
+        val cardWidth = when {
+            isSingleOrWide -> 258.dp
+            isMediumLane -> 232.dp
+            else -> (maxWidth - 16.dp).coerceIn(196.dp, 224.dp)
+        }
+
+        // Float neatly right beside the left color rail in wider lanes, centered in narrow 4P lanes
+        val alignment = if (isSingleOrWide) Alignment.CenterStart else Alignment.Center
+        val startPadding = if (isSingleOrWide) 84.dp else 8.dp
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(start = startPadding, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            contentAlignment = alignment
+        ) {
+            CompactColorPickerCard(
+                playerIndex = playerIndex,
+                initialColor = initialColor,
+                currentPresets = currentPresets,
+                isCompactLane = isCompactLane,
+                onUseColorNow = onUseColorNow,
+                onAssignToPreset = onAssignToPreset,
+                onDismiss = onDismiss,
+                modifier = Modifier.width(cardWidth)
+            )
+        }
+    }
+}
+
+@Composable
+private fun CompactColorPickerCard(
+    playerIndex: Int,
+    initialColor: Color,
+    currentPresets: List<Color>,
+    isCompactLane: Boolean,
+    onUseColorNow: (Color) -> Unit,
+    onAssignToPreset: (presetIndex: Int, Color) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val initialHsv = remember(playerIndex, initialColor) {
         FloatArray(3).also { AndroidColor.colorToHSV(initialColor.toArgb(), it) }
     }
     var hue by remember(playerIndex) { mutableFloatStateOf(initialHsv[0]) }
-    var saturation by remember(playerIndex) { mutableFloatStateOf(initialHsv[1].coerceAtLeast(0.15f)) }
-    var value by remember(playerIndex) { mutableFloatStateOf(initialHsv[2].coerceAtLeast(0.25f)) }
+    var saturation by remember(playerIndex) { mutableFloatStateOf(initialHsv[1].coerceAtLeast(0.12f)) }
+    var value by remember(playerIndex) { mutableFloatStateOf(initialHsv[2].coerceAtLeast(0.22f)) }
 
     val pickedColor = Color(AndroidColor.HSVToColor(floatArrayOf(hue, saturation, value)))
     val pureHueColor = Color(AndroidColor.HSVToColor(floatArrayOf(hue, 1f, 1f)))
     val laneAccent = PlayerLaneThemes[playerIndex % PlayerLaneThemes.size].accent
+    val hexText = remember(pickedColor) {
+        String.format("#%06X", 0xFFFFFF and pickedColor.toArgb())
+    }
 
     val hueColors = remember {
         listOf(
@@ -406,255 +193,234 @@ fun InlineCustomColorPickerOverlay(
         )
     }
 
-    BoxWithConstraints(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.42f))
-            .clickable(onClick = onDismiss)
-            .padding(8.dp)
-            .testTag("inline_custom_color_picker_lane_$playerIndex"),
-        contentAlignment = Alignment.Center
-    ) {
-        val isWideLane = maxWidth >= 480.dp
-        val cardPadding = if (isWideLane) 16.dp else 10.dp
-        val svHeight = if (isWideLane) 170.dp else 118.dp
-        val hueHeight = if (isWideLane) 32.dp else 26.dp
+    val padHeight: Dp = if (isCompactLane) 92.dp else 110.dp
+    val hueHeight: Dp = if (isCompactLane) 20.dp else 22.dp
+    val slotSize: Dp = if (isCompactLane) 28.dp else 32.dp
+    val cardPadding: Dp = if (isCompactLane) 10.dp else 12.dp
 
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.background,
-            shadowElevation = 8.dp,
-            border = androidx.compose.foundation.BorderStroke(2.5.dp, laneAccent),
-            modifier = Modifier
-                .fillMaxWidth(if (isWideLane) 0.86f else 1f)
-                .widthIn(max = 680.dp)
-                .clickable(enabled = false) {}
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 10.dp,
+        border = BorderStroke(1.5.dp, laneAccent.copy(alpha = 0.65f)),
+        modifier = modifier.clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null,
+            onClick = {}
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(cardPadding),
+            verticalArrangement = Arrangement.spacedBy(if (isCompactLane) 8.dp else 10.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(cardPadding),
-                verticalArrangement = Arrangement.spacedBy(if (isWideLane) 12.dp else 8.dp)
+            // Compact Header: Live Preview Swatch + Title/Hex + Close
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // Header
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(if (isWideLane) 30.dp else 24.dp)
-                                .clip(CircleShape)
-                                .background(pickedColor)
-                                .border(2.dp, MaterialTheme.colorScheme.onBackground, CircleShape)
+                    Box(
+                        modifier = Modifier
+                            .size(22.dp)
+                            .clip(CircleShape)
+                            .background(pickedColor)
+                            .border(1.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f), CircleShape)
+                    )
+                    Column {
+                        Text(
+                            text = if (isCompactLane) "P${playerIndex + 1} Color" else "Custom Color",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1
                         )
                         Text(
-                            text = if (isWideLane) {
-                                stringResource(R.string.custom_picker_title, playerIndex + 1)
-                            } else {
-                                "P${playerIndex + 1} Color"
-                            },
-                            style = if (isWideLane) MaterialTheme.typography.titleLarge
-                            else MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onBackground,
+                            text = hexText,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1
                         )
                     }
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = stringResource(R.string.action_close),
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
                 }
 
-                // 2D Saturation / Brightness Pad
-                Canvas(
+                Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(svHeight)
-                        .clip(RoundedCornerShape(12.dp))
-                        .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
-                        .pointerInput(playerIndex) {
-                            detectTapGestures { offset ->
-                                saturation = (offset.x / size.width).coerceIn(0f, 1f)
-                                value = (1f - offset.y / size.height).coerceIn(0f, 1f)
-                            }
-                        }
-                        .pointerInput(playerIndex) {
-                            detectDragGestures { change, _ ->
-                                change.consume()
-                                saturation = (change.position.x / size.width).coerceIn(0f, 1f)
-                                value = (1f - change.position.y / size.height).coerceIn(0f, 1f)
-                            }
-                        }
-                        .testTag("inline_picker_sv_pad_$playerIndex")
-                ) {
-                    drawRect(brush = Brush.horizontalGradient(listOf(Color.White, pureHueColor)))
-                    drawRect(brush = Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
-                    val cx = saturation * size.width
-                    val cy = (1f - value) * size.height
-                    drawCircle(color = Color.White, radius = 9.dp.toPx(), center = Offset(cx, cy))
-                    drawCircle(color = pickedColor, radius = 6.5.dp.toPx(), center = Offset(cx, cy))
-                }
-
-                // Rainbow Hue Strip
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(hueHeight)
-                        .clip(RoundedCornerShape(14.dp))
-                        .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-                        .pointerInput(playerIndex) {
-                            detectTapGestures { offset ->
-                                hue = ((offset.x / size.width).coerceIn(0f, 1f)) * 360f
-                            }
-                        }
-                        .pointerInput(playerIndex) {
-                            detectDragGestures { change, _ ->
-                                change.consume()
-                                hue = ((change.position.x / size.width).coerceIn(0f, 1f)) * 360f
-                            }
-                        }
-                        .testTag("inline_picker_hue_bar_$playerIndex")
-                ) {
-                    drawRect(brush = Brush.horizontalGradient(hueColors))
-                    val hx = (hue / 360f) * size.width
-                    drawCircle(
-                        color = Color.White,
-                        radius = (hueHeight * 0.44f).toPx(),
-                        center = Offset(hx, size.height / 2f)
-                    )
-                    drawCircle(
-                        color = pureHueColor,
-                        radius = (hueHeight * 0.30f).toPx(),
-                        center = Offset(hx, size.height / 2f)
-                    )
-                }
-
-                // Quick Swatches (3 rows x 6 circles)
-                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    CustomPickerQuickSwatches.chunked(6).forEachIndexed { rowIdx, rowColors ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            rowColors.forEachIndexed { colIdx, swatch ->
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(if (isWideLane) 32.dp else 24.dp)
-                                        .clip(CircleShape)
-                                        .background(swatch)
-                                        .border(1.5.dp, Color.White, CircleShape)
-                                        .clickable {
-                                            val hsv = FloatArray(3)
-                                            AndroidColor.colorToHSV(swatch.toArgb(), hsv)
-                                            hue = hsv[0]
-                                            saturation = hsv[1]
-                                            value = hsv[2]
-                                        }
-                                        .testTag("inline_swatch_${playerIndex}_${rowIdx * 6 + colIdx}")
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // Save to Preset 1–5
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = androidx.compose.foundation.BorderStroke(
-                        1.dp,
-                        MaterialTheme.colorScheme.outlineVariant
-                    )
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(if (isWideLane) 10.dp else 7.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = if (isWideLane) stringResource(R.string.custom_picker_set_preset)
-                            else "Save to Slot 1–5",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            currentPresets.forEachIndexed { slotIdx, slotColor ->
-                                Box(
-                                    modifier = Modifier
-                                        .size(if (isWideLane) 40.dp else 30.dp)
-                                        .clip(CircleShape)
-                                        .background(slotColor)
-                                        .border(
-                                            width = 2.dp,
-                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                                            shape = CircleShape
-                                        )
-                                        .clickable {
-                                            onAssignToPreset(slotIdx, pickedColor)
-                                            onDismiss()
-                                        }
-                                        .testTag("inline_assign_preset_${playerIndex}_${slotIdx + 1}"),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = "${slotIdx + 1}",
-                                        style = if (isWideLane) MaterialTheme.typography.titleSmall
-                                        else MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        color = contrastLabelColor(slotColor)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                // Use Picked Color Now
-                Button(
-                    onClick = {
-                        onUseColorNow(pickedColor)
-                        onDismiss()
-                    },
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(if (isWideLane) 44.dp else 38.dp)
-                        .testTag("inline_picker_use_now_$playerIndex")
+                        .size(26.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .clickable(onClick = onDismiss)
+                        .testTag("inline_picker_close_$playerIndex"),
+                    contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Check,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(5.dp))
-                    Text(
-                        text = if (isWideLane) stringResource(R.string.custom_picker_use_now) else "Use Color",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = stringResource(R.string.action_close),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(15.dp)
                     )
                 }
+            }
+
+            // Mini 2D Saturation x Value Color Pad
+            Canvas(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(padHeight)
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+                    .pointerInput(playerIndex) {
+                        detectTapGestures { offset ->
+                            saturation = (offset.x / size.width).coerceIn(0f, 1f)
+                            value = (1f - offset.y / size.height).coerceIn(0f, 1f)
+                        }
+                    }
+                    .pointerInput(playerIndex) {
+                        detectDragGestures { change, _ ->
+                            change.consume()
+                            saturation = (change.position.x / size.width).coerceIn(0f, 1f)
+                            value = (1f - change.position.y / size.height).coerceIn(0f, 1f)
+                        }
+                    }
+                    .testTag("inline_picker_sv_pad_$playerIndex")
+            ) {
+                drawRect(brush = Brush.horizontalGradient(listOf(Color.White, pureHueColor)))
+                drawRect(brush = Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
+                val cx = saturation * size.width
+                val cy = (1f - value) * size.height
+                drawCircle(
+                    color = Color.Black.copy(alpha = 0.35f),
+                    radius = 8.5.dp.toPx(),
+                    center = Offset(cx, cy),
+                    style = Stroke(width = 2.dp.toPx())
+                )
+                drawCircle(
+                    color = Color.White,
+                    radius = 7.5.dp.toPx(),
+                    center = Offset(cx, cy)
+                )
+                drawCircle(
+                    color = pickedColor,
+                    radius = 5.5.dp.toPx(),
+                    center = Offset(cx, cy)
+                )
+            }
+
+            // Slim Rainbow Hue Bar
+            Canvas(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(hueHeight)
+                    .clip(RoundedCornerShape(50))
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(50))
+                    .pointerInput(playerIndex) {
+                        detectTapGestures { offset ->
+                            hue = ((offset.x / size.width).coerceIn(0f, 1f)) * 360f
+                        }
+                    }
+                    .pointerInput(playerIndex) {
+                        detectDragGestures { change, _ ->
+                            change.consume()
+                            hue = ((change.position.x / size.width).coerceIn(0f, 1f)) * 360f
+                        }
+                    }
+                    .testTag("inline_picker_hue_bar_$playerIndex")
+            ) {
+                drawRect(brush = Brush.horizontalGradient(hueColors))
+                val hx = (hue / 360f) * size.width
+                drawCircle(
+                    color = Color.Black.copy(alpha = 0.25f),
+                    radius = (hueHeight * 0.46f).toPx(),
+                    center = Offset(hx, size.height / 2f)
+                )
+                drawCircle(
+                    color = Color.White,
+                    radius = (hueHeight * 0.42f).toPx(),
+                    center = Offset(hx, size.height / 2f)
+                )
+                drawCircle(
+                    color = pureHueColor,
+                    radius = (hueHeight * 0.27f).toPx(),
+                    center = Offset(hx, size.height / 2f)
+                )
+            }
+
+            // Compact Preset Slots 1–5
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    text = stringResource(R.string.custom_picker_slots_label),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    currentPresets.forEachIndexed { slotIdx, slotColor ->
+                        Box(
+                            modifier = Modifier
+                                .size(slotSize)
+                                .clip(CircleShape)
+                                .background(slotColor)
+                                .border(
+                                    width = 1.5.dp,
+                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                                    shape = CircleShape
+                                )
+                                .clickable {
+                                    onAssignToPreset(slotIdx, pickedColor)
+                                    onDismiss()
+                                }
+                                .testTag("inline_assign_preset_${playerIndex}_${slotIdx + 1}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "${slotIdx + 1}",
+                                fontSize = if (isCompactLane) 11.sp else 12.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = contrastLabelColor(slotColor)
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Sleek Apply Action Button
+            Button(
+                onClick = {
+                    onUseColorNow(pickedColor)
+                    onDismiss()
+                },
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = laneAccent,
+                    contentColor = Color.White
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(if (isCompactLane) 34.dp else 36.dp)
+                    .testTag("inline_picker_use_now_$playerIndex")
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(5.dp))
+                Text(
+                    text = stringResource(R.string.custom_picker_apply),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.ExtraBold
+                )
             }
         }
     }
 }
-

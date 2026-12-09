@@ -23,6 +23,9 @@ enum class BrushSize(val label: String, val strokePx: Float, val dotDp: Int) {
     }
 }
 
+const val MIN_BRUSH_STROKE_PX = 4f
+const val MAX_BRUSH_STROKE_PX = 64f
+
 data class FillTheColorPlayerState(
     val playerIndex: Int,
     val tool: DrawingTool = DrawingTool.FILL,
@@ -30,6 +33,7 @@ data class FillTheColorPlayerState(
     val selectedPresetIndex: Int? = 0,
     val activeColor: Color = DefaultFivePresets[0],
     val brushSize: BrushSize = BrushSize.MEDIUM,
+    val brushStrokePx: Float = BrushSize.MEDIUM.strokePx,
     val isBackgroundUnlocked: Boolean = false,
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,

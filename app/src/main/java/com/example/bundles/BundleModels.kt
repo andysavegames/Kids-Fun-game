@@ -1,5 +1,28 @@
 package com.example.bundles
 
+/**
+ * Difficulty tiers shown as a top category bar in both Install and Downloaded Packages views.
+ */
+enum class BundleDifficulty(
+    val key: String,
+    val label: String
+) {
+    ALL("all", "All"),
+    NORMAL("normal", "Normal"),
+    MEDIUM("medium", "Medium"),
+    HARD("hard", "Hard");
+
+    companion object {
+        val selectableTiers: List<BundleDifficulty> = listOf(ALL, NORMAL, MEDIUM, HARD)
+
+        fun fromKey(raw: String?): BundleDifficulty = when (raw?.trim()?.lowercase()) {
+            "medium" -> MEDIUM
+            "hard" -> HARD
+            else -> NORMAL
+        }
+    }
+}
+
 data class RemoteBundleInfo(
     val id: String,
     val title: String,
@@ -9,7 +32,8 @@ data class RemoteBundleInfo(
     val version: Int,
     val manifestUrl: String,
     val previewUrls: List<String>,
-    val offlinePreviewIds: List<String> = emptyList()
+    val offlinePreviewIds: List<String> = emptyList(),
+    val difficulty: BundleDifficulty = BundleDifficulty.NORMAL
 )
 
 data class RemoteBundleItem(

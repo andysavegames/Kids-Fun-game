@@ -28,12 +28,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.Eco
 import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -72,7 +77,9 @@ import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import com.example.R
 import com.example.bundles.BundleCatalogUiState
+import com.example.bundles.BundleDifficulty
 import com.example.bundles.BundleOneDrawingEngine
+import com.example.bundles.GitHubBundleManager
 import com.example.bundles.RemoteBundleInfo
 import com.example.data.ColoringTemplateEntity
 import kotlinx.coroutines.Dispatchers
@@ -97,6 +104,7 @@ fun PackagesTabContent(
 ) {
     // Default to Install sub-tab if no bundles are downloaded yet so teachers see available bundles right away!
     var subTab by remember { mutableIntStateOf(initialSubTab) }
+    var selectedDifficulty by remember { mutableStateOf(BundleDifficulty.ALL) }
     var selectedCategory by remember { mutableStateOf("All") }
     var confirmRemoveBundleId by remember { mutableStateOf<String?>(null) }
 
@@ -106,16 +114,61 @@ fun PackagesTabContent(
         }
     }
 
+    val difficultyForBundleId: (String) -> BundleDifficulty = remember(catalogState.bundles) {
+        { bundleId -> GitHubBundleManager.resolveDifficulty(bundleId, catalogState.bundles) }
+    }
+
     val installedByBundleId = remember(bundleTemplates) {
         bundleTemplates.groupBy { it.bundleId }
     }
-    val categories = remember(bundleTemplates) {
-        val cats = bundleTemplates.mapNotNull { it.category.takeIf(String::isNotBlank) }.distinct().sorted()
+
+    // Counts for Downloaded sub-tab difficulty pills (drawing counts)
+    val downloadedCountByDifficulty = remember(bundleTemplates, catalogState.bundles) {
+        mapOf(
+            BundleDifficulty.ALL to bundleTemplates.size,
+            BundleDifficulty.NORMAL to bundleTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.NORMAL },
+            BundleDifficulty.MEDIUM to bundleTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.MEDIUM },
+            BundleDifficulty.HARD to bundleTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.HARD }
+        )
+    }
+
+    // Counts for Install sub-tab difficulty pills (available bundle counts)
+    val catalogCountByDifficulty = remember(catalogState.bundles) {
+        mapOf(
+            BundleDifficulty.ALL to catalogState.bundles.size,
+            BundleDifficulty.NORMAL to catalogState.bundles.count { it.difficulty == BundleDifficulty.NORMAL },
+            BundleDifficulty.MEDIUM to catalogState.bundles.count { it.difficulty == BundleDifficulty.MEDIUM },
+            BundleDifficulty.HARD to catalogState.bundles.count { it.difficulty == BundleDifficulty.HARD }
+        )
+    }
+
+    val difficultyFilteredTemplates = remember(bundleTemplates, selectedDifficulty, catalogState.bundles) {
+        if (selectedDifficulty == BundleDifficulty.ALL) bundleTemplates
+        else bundleTemplates.filter { difficultyForBundleId(it.bundleId) == selectedDifficulty }
+    }
+
+    val categories = remember(difficultyFilteredTemplates) {
+        val cats = difficultyFilteredTemplates.mapNotNull { it.category.takeIf(String::isNotBlank) }.distinct().sorted()
         listOf("All") + cats
     }
-    val filteredDownloaded = remember(bundleTemplates, selectedCategory) {
-        if (selectedCategory == "All") bundleTemplates
-        else bundleTemplates.filter { it.category.equals(selectedCategory, ignoreCase = true) }
+
+    val effectiveSelectedCategory = if (selectedCategory in categories) selectedCategory else "All"
+
+    val filteredDownloaded = remember(difficultyFilteredTemplates, effectiveSelectedCategory) {
+        if (effectiveSelectedCategory == "All") difficultyFilteredTemplates
+        else difficultyFilteredTemplates.filter { it.category.equals(effectiveSelectedCategory, ignoreCase = true) }
+    }
+
+    val filteredInstalledBundles = remember(installedByBundleId, selectedDifficulty, catalogState.bundles) {
+        if (selectedDifficulty == BundleDifficulty.ALL) installedByBundleId.entries.toList()
+        else installedByBundleId.entries.filter { (bundleId, _) ->
+            difficultyForBundleId(bundleId) == selectedDifficulty
+        }
+    }
+
+    val filteredAvailableBundles = remember(catalogState.bundles, selectedDifficulty) {
+        if (selectedDifficulty == BundleDifficulty.ALL) catalogState.bundles
+        else catalogState.bundles.filter { it.difficulty == selectedDifficulty }
     }
 
     Column(
@@ -191,6 +244,16 @@ fun PackagesTabContent(
             }
         }
 
+        // Difficulty Category Top Bar (All | Normal | Medium | Hard) — shared across BOTH Downloaded and Install sections!
+        DifficultyCategoryTopBar(
+            selectedDifficulty = selectedDifficulty,
+            countsByDifficulty = if (subTab == 0) downloadedCountByDifficulty else catalogCountByDifficulty,
+            onSelectDifficulty = { tier ->
+                selectedDifficulty = tier
+                selectedCategory = "All"
+            }
+        )
+
         if (subTab == 0) {
             // SUB-TAB 1: DOWNLOADED DRAWINGS
             if (bundleTemplates.isEmpty()) {
@@ -249,8 +312,51 @@ fun PackagesTabContent(
                         }
                     }
                 }
+            } else if (difficultyFilteredTemplates.isEmpty()) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(22.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth(0.62f)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            DifficultyBadgePill(difficulty = selectedDifficulty)
+                            Text(
+                                text = "No ${selectedDifficulty.label} Bundles Installed Yet",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center
+                            )
+                            Text(
+                                text = "Browse the Install tab under ${selectedDifficulty.label} to download bundles for this level.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center
+                            )
+                            Button(
+                                onClick = { subTab = 1 },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .testTag("packages_browse_tier_install_button")
+                            ) {
+                                Icon(Icons.Rounded.CloudDownload, contentDescription = null)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Browse ${selectedDifficulty.label} Bundles")
+                            }
+                        }
+                    }
+                }
             } else {
-                // Category filter row
+                // Theme category filter row scoped to the selected difficulty tier
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -259,11 +365,11 @@ fun PackagesTabContent(
                 ) {
                     categories.forEach { cat ->
                         FilterChip(
-                            selected = selectedCategory == cat,
+                            selected = effectiveSelectedCategory == cat,
                             onClick = { selectedCategory = cat },
                             label = {
-                                val count = if (cat == "All") bundleTemplates.size
-                                else bundleTemplates.count { it.category.equals(cat, ignoreCase = true) }
+                                val count = if (cat == "All") difficultyFilteredTemplates.size
+                                else difficultyFilteredTemplates.count { it.category.equals(cat, ignoreCase = true) }
                                 Text("$cat ($count)")
                             },
                             colors = FilterChipDefaults.filterChipColors(
@@ -299,35 +405,45 @@ fun PackagesTabContent(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 contentPadding = PaddingValues(bottom = 16.dp)
             ) {
-                // Section 1: Installed Bundles (with Remove button)
-                if (installedByBundleId.isNotEmpty()) {
+                // Section 1: Installed Bundles (filtered by difficulty, with Remove button)
+                if (filteredInstalledBundles.isNotEmpty()) {
                     item(key = "installed_header") {
                         Text(
-                            text = "Installed Bundles (${installedByBundleId.size})",
+                            text = if (selectedDifficulty == BundleDifficulty.ALL) {
+                                "Installed Bundles (${filteredInstalledBundles.size})"
+                            } else {
+                                "Installed ${selectedDifficulty.label} Bundles (${filteredInstalledBundles.size})"
+                            },
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground
                         )
                     }
 
-                    items(installedByBundleId.entries.toList(), key = { "inst_${it.key}" }) { (bundleId, items) ->
+                    items(filteredInstalledBundles, key = { "inst_${it.key}" }) { (bundleId, items) ->
                         val remoteMatch = catalogState.bundles.firstOrNull { it.id == bundleId }
                         val bundleTitle = remoteMatch?.title
                             ?: bundleId.replace('-', ' ').replaceFirstChar { it.uppercase() }
                         val isRemoving = catalogState.removingBundleId == bundleId
+                        val bundleDiff = difficultyForBundleId(bundleId)
 
                         InstalledBundleCard(
                             bundleId = bundleId,
                             title = bundleTitle,
+                            difficulty = bundleDiff,
                             items = items,
                             isRemoving = isRemoving,
-                            onOpenDownloaded = { subTab = 0 },
+                            onOpenDownloaded = {
+                                selectedDifficulty = bundleDiff
+                                selectedCategory = "All"
+                                subTab = 0
+                            },
                             onRequestRemove = { confirmRemoveBundleId = bundleId }
                         )
                     }
                 }
 
-                // Section 2: Available GitHub Bundles
+                // Section 2: Available GitHub Bundles (filtered by difficulty)
                 item(key = "available_header") {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -335,7 +451,11 @@ fun PackagesTabContent(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Available Bundles (GitHub)",
+                            text = if (selectedDifficulty == BundleDifficulty.ALL) {
+                                "Available Bundles (${filteredAvailableBundles.size})"
+                            } else {
+                                "${selectedDifficulty.label} Level Bundles (${filteredAvailableBundles.size})"
+                            },
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground
@@ -356,21 +476,57 @@ fun PackagesTabContent(
                     }
                 }
 
-                items(catalogState.bundles, key = { "avail_${it.id}" }) { bundle ->
-                    val installedCount = installedByBundleId[bundle.id]?.size ?: 0
-                    val isInstalled = installedCount > 0
-                    val activeProgress = catalogState.activeDownload?.takeIf { it.bundleId == bundle.id }
-                    val anyDownloadRunning = catalogState.activeDownload != null
+                if (filteredAvailableBundles.isEmpty()) {
+                    item(key = "empty_tier_card") {
+                        Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.outlineVariant),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                DifficultyBadgePill(difficulty = selectedDifficulty)
+                                Text(
+                                    text = "${selectedDifficulty.label} Level Bundles Coming Soon!",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = "New ${selectedDifficulty.label.lowercase()}-level intricate coloring bundles will appear right here as soon as they are published.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        }
+                    }
+                } else {
+                    items(filteredAvailableBundles, key = { "avail_${it.id}" }) { bundle ->
+                        val installedCount = installedByBundleId[bundle.id]?.size ?: 0
+                        val isInstalled = installedCount > 0
+                        val activeProgress = catalogState.activeDownload?.takeIf { it.bundleId == bundle.id }
+                        val anyDownloadRunning = catalogState.activeDownload != null
 
-                    AvailableBundleCard(
-                        bundle = bundle,
-                        isInstalled = isInstalled,
-                        installedCount = installedCount,
-                        downloadProgress = activeProgress,
-                        anyDownloadRunning = anyDownloadRunning,
-                        onInstall = { onInstallBundle(bundle) },
-                        onViewDownloaded = { subTab = 0 }
-                    )
+                        AvailableBundleCard(
+                            bundle = bundle,
+                            isInstalled = isInstalled,
+                            installedCount = installedCount,
+                            downloadProgress = activeProgress,
+                            anyDownloadRunning = anyDownloadRunning,
+                            onInstall = { onInstallBundle(bundle) },
+                            onViewDownloaded = {
+                                selectedDifficulty = bundle.difficulty
+                                selectedCategory = "All"
+                                subTab = 0
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -449,9 +605,124 @@ private fun SubTabChip(
 }
 
 @Composable
+private fun DifficultyCategoryTopBar(
+    selectedDifficulty: BundleDifficulty,
+    countsByDifficulty: Map<BundleDifficulty, Int>,
+    onSelectDifficulty: (BundleDifficulty) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        BundleDifficulty.selectableTiers.forEach { tier ->
+            val isSelected = selectedDifficulty == tier
+            val accent = difficultyAccentColor(tier)
+            val icon = when (tier) {
+                BundleDifficulty.ALL -> Icons.Rounded.Apps
+                BundleDifficulty.NORMAL -> Icons.Rounded.Eco
+                BundleDifficulty.MEDIUM -> Icons.Rounded.LocalFireDepartment
+                BundleDifficulty.HARD -> Icons.Rounded.WorkspacePremium
+            }
+            val count = countsByDifficulty[tier] ?: 0
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = if (isSelected) accent else MaterialTheme.colorScheme.surface,
+                border = BorderStroke(
+                    width = if (isSelected) 0.dp else 1.2.dp,
+                    color = if (isSelected) Color.Transparent else accent.copy(alpha = 0.45f)
+                ),
+                shadowElevation = if (isSelected) 3.dp else 0.dp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .clickable { onSelectDifficulty(tier) }
+                    .minimumInteractiveComponentSize()
+                    .testTag("packages_difficulty_tab_${tier.key}")
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = if (isSelected) Color.White else accent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = tier.label,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = if (isSelected) Color.White.copy(alpha = 0.24f) else accent.copy(alpha = 0.14f)
+                    ) {
+                        Text(
+                            text = count.toString(),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isSelected) Color.White else accent,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun difficultyAccentColor(difficulty: BundleDifficulty): Color = when (difficulty) {
+    BundleDifficulty.ALL -> Color(0xFF2563EB)
+    BundleDifficulty.NORMAL -> Color(0xFF10B981)
+    BundleDifficulty.MEDIUM -> Color(0xFFF59E0B)
+    BundleDifficulty.HARD -> Color(0xFFE11D48)
+}
+
+@Composable
+private fun DifficultyBadgePill(difficulty: BundleDifficulty) {
+    val accent = difficultyAccentColor(difficulty)
+    val icon = when (difficulty) {
+        BundleDifficulty.NORMAL -> Icons.Rounded.Eco
+        BundleDifficulty.MEDIUM -> Icons.Rounded.LocalFireDepartment
+        BundleDifficulty.HARD -> Icons.Rounded.WorkspacePremium
+        BundleDifficulty.ALL -> Icons.Rounded.AutoAwesome
+    }
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = accent.copy(alpha = 0.14f),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.45f))
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = accent,
+                modifier = Modifier.size(13.dp)
+            )
+            Text(
+                text = difficulty.label,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = accent
+            )
+        }
+    }
+}
+
+@Composable
 private fun InstalledBundleCard(
     bundleId: String,
     title: String,
+    difficulty: BundleDifficulty,
     items: List<ColoringTemplateEntity>,
     isRemoving: Boolean,
     onOpenDownloaded: () -> Unit,
@@ -511,8 +782,12 @@ private fun InstalledBundleCard(
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
+                    DifficultyBadgePill(difficulty = difficulty)
                 }
                 Text(
                     text = "${items.size} drawings installed on device • Ready for all games",
@@ -613,8 +888,12 @@ private fun AvailableBundleCard(
                         Text(
                             text = bundle.title,
                             style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
                         )
+                        DifficultyBadgePill(difficulty = bundle.difficulty)
                         Surface(
                             shape = RoundedCornerShape(50),
                             color = MaterialTheme.colorScheme.primaryContainer

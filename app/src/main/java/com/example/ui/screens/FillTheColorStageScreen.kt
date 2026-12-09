@@ -70,6 +70,7 @@ fun FillTheColorStageScreen(
     onSaveAllClick: () -> Unit,
     onResetAllBoardsAndPresets: () -> Unit,
     onPlayerSelectTool: (Int, DrawingTool) -> Unit,
+    onPlayerBrushStrokeChange: (Int, Float) -> Unit,
     onPlayerSelectPreset: (Int, Int) -> Unit,
     onPlayerApplyCustomColor: (Int, Color) -> Unit,
     onPlayerAssignCustomColorToPreset: (Int, Int, Color) -> Unit,
@@ -236,6 +237,7 @@ fun FillTheColorStageScreen(
                 isLoadingTemplate = uiState.isLoadingTemplate,
                 isBoardLocked = uiState.isBoardLocked,
                 onSelectTool = { tool -> onPlayerSelectTool(playerIndex, tool) },
+                onBrushStrokeChange = { strokePx -> onPlayerBrushStrokeChange(playerIndex, strokePx) },
                 onSelectPreset = { slotIdx -> onPlayerSelectPreset(playerIndex, slotIdx) },
                 onApplyCustomColor = { picked -> onPlayerApplyCustomColor(playerIndex, picked) },
                 onAssignCustomColorToPreset = { slotIdx, picked ->
