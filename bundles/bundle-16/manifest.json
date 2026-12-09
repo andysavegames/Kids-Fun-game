@@ -1,610 +1,610 @@
 {
   "bundleId": "color-fill-bundle-16",
   "title": "Hard Bundle 16: Intricate Mandalas 2 \u2014 Master Collection",
-  "subtitle": "100 Intricate Hard-Level Mandalas \u2022 10 Sacred Geometry Themes",
-  "description": "100 dense, intricate Hard-level coloring mandalas \u2014 Cathedral Rose Windows, Four-Tier Sacred Lotuses, Celestial Astrolabes, Celtic Star Knots, Royal Paisley Mehndi, Moroccan Zellige Stars, Botanical Lace, Peacock Feathers, Wave Wheels & 24-Fold Kaleidoscopes!",
+  "subtitle": "100 Truly Unique Bespoke Hard-Level Mandalas \u2022 10 Sacred Art Themes",
+  "description": "100 genuinely unique, hand-crafted Hard-level mandala coloring pages \u2014 Cathedral Rose Windows, Sacred Lotuses & Yantras, Celestial Astrolabes, Celtic Knots & Shields, Moroccan Zellige & Royal Paisley, Botanical Wreaths, Peacock & Butterfly Symmetry, Ocean Wave Wheels, Architectural Domes & Kaleidoscope Crowns! Zero repeats.",
   "difficulty": "hard",
-  "version": 1,
+  "version": 3,
   "itemCount": 100,
   "items": [
     {
       "id": "b16_001",
-      "title": "Notre Dame Rose Window",
+      "title": "Notre Dame Grand Rose Window",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_001.png"
     },
     {
       "id": "b16_002",
-      "title": "Gothic Lancet Rosette",
+      "title": "Twin-Spire Gothic Altar Arch",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_002.png"
     },
     {
       "id": "b16_003",
-      "title": "Trefoil Stained Glass",
+      "title": "Quatrefoil Cloister Stained Glass",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_003.png"
     },
     {
       "id": "b16_004",
-      "title": "Cathedral Sun Wheel",
+      "title": "Octagonal Vault Boss Rosette",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_004.png"
     },
     {
       "id": "b16_005",
-      "title": "Master Tracery Window",
+      "title": "Venetian Ogee Palace Window",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_005.png"
     },
     {
       "id": "b16_006",
-      "title": "Twelve-Arch Sanctuary",
+      "title": "Chartres Labyrinth Path Wheel",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_006.png"
     },
     {
       "id": "b16_007",
-      "title": "Spires & Mullion Rose",
+      "title": "Triple-Lancet Sanctuary Triptych",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_007.png"
     },
     {
       "id": "b16_008",
-      "title": "Grand Choir Rose Window",
+      "title": "Hexagonal Lantern Dome Rose",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_008.png"
     },
     {
       "id": "b16_009",
-      "title": "Imperial Prism Window",
+      "title": "Diamond Clerestory Prism Window",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_009.png"
     },
     {
       "id": "b16_010",
-      "title": "24-Ray Cathedral Crown",
+      "title": "Crowned Basilica Wheel of Fortune",
       "category": "Cathedral Rose Windows",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_010.png"
     },
     {
       "id": "b16_011",
-      "title": "Four-Tier Sacred Lotus",
-      "category": "Sacred Lotus Medallions",
+      "title": "Sri Yantra Sacred Triangle Lotus",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_011.png"
     },
     {
       "id": "b16_012",
-      "title": "Sixteen-Petal Temple Lotus",
-      "category": "Sacred Lotus Medallions",
+      "title": "Tibetan Sand Palace Mandala",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_012.png"
     },
     {
       "id": "b16_013",
-      "title": "Golden Heart Lotus",
-      "category": "Sacred Lotus Medallions",
+      "title": "Twin Blooming Lotus Chalice",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_013.png"
     },
     {
       "id": "b16_014",
-      "title": "Dewdrop Lotus Crown",
-      "category": "Sacred Lotus Medallions",
+      "title": "Crescent-Cradled Moon Lotus",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_014.png"
     },
     {
       "id": "b16_015",
-      "title": "Monastery Blossom Wheel",
-      "category": "Sacred Lotus Medallions",
+      "title": "Pagoda-Tier Temple Lotus Tower",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_015.png"
     },
     {
       "id": "b16_016",
-      "title": "Imperial Lotus Bloom",
-      "category": "Sacred Lotus Medallions",
+      "title": "Diamond Lotus Banner Medallion",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_016.png"
     },
     {
       "id": "b16_017",
-      "title": "Layered Zen Lotus",
-      "category": "Sacred Lotus Medallions",
+      "title": "Sunburst Dharma Wheel Lotus",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_017.png"
     },
     {
       "id": "b16_018",
-      "title": "Twenty-Petal Lotus Star",
-      "category": "Sacred Lotus Medallions",
+      "title": "Water-Lily Pond Ripple Mandala",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_018.png"
     },
     {
       "id": "b16_019",
-      "title": "Sanctuary Jewel Lotus",
-      "category": "Sacred Lotus Medallions",
+      "title": "Hexagram Temple Altar Star",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_019.png"
     },
     {
       "id": "b16_020",
-      "title": "Grand Nirvana Lotus",
-      "category": "Sacred Lotus Medallions",
+      "title": "Ten-Petal Sanctuary Bell Crown",
+      "category": "Sacred Lotuses & Yantras",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_020.png"
     },
     {
       "id": "b16_021",
-      "title": "Zodiac Brass Astrolabe",
-      "category": "Celestial Astrolabes",
+      "title": "Brass Armillary Sphere Globe",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_021.png"
     },
     {
       "id": "b16_022",
-      "title": "Equinox Star Compass",
-      "category": "Celestial Astrolabes",
+      "title": "Twin-Hemisphere Star-Map Diptych",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_022.png"
     },
     {
       "id": "b16_023",
-      "title": "Solar Eclipse Dial",
-      "category": "Celestial Astrolabes",
+      "title": "Clockwork Zodiac Gear Astrolabe",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_023.png"
     },
     {
       "id": "b16_024",
-      "title": "Lunar Crescent Astrolabe",
-      "category": "Celestial Astrolabes",
+      "title": "Solar Eclipse Corona Burst",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_024.png"
     },
     {
       "id": "b16_025",
-      "title": "Navigator Sky Wheel",
-      "category": "Celestial Astrolabes",
+      "title": "Celestial Hourglass Time Mandala",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_025.png"
     },
     {
       "id": "b16_026",
-      "title": "Orbital Planetarium",
-      "category": "Celestial Astrolabes",
+      "title": "Navigator Sextant Compass Rose",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_026.png"
     },
     {
       "id": "b16_027",
-      "title": "Solstice Sunburst Dial",
-      "category": "Celestial Astrolabes",
+      "title": "Spiral Galaxy Pinwheel Vortex",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_027.png"
     },
     {
       "id": "b16_028",
-      "title": "Constellation Medallion",
-      "category": "Celestial Astrolabes",
+      "title": "Triple-Moon Phases Vertical Pillar",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_028.png"
     },
     {
       "id": "b16_029",
-      "title": "24-Hour Celestial Clock",
-      "category": "Celestial Astrolabes",
+      "title": "Garden Sundial Gnomon Plate",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_029.png"
     },
     {
       "id": "b16_030",
-      "title": "Astronomer Grand Wheel",
-      "category": "Celestial Astrolabes",
+      "title": "Constellation Octagon Sky-Dome",
+      "category": "Celestial Astrolabes & Clocks",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_030.png"
     },
     {
       "id": "b16_031",
-      "title": "Hexagonal Interlace Knot",
-      "category": "Celtic & Geometric Knots",
+      "title": "Triskelion Three-Spiral Vortex",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_031.png"
     },
     {
       "id": "b16_032",
-      "title": "Octagram Weaver Mandala",
-      "category": "Celtic & Geometric Knots",
+      "title": "Triquetra Sacred Trinity Knot",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_032.png"
     },
     {
       "id": "b16_033",
-      "title": "Nine-Fold Sacred Lattice",
-      "category": "Celtic & Geometric Knots",
+      "title": "Celtic High-Cross Ringed Wheel",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_033.png"
     },
     {
       "id": "b16_034",
-      "title": "Decagon Prism Web",
-      "category": "Celtic & Geometric Knots",
+      "title": "Viking Vegvisir Rune Compass",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_034.png"
     },
     {
       "id": "b16_035",
-      "title": "Dodecagon Grand Knot",
-      "category": "Celtic & Geometric Knots",
+      "title": "Four-Corner Carpet Page Knot",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_035.png"
     },
     {
       "id": "b16_036",
-      "title": "Celtic Shield Interlace",
-      "category": "Celtic & Geometric Knots",
+      "title": "Diamond Celtic Warrior Shield",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_036.png"
     },
     {
       "id": "b16_037",
-      "title": "Twelve-Point Star Lattice",
-      "category": "Celtic & Geometric Knots",
+      "title": "Hexagonal Honeycomb Interlace",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_037.png"
     },
     {
       "id": "b16_038",
-      "title": "Geometric Tapestry Wheel",
-      "category": "Celtic & Geometric Knots",
+      "title": "Claddagh Heart Knot Medallion",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_038.png"
     },
     {
       "id": "b16_039",
-      "title": "Double Octagon Knot",
-      "category": "Celtic & Geometric Knots",
+      "title": "Pentagonal Five-Fold Star Knot",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_039.png"
     },
     {
       "id": "b16_040",
-      "title": "Master Polygon Mandala",
-      "category": "Celtic & Geometric Knots",
+      "title": "Infinity Figure-Eight Knotwork",
+      "category": "Celtic Knots & Interlace Shields",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_040.png"
     },
     {
       "id": "b16_041",
-      "title": "Bridal Mehndi Wheel",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Rub el Hizb Eight-Point Zellige",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_041.png"
     },
     {
       "id": "b16_042",
-      "title": "Swirling Paisley Crown",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Alhambra Horseshoe Arch Portal",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_042.png"
     },
     {
       "id": "b16_043",
-      "title": "Twelve-Drop Filigree",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Twelve-Point Girih Tile Mosaic",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_043.png"
     },
     {
       "id": "b16_044",
-      "title": "Scalloped Lace Medallion",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Grand Royal Teardrop Paisley",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_044.png"
     },
     {
       "id": "b16_045",
-      "title": "Jaipur Courtyard Mehndi",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Kissing Twin-Paisley Heart",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_045.png"
     },
     {
       "id": "b16_046",
-      "title": "Royal Teardrop Mandala",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Persian Muqarnas Hexagon Dome",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_046.png"
     },
     {
       "id": "b16_047",
-      "title": "Fourteen-Petal Filigree",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Jaipur Jharokha Palace Window",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_047.png"
     },
     {
       "id": "b16_048",
-      "title": "Henna Blossom Halo",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Moroccan Brass Pierced Lantern",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_048.png"
     },
     {
       "id": "b16_049",
-      "title": "Palace Lace Paisley",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Diagonal Zellige Diamond Carpet",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_049.png"
     },
     {
       "id": "b16_050",
-      "title": "Grand Mehndi Rosette",
-      "category": "Royal Paisley & Mehndi",
+      "title": "Mughal Peacock-Arch Floral Crest",
+      "category": "Moroccan Zellige & Royal Paisley",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_050.png"
     },
     {
       "id": "b16_051",
-      "title": "Eight-Point Zellige Tile",
-      "category": "Moroccan Zellige Stars",
+      "title": "Crown of Laurel Victory Wreath",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_051.png"
     },
     {
       "id": "b16_052",
-      "title": "Twelve-Point Moorish Star",
-      "category": "Moroccan Zellige Stars",
+      "title": "Art Nouveau Iris Archway",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_052.png"
     },
     {
       "id": "b16_053",
-      "title": "Sixteen-Ray Atlas Mosaic",
-      "category": "Moroccan Zellige Stars",
+      "title": "Four-Seasons Tree of Life",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_053.png"
     },
     {
       "id": "b16_054",
-      "title": "Courtyard Octagram Tile",
-      "category": "Moroccan Zellige Stars",
+      "title": "Fern Frond Spiral Herbarium",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_054.png"
     },
     {
       "id": "b16_055",
-      "title": "Fez Palace Star Wheel",
-      "category": "Moroccan Zellige Stars",
+      "title": "Pomegranate Royal Tapestry",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_055.png"
     },
     {
       "id": "b16_056",
-      "title": "Marrakech Grand Zellige",
-      "category": "Moroccan Zellige Stars",
+      "title": "Pressed Sunflower Seed Burst",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_056.png"
     },
     {
       "id": "b16_057",
-      "title": "Ten-Fold Geometric Tile",
-      "category": "Moroccan Zellige Stars",
+      "title": "Acorn & Oak Leaf Crest",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_057.png"
     },
     {
       "id": "b16_058",
-      "title": "Alhambra Jewel Mosaic",
-      "category": "Moroccan Zellige Stars",
+      "title": "Wisteria Hanging Bower Arch",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_058.png"
     },
     {
       "id": "b16_059",
-      "title": "Royal Cedarwood Star",
-      "category": "Moroccan Zellige Stars",
+      "title": "Bonsai Cloud-Canopy Medallion",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_059.png"
     },
     {
       "id": "b16_060",
-      "title": "Master Zellige Frame",
-      "category": "Moroccan Zellige Stars",
+      "title": "Pressed Wildflower Herbarium Grid",
+      "category": "Botanical Lace & Nature Wreaths",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_060.png"
     },
     {
       "id": "b16_061",
-      "title": "Fern Frond Halo Mandala",
-      "category": "Botanical Lace Wreaths",
+      "title": "Imperial Peacock Tail Fan",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_061.png"
     },
     {
       "id": "b16_062",
-      "title": "Laurel Leaf Lace Wheel",
-      "category": "Botanical Lace Wreaths",
+      "title": "Swallowtail Monarch Mandala",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_062.png"
     },
     {
       "id": "b16_063",
-      "title": "Garden Berry Medallion",
-      "category": "Botanical Lace Wreaths",
+      "title": "Twin Kissing Dragonflies Halo",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_063.png"
     },
     {
       "id": "b16_064",
-      "title": "Sixteen-Leaf Herbarium",
-      "category": "Botanical Lace Wreaths",
+      "title": "Luna Moth Crescent Totem",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_064.png"
     },
     {
       "id": "b16_065",
-      "title": "Pressed Botanical Crown",
-      "category": "Botanical Lace Wreaths",
+      "title": "Scarab Winged Solar Medallion",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_065.png"
     },
     {
       "id": "b16_066",
-      "title": "Woodland Leaf Filigree",
-      "category": "Botanical Lace Wreaths",
+      "title": "Honeycomb Queen Bee Crest",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_066.png"
     },
     {
       "id": "b16_067",
-      "title": "Meadow Wreath Mandala",
-      "category": "Botanical Lace Wreaths",
+      "title": "Phoenix Tail Feather Plume",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_067.png"
     },
     {
       "id": "b16_068",
-      "title": "Vine & Blossom Wheel",
-      "category": "Botanical Lace Wreaths",
+      "title": "Hummingbird Nectar Mandala",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_068.png"
     },
     {
       "id": "b16_069",
-      "title": "Eighteen-Frond Rosette",
-      "category": "Botanical Lace Wreaths",
+      "title": "Four-Butterfly Kaleidoscope Cross",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_069.png"
     },
     {
       "id": "b16_070",
-      "title": "Grand Greenhouse Mandala",
-      "category": "Botanical Lace Wreaths",
+      "title": "Owl-Wing Nocturnal Crest",
+      "category": "Peacock Plumes & Butterfly Symmetry",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_070.png"
     },
     {
       "id": "b16_071",
-      "title": "Peacock Plume Wheel",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Golden Ratio Nautilus Shell",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_071.png"
     },
     {
       "id": "b16_072",
-      "title": "Eight-Wing Butterfly Ring",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Great Wave Seigaiha Medallion",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_072.png"
     },
     {
       "id": "b16_073",
-      "title": "Monarch Symmetry Crown",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Five-Arm Crown Starfish Reef",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_073.png"
     },
     {
       "id": "b16_074",
-      "title": "Twelve-Feather Halo",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Twin Seahorse Coral Crest",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_074.png"
     },
     {
       "id": "b16_075",
-      "title": "Royal Plume Medallion",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Spiral Conch & Seafoam Scroll",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_075.png"
     },
     {
       "id": "b16_076",
-      "title": "Ten-Wing Meadow Mandala",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Giant Scallop Pearl Fan",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_076.png"
     },
     {
       "id": "b16_077",
-      "title": "Emerald Eye-Feather Wheel",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Sand Dollar Five-Petal Star",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_077.png"
     },
     {
       "id": "b16_078",
-      "title": "Garden Wing Rosette",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Octopus Tentacle Spiral Wheel",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_078.png"
     },
     {
       "id": "b16_079",
-      "title": "Grand Peacock Kaleidoscope",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Jellyfish Bell Lace Pendant",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_079.png"
     },
     {
       "id": "b16_080",
-      "title": "Swallowtail Symmetry",
-      "category": "Butterfly & Feather Mandalas",
+      "title": "Anchor & Rope Mariner Wheel",
+      "category": "Ocean Shells & Wave Wheels",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_080.png"
     },
     {
       "id": "b16_081",
-      "title": "Nautilus Swirl Mandala",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Byzantine Hagia Sophia Dome",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_081.png"
     },
     {
       "id": "b16_082",
-      "title": "Sixteen-Wave Vortex",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Art Deco Chrysler Sunburst",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_082.png"
     },
     {
       "id": "b16_083",
-      "title": "Starfish Reef Medallion",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Aztec Sun-Stone Calendar",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_083.png"
     },
     {
       "id": "b16_084",
-      "title": "Coral Crest Tide Wheel",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Dutch Delft Porcelain Plate",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_084.png"
     },
     {
       "id": "b16_085",
-      "title": "Twenty-Wave Whirlpool",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Russian Matryoshka Lace Silhouette",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_085.png"
     },
     {
       "id": "b16_086",
-      "title": "Conch Spiral Rosette",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Japanese Kumiko Lattice Screen",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_086.png"
     },
     {
       "id": "b16_087",
-      "title": "Ocean Pearl Symmetry",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Mexican Talavera Sun Tile",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_087.png"
     },
     {
       "id": "b16_088",
-      "title": "Seafoam Lace Mandala",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Greek Meander Amphora Vase",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_088.png"
     },
     {
       "id": "b16_089",
-      "title": "Tidal Current Wheel",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Scandinavian Dala Folk Heart",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_089.png"
     },
     {
       "id": "b16_090",
-      "title": "24-Wave Tempest Crown",
-      "category": "Ocean Shell & Wave Wheels",
+      "title": "Egyptian Lotus Pylon Gate",
+      "category": "Architectural Domes & Folk Art",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_090.png"
     },
     {
       "id": "b16_091",
-      "title": "Diamond Prism Kaleidoscope",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Faceted Brilliant-Cut Diamond",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_091.png"
     },
     {
       "id": "b16_092",
-      "title": "Twenty-Facet Crystal Wheel",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Six-Point Glacial Snowflake",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_092.png"
     },
     {
       "id": "b16_093",
-      "title": "24-Fold Master Mandala",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Baroque Royal Crown Jewel",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_093.png"
     },
     {
       "id": "b16_094",
-      "title": "Faceted Ruby Medallion",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Stepped Isometric Cube Illusion",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_094.png"
     },
     {
       "id": "b16_095",
-      "title": "Prismatic Gear Wheel",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Origami Crane Geometric Crest",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_095.png"
     },
     {
       "id": "b16_096",
-      "title": "Royal Sapphire Crystal",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Art-Glass Tiffany Lamp Dome",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_096.png"
     },
     {
       "id": "b16_097",
-      "title": "Eighteen-Point Jewel Star",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Grand Carnival Venetian Mask",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_097.png"
     },
     {
       "id": "b16_098",
-      "title": "Mirror Glass Mandala",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Imperial Faberge Jeweled Egg",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_098.png"
     },
     {
       "id": "b16_099",
-      "title": "Grand Imperial Kaleidoscope",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Prismatic Hourglass Crystal Obelisk",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_099.png"
     },
     {
       "id": "b16_100",
-      "title": "Masterpiece Crown 100",
-      "category": "Kaleidoscope Grand Finals",
+      "title": "Masterpiece Sovereign Kaleidoscope 100",
+      "category": "Kaleidoscope Crystal Crowns",
       "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-16/images/b16_100.png"
     }
   ]

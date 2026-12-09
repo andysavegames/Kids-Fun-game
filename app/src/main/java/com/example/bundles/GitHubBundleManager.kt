@@ -48,12 +48,12 @@ object GitHubBundleManager {
         "color-fill-bundle-12" to listOf("b12_001", "b12_011", "b12_021", "b12_061"),
         "color-fill-bundle-13" to listOf("b13_001", "b13_011", "b13_032", "b13_091"),
         "color-fill-bundle-14" to listOf("b14_001", "b14_042", "b14_071", "b14_091"),
-        "color-fill-bundle-15" to listOf("b15_001", "b15_011", "b15_031", "b15_051"),
-        "color-fill-bundle-16" to listOf("b16_001", "b16_021", "b16_051", "b16_091"),
+        "color-fill-bundle-15" to listOf("b15_002", "b15_012", "b15_044", "b15_071"),
+        "color-fill-bundle-16" to listOf("b16_002", "b16_021", "b16_044", "b16_071"),
         "color-fill-bundle-17" to listOf("b17_001", "b17_011", "b17_031", "b17_041"),
-        "color-fill-bundle-18" to listOf("b18_001", "b18_011", "b18_031", "b18_051"),
+        "color-fill-bundle-18" to listOf("b18_001", "b18_011", "b18_041", "b18_099"),
         "color-fill-bundle-19" to listOf("b19_001", "b19_011", "b19_041", "b19_071"),
-        "color-fill-bundle-20" to listOf("b20_001", "b20_011", "b20_051", "b20_082")
+        "color-fill-bundle-20" to listOf("b20_001", "b20_011", "b20_051", "b20_081")
     )
 
     private val folderByBundleId = mapOf(
@@ -339,16 +339,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-15",
             title = "Medium Bundle 15: World Cultures & Global Traditions",
-            subtitle = "100 Detailed Medium Cultural Drawings • 10 Global Regions",
-            description = "100 medium-detail cultural heritage coloring pages — Diwali Diyas, Japanese Fans, African Masks, Matryoshka Dolls, Mayan Calendars, Moroccan Lanterns, Hawaiian Ukuleles, Global Instruments, World Feasts & Sky Lanterns!",
+            subtitle = "100 Truly Unique World Cultures & Traditions • 10 Global Regions",
+            description = "100 genuinely unique Medium-level global heritage coloring pages with zero repeats — South Asian Heritage, East Asian Traditions, African Crafts, European Folk Art, Americas & Indigenous Traditions, Middle Eastern Crafts, Pacific Islands, World Instruments, Global Tea & Feasts, and Celebrations Around the World!",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-15/manifest.json",
             previewUrls = listOf(
-                "$RAW_BUNDLES_BASE/bundle-15/images/b15_001.png",
-                "$RAW_BUNDLES_BASE/bundle-15/images/b15_011.png",
-                "$RAW_BUNDLES_BASE/bundle-15/images/b15_031.png",
-                "$RAW_BUNDLES_BASE/bundle-15/images/b15_051.png"
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_002.png",
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_012.png",
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_044.png",
+                "$RAW_BUNDLES_BASE/bundle-15/images/b15_071.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-15"].orEmpty(),
             difficulty = BundleDifficulty.MEDIUM
@@ -356,16 +356,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-16",
             title = "Hard Bundle 16: Intricate Mandalas 2 — Master Collection",
-            subtitle = "100 Intricate Hard-Level Mandalas • 10 Sacred Geometry Themes",
-            description = "100 dense, intricate Hard-level coloring mandalas — Cathedral Rose Windows, Four-Tier Sacred Lotuses, Celestial Astrolabes, Celtic Star Knots, Royal Paisley Mehndi, Moroccan Zellige Stars, Botanical Lace, Peacock Feathers, Wave Wheels & 24-Fold Kaleidoscopes!",
+            subtitle = "100 Truly Unique Bespoke Hard-Level Mandalas • 10 Sacred Art Themes",
+            description = "100 genuinely unique, hand-crafted Hard-level mandala coloring pages — Cathedral Rose Windows, Sacred Lotuses & Yantras, Celestial Astrolabes, Celtic Knots & Shields, Moroccan Zellige & Royal Paisley, Botanical Wreaths, Peacock & Butterfly Symmetry, Ocean Wave Wheels, Architectural Domes & Kaleidoscope Crowns! Zero repeats.",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-16/manifest.json",
             previewUrls = listOf(
-                "$RAW_BUNDLES_BASE/bundle-16/images/b16_001.png",
+                "$RAW_BUNDLES_BASE/bundle-16/images/b16_002.png",
                 "$RAW_BUNDLES_BASE/bundle-16/images/b16_021.png",
-                "$RAW_BUNDLES_BASE/bundle-16/images/b16_051.png",
-                "$RAW_BUNDLES_BASE/bundle-16/images/b16_091.png"
+                "$RAW_BUNDLES_BASE/bundle-16/images/b16_044.png",
+                "$RAW_BUNDLES_BASE/bundle-16/images/b16_071.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-16"].orEmpty(),
             difficulty = BundleDifficulty.HARD
@@ -390,16 +390,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-18",
             title = "Hard Bundle 18: Mythical Creatures & Legends",
-            subtitle = "100 Intricate Hard-Level Fantasy Drawings • 10 Mythic Realms",
-            description = "100 intricate Hard-level mythical creature coloring pages — Crowned Dragons, Rising Phoenixes, Heraldic Griffins, Winged Pegasus & Unicorns, Deep-Sea Krakens, Nine-Tail Kitsune, Armored Sea Serpents, Enchanted Owls, Thunderbirds & Astral Lions!",
+            subtitle = "100 Truly Unique Bespoke Mythical Drawings • 10 Mythic Realms",
+            description = "100 genuinely unique, hand-crafted Hard-level mythical creature coloring pages — Dragons & Drakes, Phoenixes & Solar Birds, Griffins & Winged Guardians, Pegasus & Unicorns, Ocean Legends, Asian Folklore Spirits, Forest & Ancient Guardians, Celestial Beasts & Mythic Realms! Zero repeats.",
             itemCount = 100,
-            version = 1,
+            version = 6,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-18/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-18/images/b18_001.png",
                 "$RAW_BUNDLES_BASE/bundle-18/images/b18_011.png",
-                "$RAW_BUNDLES_BASE/bundle-18/images/b18_031.png",
-                "$RAW_BUNDLES_BASE/bundle-18/images/b18_051.png"
+                "$RAW_BUNDLES_BASE/bundle-18/images/b18_041.png",
+                "$RAW_BUNDLES_BASE/bundle-18/images/b18_099.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-18"].orEmpty(),
             difficulty = BundleDifficulty.HARD
@@ -424,16 +424,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-20",
             title = "Hard Bundle 20: Detailed Vehicles & Trains — Engineering Edition",
-            subtitle = "100 Intricate Hard-Level Machines & Trains • 10 Engineering Themes",
-            description = "100 intricate Hard-level mechanical coloring pages — 4-6-2 Steam Locomotives, Shinkansen Bullet Trains, Stone Arch Viaducts, Freight Railyards, Heritage Trams, Aerial Fire Ladders, Crawler Cranes, 4-Funnel Ocean Liners, Space Shuttles & Suspension Bridges!",
+            subtitle = "100 Truly Unique Bespoke Engineering Machines & Trains • 10 Themes",
+            description = "100 genuinely unique, hand-crafted Hard-level mechanical coloring pages — Steam & High-Speed Trains, Heavy Freight, Heritage Trams, Emergency Rescue, Mega Construction, Ocean Liners, Heavy Aviation, Space Launchers & Iconic Bridges! Zero repeats.",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-20/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-20/images/b20_001.png",
                 "$RAW_BUNDLES_BASE/bundle-20/images/b20_011.png",
                 "$RAW_BUNDLES_BASE/bundle-20/images/b20_051.png",
-                "$RAW_BUNDLES_BASE/bundle-20/images/b20_082.png"
+                "$RAW_BUNDLES_BASE/bundle-20/images/b20_081.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-20"].orEmpty(),
             difficulty = BundleDifficulty.HARD

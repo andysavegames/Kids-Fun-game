@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Height
 import androidx.compose.material.icons.rounded.ImageSearch
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LightMode
@@ -56,6 +57,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -80,10 +82,14 @@ import com.example.BuildConfig
 import com.example.R
 import com.example.settings.AppThemeMode
 import com.example.settings.CelebrationSoundStyle
+import com.example.settings.DEFAULT_TOOLBAR_SCALE
+import com.example.settings.MAX_TOOLBAR_SCALE
+import com.example.settings.MIN_TOOLBAR_SCALE
 import com.example.settings.SoundSettings
 import com.example.update.GitHubUpdateManager
 import com.example.update.UpdateUiState
 import java.util.Locale
+import kotlin.math.roundToInt
 
 private enum class SettingsGroup {
     APPEARANCE,
@@ -114,6 +120,8 @@ fun SettingsScreen(
     onSetAutoStartMultiplayerTimer: (Boolean) -> Unit,
     onSetDefaultTimerMinutes: (Int) -> Unit,
     onSetTwoFingerPanZoomEnabled: (Boolean) -> Unit,
+    onSetToolbarScale: (Float) -> Unit,
+    onSetToolbarDragResizeEnabled: (Boolean) -> Unit,
     onCheckForUpdate: () -> Unit,
     onDownloadUpdate: () -> Unit,
     onNavigateBack: () -> Unit
@@ -330,8 +338,12 @@ fun SettingsScreen(
                 AppearanceGroupContent(
                     selectedMode = soundSettings.themeMode,
                     twoFingerPanZoomEnabled = soundSettings.twoFingerPanZoomEnabled,
+                    toolbarScale = soundSettings.toolbarScale,
+                    toolbarDragResizeEnabled = soundSettings.toolbarDragResizeEnabled,
                     onSelectMode = onSetThemeMode,
                     onSetTwoFingerPanZoomEnabled = onSetTwoFingerPanZoomEnabled,
+                    onSetToolbarScale = onSetToolbarScale,
+                    onSetToolbarDragResizeEnabled = onSetToolbarDragResizeEnabled,
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
@@ -484,120 +496,267 @@ private fun SettingsGroupCard(
 private fun AppearanceGroupContent(
     selectedMode: AppThemeMode,
     twoFingerPanZoomEnabled: Boolean,
+    toolbarScale: Float,
+    toolbarDragResizeEnabled: Boolean,
     onSelectMode: (AppThemeMode) -> Unit,
     onSetTwoFingerPanZoomEnabled: (Boolean) -> Unit,
+    onSetToolbarScale: (Float) -> Unit,
+    onSetToolbarDragResizeEnabled: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val scalePercent = (toolbarScale * 100f).roundToInt()
     Column(
-        modifier = modifier,
+        modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
+                .height(232.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             AppThemeMode.entries.forEach { mode ->
-            val isSelected = mode == selectedMode
-            val icon = when (mode) {
-                AppThemeMode.LIGHT -> Icons.Rounded.LightMode
-                AppThemeMode.DARK -> Icons.Rounded.DarkMode
-                AppThemeMode.SYSTEM -> Icons.Rounded.SettingsBrightness
-            }
-            val previewBg = when (mode) {
-                AppThemeMode.LIGHT -> Color(0xFFFFFBF5)
-                AppThemeMode.DARK -> Color(0xFF0F172A)
-                AppThemeMode.SYSTEM -> Color(0xFF334155)
-            }
-            val previewFg = when (mode) {
-                AppThemeMode.LIGHT -> Color(0xFF1E293B)
-                AppThemeMode.DARK -> Color(0xFFF1F5F9)
-                AppThemeMode.SYSTEM -> Color(0xFFE2E8F0)
-            }
+                val isSelected = mode == selectedMode
+                val icon = when (mode) {
+                    AppThemeMode.LIGHT -> Icons.Rounded.LightMode
+                    AppThemeMode.DARK -> Icons.Rounded.DarkMode
+                    AppThemeMode.SYSTEM -> Icons.Rounded.SettingsBrightness
+                }
+                val previewBg = when (mode) {
+                    AppThemeMode.LIGHT -> Color(0xFFFFFBF5)
+                    AppThemeMode.DARK -> Color(0xFF0F172A)
+                    AppThemeMode.SYSTEM -> Color(0xFF334155)
+                }
+                val previewFg = when (mode) {
+                    AppThemeMode.LIGHT -> Color(0xFF1E293B)
+                    AppThemeMode.DARK -> Color(0xFFF1F5F9)
+                    AppThemeMode.SYSTEM -> Color(0xFFE2E8F0)
+                }
 
-            Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = if (isSelected) 6.dp else 2.dp,
-                border = BorderStroke(
-                    width = if (isSelected) 3.dp else 1.5.dp,
-                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-                ),
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(24.dp))
-                    .clickable { onSelectMode(mode) }
-                    .testTag("settings_theme_${mode.name.lowercase()}")
-            ) {
-                Column(
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    shadowElevation = if (isSelected) 6.dp else 2.dp,
+                    border = BorderStroke(
+                        width = if (isSelected) 3.dp else 1.5.dp,
+                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                    ),
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(22.dp),
-                    verticalArrangement = Arrangement.SpaceBetween,
-                    horizontalAlignment = Alignment.CenterHorizontally
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(24.dp))
+                        .clickable { onSelectMode(mode) }
+                        .testTag("settings_theme_${mode.name.lowercase()}")
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(110.dp)
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(previewBg),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            tint = previewFg,
-                            modifier = Modifier.size(48.dp)
-                        )
-                    }
-
                     Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.SpaceBetween,
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(
-                            text = mode.displayName,
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = mode.description,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(72.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(previewBg),
+                            contentAlignment = Alignment.Center
                         ) {
-                            if (isSelected) {
-                                Icon(
-                                    imageVector = Icons.Rounded.CheckCircle,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(18.dp)
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                tint = previewFg,
+                                modifier = Modifier.size(38.dp)
+                            )
+                        }
+
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = mode.displayName,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = mode.description,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                if (isSelected) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CheckCircle,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                                Text(
+                                    text = if (isSelected) "Active Theme" else "Select Theme",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            Text(
-                                text = if (isSelected) "Active Theme" else "Select Theme",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
                         }
                     }
                 }
             }
         }
+
+        // Player Toolbar Size & Scale Card (Slider + Presets + Drag-to-Resize Toggle)
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            shadowElevation = 2.dp,
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(MaterialTheme.colorScheme.primaryContainer),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Height,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = stringResource(R.string.settings_toolbar_scale_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = stringResource(R.string.settings_toolbar_scale_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.primaryContainer
+                        ) {
+                            Text(
+                                text = "$scalePercent%",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier
+                                    .padding(horizontal = 14.dp, vertical = 6.dp)
+                                    .testTag("settings_toolbar_scale_value")
+                            )
+                        }
+                        FilledTonalButton(
+                            onClick = { onSetToolbarScale(DEFAULT_TOOLBAR_SCALE) },
+                            enabled = kotlin.math.abs(toolbarScale - DEFAULT_TOOLBAR_SCALE) > 0.01f,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .testTag("settings_toolbar_scale_reset")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Refresh,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(text = stringResource(R.string.settings_toolbar_reset))
+                        }
+                    }
+                }
+
+                Slider(
+                    value = toolbarScale,
+                    onValueChange = { onSetToolbarScale(it) },
+                    valueRange = MIN_TOOLBAR_SCALE..MAX_TOOLBAR_SCALE,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_toolbar_scale_slider")
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val presets = listOf(
+                        Triple(stringResource(R.string.settings_toolbar_preset_compact), 0.85f, "compact"),
+                        Triple(stringResource(R.string.settings_toolbar_preset_default), 1.00f, "default"),
+                        Triple(stringResource(R.string.settings_toolbar_preset_large), 1.25f, "large")
+                    )
+                    presets.forEach { (label, presetValue, tagKey) ->
+                        val isPresetSelected = kotlin.math.abs(toolbarScale - presetValue) < 0.03f
+                        FilledTonalButton(
+                            onClick = { onSetToolbarScale(presetValue) },
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = if (isPresetSelected) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = if (isPresetSelected) MaterialTheme.colorScheme.onPrimary
+                                else MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .minimumInteractiveComponentSize()
+                                .testTag("settings_toolbar_preset_$tagKey")
+                        ) {
+                            Text(
+                                text = "$label (${(presetValue * 100f).roundToInt()}%)",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+
+                SettingsSwitchRow(
+                    icon = Icons.Rounded.Height,
+                    title = stringResource(R.string.settings_toolbar_drag_title),
+                    description = stringResource(R.string.settings_toolbar_drag_desc),
+                    checked = toolbarDragResizeEnabled,
+                    onCheckedChange = onSetToolbarDragResizeEnabled,
+                    testTag = "settings_switch_toolbar_drag_resize"
+                )
+            }
         }
 
         Surface(

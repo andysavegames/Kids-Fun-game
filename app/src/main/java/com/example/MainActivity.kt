@@ -52,9 +52,11 @@ import com.example.ui.components.ClassroomTimerDialog
 import com.example.ui.components.ConfettiShowcaseOverlay
 import com.example.ui.components.ImportNameDialog
 import com.example.ui.components.LocalCanvasGestureControls
+import com.example.ui.components.LocalToolbarScaleControls
 import com.example.ui.components.ProcessingImportOverlay
 import com.example.ui.components.StartupUpdateDialog
 import com.example.ui.components.StudentNameEditDialog
+import com.example.ui.components.ToolbarScaleControls
 import com.example.ui.screens.DrawingSelectScreen
 import com.example.ui.screens.FillTheColorStageScreen
 import com.example.ui.screens.GalleryScreen
@@ -158,9 +160,22 @@ private fun DrawableAppRoot(
         )
     }
 
+    val toolbarScaleControls = remember(
+        soundSettings.toolbarScale,
+        soundSettings.toolbarDragResizeEnabled
+    ) {
+        ToolbarScaleControls(
+            scale = soundSettings.toolbarScale,
+            dragResizeEnabled = soundSettings.toolbarDragResizeEnabled,
+            onScaleChange = viewModel::setToolbarScale,
+            onToggleDragResize = viewModel::toggleToolbarDragResize
+        )
+    }
+
     CompositionLocalProvider(
         LocalClassroomTimerControls provides timerControls,
-        LocalCanvasGestureControls provides canvasGestureControls
+        LocalCanvasGestureControls provides canvasGestureControls,
+        LocalToolbarScaleControls provides toolbarScaleControls
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize()
@@ -172,6 +187,8 @@ private fun DrawableAppRoot(
                         selectedMultiplayerCount = uiState.lastMultiplayerCount,
                         savedArtworkCount = savedArtworks.size,
                         installedBundleDrawingCount = bundleTemplates.size,
+                        toolbarDragResizeEnabled = soundSettings.toolbarDragResizeEnabled,
+                        onToggleToolbarDragResize = viewModel::toggleToolbarDragResize,
                         onStartSinglePlayer = viewModel::selectSinglePlayerMode,
                         onOpenMultiplayerCountSelect = viewModel::openMultiplayerCountSelect,
                         onOpenPackages = viewModel::navigateToPackages,
@@ -622,6 +639,8 @@ private fun DrawableAppRoot(
                         onSetAutoStartMultiplayerTimer = viewModel::setAutoStartMultiplayerTimer,
                         onSetDefaultTimerMinutes = viewModel::setDefaultTimerMinutes,
                         onSetTwoFingerPanZoomEnabled = viewModel::setTwoFingerPanZoomEnabled,
+                        onSetToolbarScale = viewModel::setToolbarScale,
+                        onSetToolbarDragResizeEnabled = viewModel::setToolbarDragResizeEnabled,
                         onCheckForUpdate = { viewModel.checkForGitHubUpdate() },
                         onDownloadUpdate = viewModel::downloadGitHubUpdate,
                         onNavigateBack = viewModel::navigateToModeSelect

@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.multiplayer.MultiplayerSplitStage
 import com.example.ui.components.WinnerCelebrationOverlay
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import com.example.ui.components.contrastLabelColor
 import com.example.ui.theme.LocalIsDarkStudio
@@ -681,6 +682,10 @@ private fun PixelArtLane(
         }
 
         // Compact Palette + Tools Bar
+        ResizableBottomToolbarContainer(
+            tag = "pixel_toolbar_resize_$playerIndex",
+            compact = !isSinglePlayer
+        ) {
         Surface(
             shape = RoundedCornerShape(14.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -781,6 +786,7 @@ private fun PixelArtLane(
                     }
                 }
             }
+        }
         }
     }
 }

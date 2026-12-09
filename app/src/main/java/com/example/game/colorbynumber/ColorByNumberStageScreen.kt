@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import com.example.bundles.BundleCrossGameAdapter
 import com.example.bundles.BundleDrawingPickerDialog
 import com.example.bundles.BundleSegmentedPuzzle
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import com.example.data.ColoringTemplateEntity
 import com.example.game.shared.VectorArtPuzzleCatalog
@@ -536,54 +537,59 @@ private fun ColorByNumberLane(
         }
 
         // 5 Numbered Color Preset Dock (1..5) + Clear
-        Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            modifier = Modifier.fillMaxWidth()
+        ResizableBottomToolbarContainer(
+            tag = "cbn_toolbar_resize_$playerIndex",
+            compact = !isSinglePlayer
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceEvenly
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                DefaultFivePresets.forEachIndexed { idx, color ->
-                    val isSelected = state.selectedPresetIndex == idx
-                    Box(
-                        modifier = Modifier
-                            .size(if (isSinglePlayer) 48.dp else 38.dp)
-                            .clip(CircleShape)
-                            .background(color)
-                            .border(
-                                width = if (isSelected) 3.dp else 1.5.dp,
-                                color = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.White,
-                                shape = CircleShape
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    DefaultFivePresets.forEachIndexed { idx, color ->
+                        val isSelected = state.selectedPresetIndex == idx
+                        Box(
+                            modifier = Modifier
+                                .size(if (isSinglePlayer) 48.dp else 38.dp)
+                                .clip(CircleShape)
+                                .background(color)
+                                .border(
+                                    width = if (isSelected) 3.dp else 1.5.dp,
+                                    color = if (isSelected) MaterialTheme.colorScheme.onSurface else Color.White,
+                                    shape = CircleShape
+                                )
+                                .clickable(enabled = !isBoardLocked) { onSelectPreset(idx) }
+                                .testTag("cbn_preset_${playerIndex}_${idx + 1}"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "${idx + 1}",
+                                style = if (isSinglePlayer) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = contrastLabelColor(color)
                             )
-                            .clickable(enabled = !isBoardLocked) { onSelectPreset(idx) }
-                            .testTag("cbn_preset_${playerIndex}_${idx + 1}"),
-                        contentAlignment = Alignment.Center
+                        }
+                    }
+
+                    IconButton(
+                        onClick = onClearLane,
+                        enabled = !isBoardLocked && state.filledRegions.isNotEmpty(),
+                        modifier = Modifier.size(38.dp)
                     ) {
-                        Text(
-                            text = "${idx + 1}",
-                            style = if (isSinglePlayer) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = contrastLabelColor(color)
+                        Icon(
+                            imageVector = Icons.Rounded.DeleteOutline,
+                            contentDescription = "Clear Lane",
+                            tint = MaterialTheme.colorScheme.error
                         )
                     }
-                }
-
-                IconButton(
-                    onClick = onClearLane,
-                    enabled = !isBoardLocked && state.filledRegions.isNotEmpty(),
-                    modifier = Modifier.size(38.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = "Clear Lane",
-                        tint = MaterialTheme.colorScheme.error
-                    )
                 }
             }
         }

@@ -7,6 +7,7 @@ import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import android.graphics.Typeface
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -560,6 +561,10 @@ private fun ConnectDotsLane(
         }
 
         // Bottom Coloring Toolbar (active once shape is revealed, or quick Clear during Phase 1)
+        ResizableBottomToolbarContainer(
+            tag = "dots_toolbar_resize_$playerIndex",
+            compact = !isSinglePlayer
+        ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -646,6 +651,7 @@ private fun ConnectDotsLane(
                     }
                 }
             }
+        }
         }
     }
 }

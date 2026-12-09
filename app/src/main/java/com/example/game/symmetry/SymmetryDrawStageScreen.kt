@@ -7,6 +7,7 @@ import android.graphics.DashPathEffect
 import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -408,6 +409,10 @@ private fun SymmetryLane(
         }
 
         // Studio Dock: 5 Presets + Custom Picker + Rainbow + Eraser + Undo + Clear + Done
+        ResizableBottomToolbarContainer(
+            tag = "symmetry_toolbar_resize_$playerIndex",
+            compact = !isSinglePlayer
+        ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -545,6 +550,7 @@ private fun SymmetryLane(
                     }
                 }
             }
+        }
         }
         }
 

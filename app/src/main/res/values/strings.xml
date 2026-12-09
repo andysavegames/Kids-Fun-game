@@ -169,4 +169,19 @@
     <string name="game_jigsaw_puzzle_desc">Swap colorful picture tiles to snap together 3×3 and 4×4 illustrated classroom scenes!</string>
     <string name="game_word_scramble_title">Word Scramble</string>
     <string name="game_word_scramble_desc">Tap jumbled letter tiles in order to unscramble Grade 1–5 vocabulary words before time runs out!</string>
+    <string name="settings_toolbar_scale_title">Player Toolbar Size &amp; Scale</string>
+    <string name="settings_toolbar_scale_desc">Adjust the height and button scale of player drawing and color toolbars inside games.</string>
+    <string name="settings_toolbar_drag_title">In-Game Drag-to-Resize Handle</string>
+    <string name="settings_toolbar_drag_desc">Show a draggable handle on player toolbars inside games so you can drag vertically to resize toolbar height and size live.</string>
+    <string name="settings_toolbar_preset_compact">Compact</string>
+    <string name="settings_toolbar_preset_default">Default</string>
+    <string name="settings_toolbar_preset_large">Large</string>
+    <string name="settings_toolbar_reset">Reset</string>
+    <string name="home_resize_toolbar_on">Resize Toolbar: ON</string>
+    <string name="home_resize_toolbar_off">Resize Toolbar</string>
+    <string name="toolbar_drag_handle_hint">Drag up or down to resize toolbar</string>
+    <string name="canvas_pan_mode">Pan</string>
+    <string name="canvas_zoom_in">Zoom In</string>
+    <string name="canvas_zoom_out">Zoom Out</string>
+    <string name="canvas_zoom_reset">Reset Zoom</string>
 </resources>

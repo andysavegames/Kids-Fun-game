@@ -8,6 +8,7 @@ import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import android.graphics.Rect
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -691,6 +692,10 @@ private fun TraceLane(
         }
 
         // Tracing Dock
+        ResizableBottomToolbarContainer(
+            tag = "trace_toolbar_resize_$playerIndex",
+            compact = !isSinglePlayer
+        ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -758,6 +763,7 @@ private fun TraceLane(
                     Icon(imageVector = Icons.Rounded.CheckCircle, contentDescription = "Done", tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(19.dp))
                 }
             }
+        }
         }
     }
 }

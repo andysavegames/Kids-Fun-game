@@ -7,6 +7,7 @@ import android.graphics.Paint as AndroidPaint
 import android.graphics.Path as AndroidPath
 import android.graphics.RectF
 import androidx.activity.compose.BackHandler
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -433,6 +434,10 @@ private fun StickerCollageLane(
         }
 
         // Studio Dock (Stamps Row OR Colors Row + Mode Switch / Undo / Clear / Done)
+        ResizableBottomToolbarContainer(
+            tag = "sticker_toolbar_resize_$playerIndex",
+            compact = !isSinglePlayer
+        ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -589,6 +594,7 @@ private fun StickerCollageLane(
                     }
                 }
             }
+        }
         }
     }
 }

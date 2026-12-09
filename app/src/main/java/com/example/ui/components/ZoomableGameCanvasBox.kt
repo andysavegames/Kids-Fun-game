@@ -6,7 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.OpenWith
-import androidx.compose.material.icons.rounded.Pinch
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +47,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import kotlin.math.roundToInt
 
 private const val GAME_MIN_ZOOM = 1.0f
 private const val GAME_MAX_ZOOM = 4.0f
@@ -62,10 +62,11 @@ val LocalCanvasGestureControls = compositionLocalOf { CanvasGestureControls() }
 
 /**
  * Reusable zoomable & pannable container for Drawable's classroom art games.
- * - Supports toggleable two-finger pan + pinch-to-zoom together strictly isolated to this lane.
- * - Single-finger taps and strokes pass untouched to the child game canvas.
- * - Also includes compact `-` / `1x` / `+` / `2F On|Off` (and 1-finger Move fallback when 2F is off)
- *   controls anchored at the bottom-left for effortless smart-board reach.
+ * - Strictly per-player isolated pan & zoom state: toggling Pan in one player's lane NEVER
+ *   affects any other player in multiplayer split-screen mode.
+ * - Supports two-finger pan + pinch-to-zoom together strictly inside this lane when enabled in Settings.
+ * - Anchors a vertical zoom pill at the bottom-left ordered top-to-bottom:
+ *   Pan -> + -> Zoom % (tap to reset) -> -.
  */
 @Composable
 fun ZoomableGameCanvasBox(
@@ -79,6 +80,7 @@ fun ZoomableGameCanvasBox(
     val gestureControls = LocalCanvasGestureControls.current
     var zoomScale by remember(resetKey) { mutableFloatStateOf(GAME_MIN_ZOOM) }
     var panOffset by remember(resetKey) { mutableStateOf(Offset.Zero) }
+    // Strictly local to this player lane so toggling Pan never affects other players
     var isPanMode by remember(resetKey) { mutableStateOf(false) }
     var boxSize by remember { mutableStateOf(IntSize.Zero) }
 
@@ -91,13 +93,6 @@ fun ZoomableGameCanvasBox(
     LaunchedEffect(zoomScale) {
         if (zoomScale <= GAME_MIN_ZOOM + 0.01f) {
             panOffset = Offset.Zero
-            isPanMode = false
-        }
-    }
-
-    LaunchedEffect(gestureControls.twoFingerPanZoomEnabled) {
-        if (gestureControls.twoFingerPanZoomEnabled) {
-            isPanMode = false
         }
     }
 
@@ -189,8 +184,8 @@ fun ZoomableGameCanvasBox(
             content = content
         )
 
-        // Dedicated 1-Finger Pan Overlay (fallback when 2-Finger mode is OFF and Move icon is toggled ON)
-        if (isPanMode && zoomScale > GAME_MIN_ZOOM + 0.01f) {
+        // Strictly Per-Lane 1-Finger Pan Overlay when this player turns Pan ON
+        if (isPanMode) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -210,7 +205,7 @@ fun ZoomableGameCanvasBox(
                                         change.consume()
                                     } else if (change.pressed && change.id == activePointer) {
                                         val prev = lastPos
-                                        if (prev != null) {
+                                        if (prev != null && currentZoom > GAME_MIN_ZOOM + 0.01f) {
                                             panOffset = clampPan(
                                                 candidate = currentPan + (change.position - prev),
                                                 zoom = currentZoom,
@@ -231,159 +226,123 @@ fun ZoomableGameCanvasBox(
             )
         }
 
-        // Bottom-Left Zoom (- / 1x / +) + Two-Finger Pan/Zoom Toggle Pill
-        Row(
+        // Bottom-Left Vertical Zoom Pill: Pan (top) -> + -> Zoom % -> - (bottom)
+        Surface(
+            shape = RoundedCornerShape(18.dp),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+            shadowElevation = 3.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(5.dp)
         ) {
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                shadowElevation = 3.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            Column(
+                modifier = Modifier.padding(horizontal = 3.dp, vertical = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    val canZoomOut = zoomScale > GAME_MIN_ZOOM + 0.01f
-                    val canZoomIn = zoomScale < GAME_MAX_ZOOM - 0.01f
-                    val canPan = zoomScale > GAME_MIN_ZOOM + 0.01f
+                val canZoomOut = zoomScale > GAME_MIN_ZOOM + 0.01f
+                val canZoomIn = zoomScale < GAME_MAX_ZOOM - 0.01f
+                val zoomPercent = (zoomScale * 100f).roundToInt()
 
-                    Box(
-                        modifier = Modifier
-                            .size(28.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (canZoomOut) MaterialTheme.colorScheme.primaryContainer
-                                else Color.Transparent
-                            )
-                            .clickable(enabled = canZoomOut && !isBoardLocked) {
-                                val next = (zoomScale - GAME_ZOOM_STEP).coerceAtLeast(GAME_MIN_ZOOM)
-                                zoomScale = next
-                                panOffset = clampPan(panOffset, next, boxSize)
-                                if (next <= GAME_MIN_ZOOM + 0.01f) {
-                                    panOffset = Offset.Zero
-                                    isPanMode = false
-                                }
-                            }
-                            .testTag("${tagPrefix}_zoom_out"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Remove,
-                            contentDescription = "Zoom Out",
-                            tint = if (canZoomOut) MaterialTheme.colorScheme.onPrimaryContainer
-                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
-                            modifier = Modifier.size(15.dp)
+                // 1. Pan Toggle (Top) — strictly isolated to THIS player lane
+                Box(
+                    modifier = Modifier
+                        .size(30.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (isPanMode) accentColor
+                            else MaterialTheme.colorScheme.secondaryContainer
                         )
-                    }
+                        .clickable(enabled = !isBoardLocked) {
+                            val nextPan = !isPanMode
+                            isPanMode = nextPan
+                            if (nextPan && zoomScale <= GAME_MIN_ZOOM + 0.01f) {
+                                zoomScale = (GAME_MIN_ZOOM + GAME_ZOOM_STEP).coerceAtMost(GAME_MAX_ZOOM)
+                            }
+                        }
+                        .testTag("${tagPrefix}_pan_toggle"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.OpenWith,
+                        contentDescription = stringResource(R.string.canvas_pan_mode),
+                        tint = if (isPanMode) Color.White
+                        else MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
 
-                    Text(
-                        text = if (zoomScale <= 1.01f) "1x" else String.format("%.1fx", zoomScale),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = if (zoomScale > 1.01f) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable(enabled = zoomScale > 1.01f && !isBoardLocked) {
-                                zoomScale = GAME_MIN_ZOOM
+                // 2. Zoom In (+)
+                Box(
+                    modifier = Modifier
+                        .size(30.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (canZoomIn) MaterialTheme.colorScheme.primaryContainer
+                            else Color.Transparent
+                        )
+                        .clickable(enabled = canZoomIn && !isBoardLocked) {
+                            zoomScale = (zoomScale + GAME_ZOOM_STEP).coerceAtMost(GAME_MAX_ZOOM)
+                        }
+                        .testTag("${tagPrefix}_zoom_in"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Add,
+                        contentDescription = stringResource(R.string.canvas_zoom_in),
+                        tint = if (canZoomIn) MaterialTheme.colorScheme.onPrimaryContainer
+                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+
+                // 3. Zoom Percent (tap to reset to 100%)
+                Text(
+                    text = "$zoomPercent%",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (zoomScale > 1.01f) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(enabled = (zoomScale > 1.01f || isPanMode) && !isBoardLocked) {
+                            zoomScale = GAME_MIN_ZOOM
+                            panOffset = Offset.Zero
+                            isPanMode = false
+                        }
+                        .padding(horizontal = 3.dp, vertical = 2.dp)
+                        .testTag("${tagPrefix}_zoom_reset")
+                )
+
+                // 4. Zoom Out (-) (Bottom)
+                Box(
+                    modifier = Modifier
+                        .size(30.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (canZoomOut) MaterialTheme.colorScheme.primaryContainer
+                            else Color.Transparent
+                        )
+                        .clickable(enabled = canZoomOut && !isBoardLocked) {
+                            val next = (zoomScale - GAME_ZOOM_STEP).coerceAtLeast(GAME_MIN_ZOOM)
+                            zoomScale = next
+                            panOffset = clampPan(panOffset, next, boxSize)
+                            if (next <= GAME_MIN_ZOOM + 0.01f) {
                                 panOffset = Offset.Zero
                                 isPanMode = false
                             }
-                            .padding(horizontal = 4.dp, vertical = 3.dp)
-                            .testTag("${tagPrefix}_zoom_reset")
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .size(28.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (canZoomIn) MaterialTheme.colorScheme.primaryContainer
-                                else Color.Transparent
-                            )
-                            .clickable(enabled = canZoomIn && !isBoardLocked) {
-                                zoomScale = (zoomScale + GAME_ZOOM_STEP).coerceAtMost(GAME_MAX_ZOOM)
-                            }
-                            .testTag("${tagPrefix}_zoom_in"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = "Zoom In",
-                            tint = if (canZoomIn) MaterialTheme.colorScheme.onPrimaryContainer
-                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
-                            modifier = Modifier.size(15.dp)
-                        )
-                    }
-
-                    // Toggle Two-Finger Pan & Pinch-Zoom ON / OFF
-                    val twoFingerOn = gestureControls.twoFingerPanZoomEnabled
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(50))
-                            .background(
-                                if (twoFingerOn) accentColor
-                                else MaterialTheme.colorScheme.surfaceVariant
-                            )
-                            .clickable(enabled = !isBoardLocked) {
-                                gestureControls.onToggleTwoFingerPanZoom()
-                            }
-                            .padding(horizontal = 6.dp, vertical = 4.dp)
-                            .testTag("${tagPrefix}_two_finger_toggle"),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Pinch,
-                            contentDescription = stringResource(
-                                if (twoFingerOn) R.string.canvas_two_finger_on
-                                else R.string.canvas_two_finger_off
-                            ),
-                            tint = if (twoFingerOn) Color.White
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(13.dp)
-                        )
-                        Text(
-                            text = if (twoFingerOn) "2F" else "Off",
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = if (twoFingerOn) Color.White
-                            else MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    // 1-Finger Move fallback button shown when 2-Finger gestures are OFF & zoomed in
-                    if (!twoFingerOn && canPan) {
-                        Box(
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    if (isPanMode) accentColor
-                                    else MaterialTheme.colorScheme.secondaryContainer
-                                )
-                                .clickable(enabled = !isBoardLocked) {
-                                    isPanMode = !isPanMode
-                                }
-                                .testTag("${tagPrefix}_pan_toggle"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.OpenWith,
-                                contentDescription = "Move Drawing",
-                                tint = if (isPanMode) Color.White
-                                else MaterialTheme.colorScheme.onSecondaryContainer,
-                                modifier = Modifier.size(15.dp)
-                            )
                         }
-                    }
+                        .testTag("${tagPrefix}_zoom_out"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Remove,
+                        contentDescription = stringResource(R.string.canvas_zoom_out),
+                        tint = if (canZoomOut) MaterialTheme.colorScheme.onPrimaryContainer
+                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                        modifier = Modifier.size(16.dp)
+                    )
                 }
             }
         }

@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.sp
 import com.example.multiplayer.MultiplayerSplitStage
 import com.example.ui.components.InlineCustomColorPickerOverlay
 import com.example.ui.components.WinnerCelebrationOverlay
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import com.example.ui.components.contrastLabelColor
 import com.example.ui.theme.LocalIsDarkStudio
@@ -489,6 +490,10 @@ private fun MandalaLane(
             }
 
             // Compact Color + Kaleidoscope Controls Dock
+            ResizableBottomToolbarContainer(
+                tag = "mandala_toolbar_resize_$playerIndex",
+                compact = !isSinglePlayer
+            ) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -654,6 +659,7 @@ private fun MandalaLane(
                         }
                     }
                 }
+            }
             }
         }
 

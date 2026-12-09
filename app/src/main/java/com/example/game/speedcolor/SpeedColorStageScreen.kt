@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import com.example.bundles.BundleCrossGameAdapter
 import com.example.bundles.BundleDrawingPickerDialog
 import com.example.bundles.BundleSegmentedPuzzle
+import com.example.ui.components.ResizableBottomToolbarContainer
 import com.example.ui.components.ZoomableGameCanvasBox
 import com.example.data.ColoringTemplateEntity
 import com.example.game.shared.VectorArtPuzzleCatalog
@@ -585,6 +586,10 @@ private fun SpeedColorLane(
         }
 
         // 5 Presets Dock + Clear
+        ResizableBottomToolbarContainer(
+            tag = "speed_toolbar_resize_$playerIndex",
+            compact = !isSinglePlayer
+        ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -633,6 +638,7 @@ private fun SpeedColorLane(
                     )
                 }
             }
+        }
         }
     }
 }

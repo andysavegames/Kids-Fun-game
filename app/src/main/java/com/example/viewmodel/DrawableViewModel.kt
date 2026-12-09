@@ -380,6 +380,19 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { soundSettingsRepository.setTwoFingerPanZoomEnabled(next) }
     }
 
+    fun setToolbarScale(scale: Float) {
+        viewModelScope.launch { soundSettingsRepository.setToolbarScale(scale) }
+    }
+
+    fun setToolbarDragResizeEnabled(enabled: Boolean) {
+        viewModelScope.launch { soundSettingsRepository.setToolbarDragResizeEnabled(enabled) }
+    }
+
+    fun toggleToolbarDragResize() {
+        val next = !soundSettings.value.toolbarDragResizeEnabled
+        viewModelScope.launch { soundSettingsRepository.setToolbarDragResizeEnabled(next) }
+    }
+
     fun previewCelebrationSound() {
         celebrationAudioManager.previewCelebration(soundSettings.value)
     }

@@ -3,6 +3,7 @@ package com.example.settings
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -10,6 +11,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 private val Context.drawableSettingsDataStore by preferencesDataStore(name = "drawable_sound_settings")
+
+const val MIN_TOOLBAR_SCALE = 0.75f
+const val MAX_TOOLBAR_SCALE = 1.45f
+const val DEFAULT_TOOLBAR_SCALE = 1.0f
 
 enum class AppThemeMode(val displayName: String, val description: String) {
     LIGHT("Light Mode", "Bright sunlit sketchbook studio (default)"),
@@ -32,7 +37,9 @@ data class SoundSettings(
     val themeMode: AppThemeMode = AppThemeMode.LIGHT,
     val autoStartMultiplayerTimer: Boolean = false,
     val defaultTimerMinutes: Int = 1,
-    val twoFingerPanZoomEnabled: Boolean = true
+    val twoFingerPanZoomEnabled: Boolean = true,
+    val toolbarScale: Float = DEFAULT_TOOLBAR_SCALE,
+    val toolbarDragResizeEnabled: Boolean = false
 )
 
 class SoundSettingsRepository(private val context: Context) {
@@ -47,6 +54,8 @@ class SoundSettingsRepository(private val context: Context) {
         val AUTO_START_MP_TIMER = booleanPreferencesKey("auto_start_mp_timer")
         val DEFAULT_TIMER_MINUTES = intPreferencesKey("default_timer_minutes")
         val TWO_FINGER_PAN_ZOOM = booleanPreferencesKey("two_finger_pan_zoom_enabled")
+        val TOOLBAR_SCALE = floatPreferencesKey("toolbar_scale")
+        val TOOLBAR_DRAG_RESIZE = booleanPreferencesKey("toolbar_drag_resize_enabled")
     }
 
     val soundSettings: Flow<SoundSettings> = context.drawableSettingsDataStore.data.map { prefs ->
@@ -65,7 +74,10 @@ class SoundSettingsRepository(private val context: Context) {
             themeMode = theme,
             autoStartMultiplayerTimer = prefs[Keys.AUTO_START_MP_TIMER] ?: false,
             defaultTimerMinutes = (prefs[Keys.DEFAULT_TIMER_MINUTES] ?: 1).coerceIn(1, 15),
-            twoFingerPanZoomEnabled = prefs[Keys.TWO_FINGER_PAN_ZOOM] ?: true
+            twoFingerPanZoomEnabled = prefs[Keys.TWO_FINGER_PAN_ZOOM] ?: true,
+            toolbarScale = (prefs[Keys.TOOLBAR_SCALE] ?: DEFAULT_TOOLBAR_SCALE)
+                .coerceIn(MIN_TOOLBAR_SCALE, MAX_TOOLBAR_SCALE),
+            toolbarDragResizeEnabled = prefs[Keys.TOOLBAR_DRAG_RESIZE] ?: false
         )
     }
 
@@ -103,5 +115,14 @@ class SoundSettingsRepository(private val context: Context) {
 
     suspend fun setTwoFingerPanZoomEnabled(enabled: Boolean) {
         context.drawableSettingsDataStore.edit { it[Keys.TWO_FINGER_PAN_ZOOM] = enabled }
+    }
+
+    suspend fun setToolbarScale(scale: Float) {
+        val clamped = scale.coerceIn(MIN_TOOLBAR_SCALE, MAX_TOOLBAR_SCALE)
+        context.drawableSettingsDataStore.edit { it[Keys.TOOLBAR_SCALE] = clamped }
+    }
+
+    suspend fun setToolbarDragResizeEnabled(enabled: Boolean) {
+        context.drawableSettingsDataStore.edit { it[Keys.TOOLBAR_DRAG_RESIZE] = enabled }
     }
 }
