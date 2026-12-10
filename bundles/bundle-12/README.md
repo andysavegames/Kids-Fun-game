@@ -1,8 +1,8 @@
 # Medium Bundle 12: Wild Habitats & Wildlife Scenes
 
-100 richer medium-level wildlife-in-habitat coloring pages across Savanna, Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Outback, Bamboo Highlands & Coastal Cliffs! Every scene pairs a distinct species with layered habitat details.
+100 genuinely unique Medium-level wildlife-in-habitat coloring pages with zero repeats — African Savanna, Tropical Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Australian Outback, Bamboo Highlands, and Coastal Cliffs!
 
-## Complete Medium Wildlife Collection (100 Unique Habitat Scenes)
+## Included Wild Habitats & Wildlife Scenes (100 Truly Unique Illustrations)
 
 - `b12_001` — **Savanna Lion on Pride Rock** (African Savanna)
 - `b12_002` — **Tall Giraffe at Acacia Canopy** (African Savanna)

@@ -1,11 +1,11 @@
 {
   "bundleId": "color-fill-bundle-12",
   "title": "Medium Bundle 12: Wild Habitats & Wildlife Scenes",
+  "subtitle": "100 Truly Unique Wild Habitats & Wildlife \u2022 10 Biomes",
+  "description": "100 genuinely unique Medium-level wildlife-in-habitat coloring pages with zero repeats \u2014 African Savanna, Tropical Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Australian Outback, Bamboo Highlands, and Coastal Cliffs!",
   "difficulty": "medium",
-  "version": 1,
-  "status": "ready",
+  "version": 3,
   "itemCount": 100,
-  "description": "100 richer medium-level wildlife-in-habitat coloring pages across Savanna, Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Outback, Bamboo Highlands & Coastal Cliffs! Every scene pairs a distinct species with layered habitat details.",
   "items": [
     {
       "id": "b12_001",

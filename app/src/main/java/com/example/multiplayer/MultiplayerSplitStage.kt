@@ -28,7 +28,9 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -59,6 +61,12 @@ data class ClassroomTimerControls(
 )
 
 val LocalClassroomTimerControls = staticCompositionLocalOf { ClassroomTimerControls() }
+
+data class GameQuickSettingsControls(
+    val onOpenQuickSettings: () -> Unit = {}
+)
+
+val LocalGameQuickSettingsControls = staticCompositionLocalOf { GameQuickSettingsControls() }
 
 /**
  * Default reusable 1-to-4 player classroom stage for ALL 7 games in Drawable.
@@ -299,6 +307,22 @@ fun MultiplayerSplitStage(
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                     content = teacherActions
                 )
+
+                // Universal In-Game Quick Settings Gear Button (available across all games)
+                val quickSettingsControls = LocalGameQuickSettingsControls.current
+                FilledTonalIconButton(
+                    onClick = quickSettingsControls.onOpenQuickSettings,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .testTag("stage_settings_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Settings,
+                        contentDescription = stringResource(R.string.stage_settings_content_desc),
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
         }
 

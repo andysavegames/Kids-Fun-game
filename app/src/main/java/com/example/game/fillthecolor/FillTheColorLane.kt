@@ -97,6 +97,7 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import com.example.R
 import com.example.engine.PreparedLineArt
+import com.example.ui.components.CollapsibleCanvasZoomControls
 import com.example.ui.components.InlineCustomColorPickerOverlay
 import com.example.ui.components.LocalCanvasGestureControls
 import com.example.ui.components.LocalToolbarScaleControls
@@ -173,6 +174,12 @@ fun FillTheColorLane(
         ) {
             val toolbarControls = LocalToolbarScaleControls.current
             val toolbarScale = toolbarControls.scale
+            val animatedHeightFraction by animateFloatAsState(
+                targetValue = toolbarControls.verticalHeightFraction,
+                animationSpec = spring(stiffness = 420f),
+                label = "fill_color_toolbar_height_fraction"
+            )
+            val heightItemScale = (0.76f + animatedHeightFraction * 0.24f) * toolbarScale
             val isWide = isSinglePlayer || maxWidth >= 600.dp
             val isMedium = !isWide && maxWidth >= 340.dp
 
@@ -209,8 +216,8 @@ fun FillTheColorLane(
             val maxSafeRailWidth = (maxWidth * 0.24f).coerceAtLeast(48.dp)
             val leftRailWidth = (baseLeftRailWidth * toolbarScale).coerceIn(36.dp, maxSafeRailWidth)
             val rightRailWidth = (baseRightRailWidth * toolbarScale).coerceIn(38.dp, maxSafeRailWidth)
-            val swatchSize = (baseSwatchSize * toolbarScale).coerceIn(24.dp, (leftRailWidth - 8.dp).coerceAtLeast(24.dp))
-            val toolHeight = (baseToolHeight * toolbarScale).coerceIn(28.dp, 74.dp)
+            val swatchSize = (baseSwatchSize * heightItemScale).coerceIn(22.dp, (leftRailWidth - 8.dp).coerceAtLeast(22.dp))
+            val toolHeight = (baseToolHeight * heightItemScale).coerceIn(26.dp, 72.dp)
             val railAccent = if (isSinglePlayer) MaterialTheme.colorScheme.primary else laneTheme.accent
 
             Column(
@@ -232,7 +239,7 @@ fun FillTheColorLane(
                         .fillMaxWidth()
                         .weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(railGap),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.Bottom
                 ) {
                     // LEFT VERTICAL TOOLBAR: All Colors (Presets 1–5 + Custom Color Picker)
                     LeftColorVerticalRail(
@@ -251,7 +258,7 @@ fun FillTheColorLane(
                         },
                         modifier = Modifier
                             .width(leftRailWidth)
-                            .fillMaxHeight()
+                            .fillMaxHeight(animatedHeightFraction)
                     )
 
                 // CENTER MAXIMIZED DRAWING CANVAS
@@ -347,7 +354,7 @@ fun FillTheColorLane(
                     },
                         modifier = Modifier
                             .width(rightRailWidth)
-                            .fillMaxHeight()
+                            .fillMaxHeight(animatedHeightFraction)
                     )
                 }
             }
@@ -1323,127 +1330,46 @@ private fun DrawingCanvasArea(
                 }
             }
 
-            // Bottom-Left Vertical Zoom Pill: Pan (top) -> + -> Zoom % -> - (bottom)
-            // Strictly per-player isolated: toggling Pan only affects THIS player's lane!
-            val pillBtnSize = if (isCompactLane) 26.dp else 30.dp
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                shadowElevation = 3.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            // Collapsible Bottom-Left Zoom Section (minimizes to a single floating icon button)
+            // Strictly per-player isolated: expanding or toggling Pan only affects THIS player's lane!
+            CollapsibleCanvasZoomControls(
+                resetKey = templateKey,
+                zoomScale = zoomScale,
+                minZoom = MIN_ZOOM_SCALE,
+                maxZoom = MAX_ZOOM_SCALE,
+                isPanMode = isPanMode,
+                accentColor = laneTheme.accent,
+                isBoardLocked = isBoardLocked,
+                compact = isCompactLane,
+                tagPrefix = "lane_${playerIndex}",
+                zoomMinimizedByDefault = gestureControls.zoomControlsMinimizedByDefault,
+                onTogglePanMode = {
+                    val nextPan = !isPanMode
+                    isPanMode = nextPan
+                    if (nextPan && zoomScale <= MIN_ZOOM_SCALE + 0.01f) {
+                        zoomScale = (MIN_ZOOM_SCALE + ZOOM_STEP).coerceAtMost(MAX_ZOOM_SCALE)
+                    }
+                },
+                onZoomIn = {
+                    zoomScale = (zoomScale + ZOOM_STEP).coerceAtMost(MAX_ZOOM_SCALE)
+                },
+                onZoomOut = {
+                    val next = (zoomScale - ZOOM_STEP).coerceAtLeast(MIN_ZOOM_SCALE)
+                    zoomScale = next
+                    if (next <= MIN_ZOOM_SCALE + 0.01f) {
+                        panOffset = Offset.Zero
+                        isPanMode = false
+                    }
+                },
+                onResetZoom = {
+                    zoomScale = MIN_ZOOM_SCALE
+                    panOffset = Offset.Zero
+                    isPanMode = false
+                },
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(5.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
-                ) {
-                    val canZoomOut = zoomScale > MIN_ZOOM_SCALE + 0.01f
-                    val canZoomIn = zoomScale < MAX_ZOOM_SCALE - 0.01f
-                    val zoomPercent = (zoomScale * 100f).roundToInt()
-
-                    // 1. Pan Toggle (Top) — isolated to THIS player lane only
-                    Box(
-                        modifier = Modifier
-                            .size(pillBtnSize)
-                            .clip(CircleShape)
-                            .background(
-                                if (isPanMode) laneTheme.accent
-                                else MaterialTheme.colorScheme.secondaryContainer
-                            )
-                            .clickable(enabled = !isBoardLocked) {
-                                val nextPan = !isPanMode
-                                isPanMode = nextPan
-                                if (nextPan && zoomScale <= MIN_ZOOM_SCALE + 0.01f) {
-                                    zoomScale = (MIN_ZOOM_SCALE + ZOOM_STEP).coerceAtMost(MAX_ZOOM_SCALE)
-                                }
-                            }
-                            .testTag("lane_${playerIndex}_pan_toggle"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.OpenWith,
-                            contentDescription = stringResource(R.string.canvas_pan_mode),
-                            tint = if (isPanMode) Color.White
-                            else MaterialTheme.colorScheme.onSecondaryContainer,
-                            modifier = Modifier.size(if (isCompactLane) 14.dp else 16.dp)
-                        )
-                    }
-
-                    // 2. Zoom In (+)
-                    Box(
-                        modifier = Modifier
-                            .size(pillBtnSize)
-                            .clip(CircleShape)
-                            .background(
-                                if (canZoomIn) MaterialTheme.colorScheme.primaryContainer
-                                else Color.Transparent
-                            )
-                            .clickable(enabled = canZoomIn && !isBoardLocked) {
-                                zoomScale = (zoomScale + ZOOM_STEP).coerceAtMost(MAX_ZOOM_SCALE)
-                            }
-                            .testTag("lane_${playerIndex}_zoom_in"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = stringResource(R.string.canvas_zoom_in),
-                            tint = if (canZoomIn) MaterialTheme.colorScheme.onPrimaryContainer
-                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
-                            modifier = Modifier.size(if (isCompactLane) 14.dp else 16.dp)
-                        )
-                    }
-
-                    // 3. Zoom Percent (tap to reset to 100%)
-                    Text(
-                        text = "$zoomPercent%",
-                        fontSize = if (isCompactLane) 9.sp else 10.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = if (zoomScale > 1.01f) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable(enabled = (zoomScale > 1.01f || isPanMode) && !isBoardLocked) {
-                                zoomScale = MIN_ZOOM_SCALE
-                                panOffset = Offset.Zero
-                                isPanMode = false
-                            }
-                            .padding(horizontal = 3.dp, vertical = 2.dp)
-                            .testTag("lane_${playerIndex}_zoom_reset")
-                    )
-
-                    // 4. Zoom Out (-) (Bottom)
-                    Box(
-                        modifier = Modifier
-                            .size(pillBtnSize)
-                            .clip(CircleShape)
-                            .background(
-                                if (canZoomOut) MaterialTheme.colorScheme.primaryContainer
-                                else Color.Transparent
-                            )
-                            .clickable(enabled = canZoomOut && !isBoardLocked) {
-                                val next = (zoomScale - ZOOM_STEP).coerceAtLeast(MIN_ZOOM_SCALE)
-                                zoomScale = next
-                                if (next <= MIN_ZOOM_SCALE + 0.01f) {
-                                    panOffset = Offset.Zero
-                                    isPanMode = false
-                                }
-                            }
-                            .testTag("lane_${playerIndex}_zoom_out"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Remove,
-                            contentDescription = stringResource(R.string.canvas_zoom_out),
-                            tint = if (canZoomOut) MaterialTheme.colorScheme.onPrimaryContainer
-                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
-                            modifier = Modifier.size(if (isCompactLane) 14.dp else 16.dp)
-                        )
-                    }
-                }
-            }
+            )
 
             // Per-Lane BG Lock / BG Unlock Toggle Pill (Bottom-Right of Canvas)
             Surface(

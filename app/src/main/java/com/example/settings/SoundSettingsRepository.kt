@@ -16,6 +16,13 @@ const val MIN_TOOLBAR_SCALE = 0.75f
 const val MAX_TOOLBAR_SCALE = 1.45f
 const val DEFAULT_TOOLBAR_SCALE = 1.0f
 
+const val MIN_TOOLBAR_HEIGHT_FRACTION = 0.55f
+const val MAX_TOOLBAR_HEIGHT_FRACTION = 1.00f
+const val COMPACT_TOOLBAR_HEIGHT_FRACTION = 0.68f
+const val STANDARD_TOOLBAR_HEIGHT_FRACTION = 0.86f
+const val TALL_TOOLBAR_HEIGHT_FRACTION = 1.00f
+const val DEFAULT_TOOLBAR_HEIGHT_FRACTION = STANDARD_TOOLBAR_HEIGHT_FRACTION
+
 enum class AppThemeMode(val displayName: String, val description: String) {
     LIGHT("Light Mode", "Bright sunlit sketchbook studio (default)"),
     DARK("Dark Mode", "Calm low-glare studio for dimly lit classrooms"),
@@ -39,7 +46,9 @@ data class SoundSettings(
     val defaultTimerMinutes: Int = 1,
     val twoFingerPanZoomEnabled: Boolean = true,
     val toolbarScale: Float = DEFAULT_TOOLBAR_SCALE,
-    val toolbarDragResizeEnabled: Boolean = false
+    val toolbarHeightFraction: Float = DEFAULT_TOOLBAR_HEIGHT_FRACTION,
+    val toolbarDragResizeEnabled: Boolean = false,
+    val zoomControlsMinimizedByDefault: Boolean = true
 )
 
 class SoundSettingsRepository(private val context: Context) {
@@ -55,7 +64,9 @@ class SoundSettingsRepository(private val context: Context) {
         val DEFAULT_TIMER_MINUTES = intPreferencesKey("default_timer_minutes")
         val TWO_FINGER_PAN_ZOOM = booleanPreferencesKey("two_finger_pan_zoom_enabled")
         val TOOLBAR_SCALE = floatPreferencesKey("toolbar_scale")
+        val TOOLBAR_HEIGHT_FRACTION = floatPreferencesKey("toolbar_height_fraction")
         val TOOLBAR_DRAG_RESIZE = booleanPreferencesKey("toolbar_drag_resize_enabled")
+        val ZOOM_MINIMIZED_DEFAULT = booleanPreferencesKey("zoom_controls_minimized_by_default")
     }
 
     val soundSettings: Flow<SoundSettings> = context.drawableSettingsDataStore.data.map { prefs ->
@@ -77,7 +88,10 @@ class SoundSettingsRepository(private val context: Context) {
             twoFingerPanZoomEnabled = prefs[Keys.TWO_FINGER_PAN_ZOOM] ?: true,
             toolbarScale = (prefs[Keys.TOOLBAR_SCALE] ?: DEFAULT_TOOLBAR_SCALE)
                 .coerceIn(MIN_TOOLBAR_SCALE, MAX_TOOLBAR_SCALE),
-            toolbarDragResizeEnabled = prefs[Keys.TOOLBAR_DRAG_RESIZE] ?: false
+            toolbarHeightFraction = (prefs[Keys.TOOLBAR_HEIGHT_FRACTION] ?: DEFAULT_TOOLBAR_HEIGHT_FRACTION)
+                .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION),
+            toolbarDragResizeEnabled = prefs[Keys.TOOLBAR_DRAG_RESIZE] ?: false,
+            zoomControlsMinimizedByDefault = prefs[Keys.ZOOM_MINIMIZED_DEFAULT] ?: true
         )
     }
 
@@ -122,7 +136,16 @@ class SoundSettingsRepository(private val context: Context) {
         context.drawableSettingsDataStore.edit { it[Keys.TOOLBAR_SCALE] = clamped }
     }
 
+    suspend fun setToolbarHeightFraction(fraction: Float) {
+        val clamped = fraction.coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
+        context.drawableSettingsDataStore.edit { it[Keys.TOOLBAR_HEIGHT_FRACTION] = clamped }
+    }
+
     suspend fun setToolbarDragResizeEnabled(enabled: Boolean) {
         context.drawableSettingsDataStore.edit { it[Keys.TOOLBAR_DRAG_RESIZE] = enabled }
+    }
+
+    suspend fun setZoomControlsMinimizedByDefault(minimized: Boolean) {
+        context.drawableSettingsDataStore.edit { it[Keys.ZOOM_MINIMIZED_DEFAULT] = minimized }
     }
 }

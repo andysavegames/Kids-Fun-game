@@ -149,8 +149,8 @@ Complete registry of every animal, mythical creature, vehicle, train, tool, land
 
 ## Medium Level Bundles
 
-### Medium Bundle 12: Wild Habitats & Wildlife Scenes (`color-fill-bundle-12` — 100 drawings, v1)
-*100 Detailed Medium Wildlife Scenes • 10 Biomes*
+### Medium Bundle 12: Wild Habitats & Wildlife Scenes (`color-fill-bundle-12` — 100 drawings, v3)
+*100 Truly Unique Wild Habitats & Wildlife • 10 Biomes*
 
 - **African Savanna (10)**: Savanna Lion on Pride Rock, Tall Giraffe at Acacia Canopy, African Elephant at Waterhole, Armored Rhino on Savanna Plain, Striped Zebra Grazing Plains, Spotted Cheetah Sprint Pose, Hippo Resting by Savanna River, Tusked Warthog by Termite Mound, Savanna Ostrich Under Golden Sun, Alert Meerkat on Burrow Mound
 - **Tropical Rainforest (10)**: Rainforest Jaguar on Jungle Trail, Rainbow Toucan in Palm Canopy, Hanging Sloth on Mossy Vine, Red-Eyed Tree Frog on Giant Leaf, Scarlet Macaw by Waterfall, Gentle Capybara at Jungle Pool, Rainforest Orangutan Swinging High, Woodland Tapir in Fern Clearing, Dart Frog Beside Rainforest Orchid, Curly-Tailed Chameleon on Branch
@@ -163,33 +163,33 @@ Complete registry of every animal, mythical creature, vehicle, train, tool, land
 - **Bamboo Highlands (10)**: Giant Panda in Bamboo Grove, Bengal Tiger Among Banyan Roots, Red Panda on Mossy Bamboo Branch, Royal Peacock in Highland Garden, Clouded Leopard in Misty Hills, Snow Monkey at Mountain Hot Spring, Asian Elephant at Lotus Terrace, Red-Crowned Crane in Misty Pines, Scaly Pangolin on Bamboo Path, Sun Bear by Highland Honey Tree
 - **Coastal Cliffs (10)**: Sea Lion on Lighthouse Rock, Coastal Pelican at Harbor Pier, Sea Otter Floating in Kelp Cove, Wandering Albatross Over Sea Cliff, Marine Iguana on Volcanic Shore, Giant Shore Crab in Tide Pool, Sea Turtle Crawling to Ocean Waves, Coastal Heron by Breaking Waves, Harbor Eagle Over Rocky Bay, Island Penguin on Sea Cliff Ledge
 
-### Medium Bundle 13: World Landmarks & Architecture (`color-fill-bundle-13` — 100 drawings, v1)
-*100 Detailed Medium Landmarks • 10 Architectural Themes*
+### Medium Bundle 13: World Landmarks & Architecture (`color-fill-bundle-13` — 100 drawings, v3)
+*100 Truly Unique World Landmarks & Architecture • 10 Themes*
 
-- **European Icons (10)**: Eiffel Tower of Paris, Leaning Tower of Pisa, Roman Colosseum Arena, Big Ben Clock Tower, Brandenburg Triumph Gate, Santorini Blue Dome Windmill, Neuschwanstein Fairy Castle, Barcelona Spire Cathedral, Stonehenge Sunrise Stones, Dutch Canal Windmill & Houses
-- **Asian Wonders (10)**: Taj Mahal Reflection Palace, Great Wall Ridge Watchtower, Mount Fuji & Red Torii Gate, Kyoto Five-Story Pagoda, Angkor Wat Lotus Towers, Golden Pavilion Shrine, Jaipur Hawa Mahal Palace, Petronas Twin Skybridge, Temple of Heaven Rotunda, Gateway of India Harbor
-- **Ancient Civilizations (10)**: Great Pyramids of Giza, Chichen Itza Step Pyramid, Machu Picchu Mountain Citadel, Petra Rose Rock Treasury, Athens Parthenon Acropolis, Roman Segovia Aqueduct, Mesopotamian Step Ziggurat, Egyptian River Temple Columns, Ancient Mayan Observatory, Aztec Golden Sun Pyramid
-- **Americas & Modern (10)**: Statue of Liberty Harbor, Golden Gate Suspension Bridge, Empire State Art Deco Tower, Sydney Opera House Sails, Seattle Space Needle Tower, Rio Mountain Overlook Arch, Toronto Waterfront Needle, Classical Capitol Dome, Sail-Shaped Island Tower, Brooklyn Stone Suspension
-- **Castles & Fortresses (10)**: Medieval Drawbridge Castle, Scottish Loch Stone Castle, Himeji White Heron Castle, Moorish Alhambra Palace, Island Abbey Fortress, Starlight Cliffside Keep, Coastal Lighthouse Fortress, Royal Clockwork Gatehouse, Crystal Winter Citadel, Tuscan Hilltop Fortress
-- **Bridges & Towers (10)**: London Tower Bascule Bridge, Venetian Rialto Stone Bridge, Japanese Garden Drum Bridge, Highland Stone Viaduct, Striped Coastal Lighthouse, Venetian Bell Campanile, Canyon Suspension Crossing, Skyline Observation Spire, Desert Oasis Watch Tower, Harbor Twin Pylon Bridge
-- **Domes & Cathedrals (10)**: St. Basil Colorful Domes, Grand Six-Minaret Mosque, Gothic Rose Window Abbey, Delhi White Lotus Temple, Peaceful Mountain Stupa, Hillside Stained-Glass Chapel, Himalayan Cliff Monastery, Golden Pool Sanctuary, Octagonal Golden Dome, Nordic Timber Stave Church
-- **Cozy World Houses (10)**: Swiss Alpine Timber Chalet, Greek Island Cliffside Villa, Traditional Japanese Minka, English Storybook Cottage, Moroccan Courtyard Riad, Arctic Snow Igloo Village, Amsterdam Canal Townhouses, Southwest Adobe Pueblo, Countryside Stone Windmill, Starlight Forest Cabin
-- **Plazas & Gates (10)**: Paris Arc de Triomphe Plaza, Chinese Moon Gate Garden, Grand Tiered Plaza Fountain, Victorian Glass Conservatory, Royal Park Bandstand Gazebo, Spanish Plaza Colonnade, Venetian Grand Canal Arch, Market Square Clock Hall, Zen Garden Torii Walkway, Moonlit Courtyard Fountain
-- **Engineering Marvels (10)**: Giant Riverfront Ferris Wheel, Solar Geodesic Eco-Dome, Twin Skyscraper Skybridge, Nighttime Ferris Wheel Lights, Mountaintop Star Observatory, Art Deco Metropolis Spire, Oceanfront Sail Tower Hotel, Coastal Wind Turbine Ridge, Spaceport Rocket Launch Tower, Starry Spaceport Countdown
+- **European Icons (10)**: Eiffel Tower of Paris, Leaning Tower of Pisa, Roman Colosseum Arena, Big Ben Clock Tower, Brandenburg Triumph Gate, Santorini Blue Dome Chapel, Neuschwanstein Fairy Castle, Sagrada Familia Spires, Stonehenge Sunrise Stones, Dutch Canal Windmill
+- **Asian Wonders (10)**: Taj Mahal Reflection Palace, Great Wall Ridge Watchtower, Mount Fuji & Lake Torii Gate, Kyoto Five-Story Pagoda, Angkor Wat Lotus Towers, Kinkaku-ji Golden Pavilion, Jaipur Hawa Mahal Palace, Petronas Twin Skybridge, Beijing Temple of Heaven, Mumbai Gateway of India
+- **Ancient Civilizations (10)**: Great Pyramids & Sphinx of Giza, Chichen Itza El Castillo, Machu Picchu Cloud Citadel, Petra Rose Rock Treasury, Athens Parthenon Acropolis, Roman Segovia Aqueduct, Great Ziggurat of Ur, Luxor Obelisk & Pylon Temple, Mayan Caracol Star Observatory, Easter Island Moai Statues
+- **Americas & Modern (10)**: Statue of Liberty Torch, Golden Gate Suspension Bridge, Empire State Art Deco Tower, Sydney Opera House Sails, Seattle Space Needle, Sugarloaf Mountain Cable Car, Toronto CN Sky Needle, Classical Capitol Rotunda Dome, Burj Al Arab Sail Hotel, Brooklyn Gothic Bridge Arches
+- **Castles & Fortresses (10)**: Medieval Drawbridge Castle, Scottish Loch Stone Castle, Himeji White Heron Castle, Moorish Alhambra Courtyard, Mont-Saint-Michel Island Abbey, Dracula's Cliffside Spire Keep, Coastal Lighthouse Sea Fort, Royal Clockwork Gatehouse, Crystal Ice Winter Citadel, Tuscan Hilltop Cypress Keep
+- **Bridges & Towers (10)**: London Tower Bascule Bridge, Venetian Rialto Stone Bridge, Japanese Garden Drum Bridge, Highland Steam Viaduct, Cape Hatteras Spiral Lighthouse, Venetian St. Mark's Campanile, Royal Gorge Canyon Crossing, Tokyo Skytree Lattice Spire, Desert Oasis Mudbrick Watchtower, Harbor Cable-Stayed Bridge
+- **Domes & Cathedrals (10)**: St. Basil Colorful Onion Domes, Istanbul Blue Mosque Minarets, Notre-Dame Gothic Twin Towers, Delhi White Lotus Temple, Kathmandu Swayambhu Stupa, Alpine Hillside Timber Chapel, Bhutan Tiger's Nest Monastery, Amritsar Golden Pool Sanctuary, Octagonal Dome of the Rock, Norwegian Viking Stave Church
+- **Cozy World Houses (10)**: Swiss Alpine Timber Chalet, Mediterranean Cliffside Villa, Traditional Japanese Minka, English Thatched Rose Cottage, Moroccan Courtyard Riad, Arctic Snow Igloo Village, Amsterdam Canal Townhouses, Southwest Taos Adobe Pueblo, Provence Stone Watermill, Nordic A-Frame Forest Cabin
+- **Plazas & Gates (10)**: Paris Arc de Triomphe Plaza, Chinese Moon Gate Garden, Grand Tiered Plaza Fountain, Victorian Glass Conservatory, Royal Park Bandstand Gazebo, Spanish Plaza Colonnade, Venice Bridge of Sighs Canal, Market Square Clock Hall, Kyoto Fushimi Torii Tunnel, Moonlit Courtyard Cloister
+- **Engineering Marvels (10)**: Giant Riverfront Ferris Wheel, Solar Geodesic Eco-Dome, Singapore Marina SkyPark, Hoover Dam Curved Arch Wall, Mountaintop Star Observatory, Chrysler Art Deco Spire, Panama Canal Stepped Locks, Coastal Wind Turbine Ridge, Spaceport Rocket Launch Tower, High-Speed Bullet Train Viaduct
 
-### Medium Bundle 14: Botanical Gardens & Floral Art (`color-fill-bundle-14` — 100 drawings, v1)
-*100 Detailed Medium Botanical Pages • 10 Floral Themes*
+### Medium Bundle 14: Botanical Gardens & Floral Art (`color-fill-bundle-14` — 100 drawings, v3)
+*100 Truly Unique Botanical Gardens & Floral Art • 10 Themes*
 
 - **Roses & Peonies (10)**: Classic Garden Rose Bouquet, Victorian Rose Trellis Arch, Hero Dewdrop Rose Stem, Layered Peony Vase, Twin Climbing Roses Arch, Wild Briar Rose Study, Peony & Butterfly Jar, Rose Garden Pergola, Sunlit Rose Blossoms, Ribbon-Tied Rose Posy
 - **Sunflowers & Meadows (10)**: Giant Sunlit Sunflower Trio, Wildflower Mason Jar, Daisy Meadow Cluster, Poppy Watering Can Burst, Marigold Festival Blooms, Chamomile Tea Jar, Golden Meadow Sunburst, Garden Watering Can Posy, Buttercup Meadow Patch, Cosmos Breeze Bouquet
 - **Tropical & Exotic (10)**: Island Hibiscus Blossom, Arching Phalaenopsis Orchid, Sacred Lotus Pond, Tropical Hibiscus Canopy, Potted Butterfly Orchid, Water Lily & Butterfly, Jungle Crown Bloom, Twin Orchid Spray, Serene Lotus Reflection, Exotic Paradise Flower
 - **Spring Bulbs & Blossoms (10)**: Dutch Tulip Vase Bouquet, Cherry Blossom Branch, Spring Tulip Garden, Wisteria Hanging Blossoms, Royal Tulip Trio, Apple Blossom Twig, Tulips in Striped Vase, Magnolia Spring Branch, Garden Tulip Posy, Sakura Butterfly Branch
 - **Succulents & Terrariums (10)**: Echeveria Rosette Pot, Hanging Glass Terrarium, Windowsill Cactus Trio, Desert Agave Rosette, Cactus Globe Terrarium, Sunny Ceramic Cacti, Blooming Succulent Bowl, Botanical Orb Garden, Potted Desert Friends, Geometric Rosette Plant
-- **Lush Leaves & Ferns (10)**: Monstera Tropical Leaf Study, Symmetrical Woodland Ferns, Rainforest Palm Fronds, Eucalyptus Specimen Frame, Botanical Leaf Portrait, Maidenhair Fern Spray, Calathea Striped Foliage, Garden Fern & Blossom, Jungle Leaf & Butterfly, Pressed Fern Botanical
-- **Herb & Fruit Gardens (10)**: Sunny Lemon Orchard Branch, Potted Fig Tree Branch, Pomegranate Blossom Twig, Orchard Citrus Bowl, Wild Peach Branch, Greenhouse Fruit Planter, Garden Pear & Blossoms, Mediterranean Olive Branch, Sweet Plum Orchard Twig, Kitchen Herb & Citrus
-- **Bonsai & Zen Gardens (10)**: Winding Pine Bonsai, Cherry Blossom Bonsai, Bamboo & Pine Bonsai, Blooming Sakura Bonsai, Ancient Cedar Bonsai, Spring Flowering Bonsai, Zen Garden Bonsai Bowl, Pink Petal Bonsai Tree, Highland Cypress Bonsai, Masterpiece Zen Bonsai
-- **Woodland Mushrooms (10)**: Spotted Toadstool Family, Fairy Ring Mushroom Glade, Fern & Mushroom Hollow, Enchanted Forest Toadstools, Butterfly & Toadstool Patch, Mossy Woodland Caps, Autumn Forest Mushrooms, Giant Spotted Fungus, Secret Garden Toadstools, Storybook Mushroom Grove
-- **Wreaths & Floral Art (10)**: Four-Season Floral Wreath, Crescent Moon Flower Crown, Pointed Petal Wreath, Starry Botanical Crescent, Butterfly Garden Wreath, Moonbeam Blossom Arc, Festive Botanical Ring, Celestial Flower Moon, Spring Blossom Garland, Grand Floral Sunburst
+- **Lush Leaves & Ferns (10)**: Monstera Tropical Leaf Study, Symmetrical Woodland Ferns, Potted Boston Fern Cascade, Ginkgo Fan Leaf Branch, Calathea Striped Leaf Trio, Eucalyptus Hanging Bundle, Maple Leaf Canopy Study, Ivy Climbing Stone Wall, Banana Leaf Jungle Fan, Fiddlehead Fern Spiral
+- **Fruit Orchard Branches (10)**: Sun-Ripened Citrus Lemon Bough, Orchard Apple Harvest Limb, Sweet Cherry Cluster Branch, Mediterranean Olive Branch, Vineyard Grapevine Arbor, Summer Peach Orchard Bough, Golden Pear Botanical Study, Pomegranate Crown Branch, Wild Blackberry Bramble, Fig Tree Mediterranean Branch
+- **Zen Bonsai Trees (10)**: Windswept Pine Bonsai, Blooming Sakura Bonsai, Cascade Cliff Bonsai, Twin-Trunk Maple Bonsai, Lantern Garden Bonsai, Root-Over-Rock Bonsai, Weeping Willow Bonsai, Bonsai Forest Grove, Fruiting Citrus Bonsai, Moonlight Pagoda Bonsai
+- **Woodland Mushrooms (10)**: Spotted Fairy Toadstool Trio, Chanterelle Mossy Log, Woodland Morel Cluster, Tree Trunk Shelf Fungi, Glowing Moonlit Shrooms, Mushroom Cottage Doorway, Oyster Mushroom Cascade, Forest Floor Boletus Pair, Parasol Mushroom Umbrella, Autumn Acorn & Toadstool Ring
+- **Floral Wreaths (10)**: Spring Rose & Ribbon Wreath, Crescent Moon Floral Wreath, Sunflower Harvest Door Wreath, Eucalyptus & Berry Ring, Heart-Shaped Blossom Wreath, Lavender & Herb Kitchen Wreath, Tropical Hibiscus Lei Wreath, Autumn Maple & Acorn Wreath, Hexagon Geometric Floral Hoop, Grand Botanical Crest Wreath
 
 ### Medium Bundle 15: World Cultures & Global Traditions (`color-fill-bundle-15` — 100 drawings, v3)
 *100 Truly Unique World Cultures & Traditions • 10 Global Regions*
@@ -205,8 +205,8 @@ Complete registry of every animal, mythical creature, vehicle, train, tool, land
 - **Traditional Tea & World Feasts (10)**: Japanese Bento Box Lunch, Chinese Bamboo Dim Sum Steamer, Mexican Taco & Salsa Fiesta Plate, Italian Wood-Fired Margherita Pizza, Moroccan Mint Tea Tray & Glasses, French Patisserie Croissant & Teacup, Indian Royal Thali Feast Platter, Korean Stone-Bowl Bibimbap, Turkish Baklava & Tulip Tea Glass, German Pretzel & Harvest Basket
 - **World Festivals & Celebrations (10)**: Thai Floating Loy Krathong Basket, Chinese New Year Dragon Boat, Taiwanese Floating Sky Lantern, Brazilian Carnival Feather Crown, Venetian Carnival Jester Hat, Holi Color Powder Bowls & Pichkari, Scandinavian Midsummer Maypole, Japanese Tanabata Wish Bamboo, Chinese New Year Red Envelope & Gold Ingot, Global Peace Wreath & World Globe
 
-### Medium Bundle 17: Rainforest Life & Jungle Canopy (`color-fill-bundle-17` — 100 drawings, v1)
-*100 Detailed Medium Rainforest Drawings • 10 Jungle Themes*
+### Medium Bundle 17: Rainforest Life & Jungle Canopy (`color-fill-bundle-17` — 100 drawings, v3)
+*100 Truly Unique Rainforest & Jungle Drawings • 10 Jungle Themes*
 
 - **Toucans & Macaws (10)**: Toco Toucan on Canopy Branch, Scarlet Macaw Perch, Emerald Toucanet Morning, Blue-and-Gold Macaw, Keel-Billed Toucan Feast, Hyacinth Macaw Plumes, Rainforest Toucan Pair, Sunlit Macaw Guardian, Tropical Toucan Blossom, Macaw Canopy Monarch
 - **Tree Frogs & Amphibians (10)**: Red-Eyed Tree Frog Leaf, Poison Dart Frog Glade, Raindrop Leaf Frog, Emerald Canopy Frog, Golden Mantella Frog, Monstera Dew Frog, Blue Dart Frog Perch, Glass Frog Rainforest, Spotted Jungle Toad, Misty Leaf Tree Frog
@@ -219,8 +219,8 @@ Complete registry of every animal, mythical creature, vehicle, train, tool, land
 - **Jungle Orchids & Hummingbirds (10)**: Hummingbird & Orchid Spray, Ruby-Throat Hovering, Wild Vanilla Orchid, Emerald Hummingbird Sip, Tropical Blossom Branch, Sunlit Orchid Nectar, Jewel-Wing Hummingbird, Canopy Orchid Cluster, Dawn Jungle Hummingbird, Paradise Flower Spray
 - **Forest Floor Friends (10)**: Malayan Tapir Meadow, Giant Fern Tapir Walk, Amazon Tapir Glade, Rainforest Capybara Rest, Understory Fern Trail, Blossom Patch Tapir, Shady Jungle Clearing, Spotted Calf Tapir, Mossy Floor Explorer, Deep Rainforest Sanctuary
 
-### Medium Bundle 19: Classic Vehicles & Vintage Rides (`color-fill-bundle-19` — 100 drawings, v1)
-*100 Detailed Medium Vintage Vehicles • 10 Classic Themes*
+### Medium Bundle 19: Classic Vehicles & Vintage Rides (`color-fill-bundle-19` — 100 drawings, v3)
+*100 Truly Unique Classic Vehicles & Vintage Rides • 10 Themes*
 
 - **Vintage Roadsters (10)**: 1932 Grand Touring Roadster, Chrome Grille Convertible, Countryside Sunday Roadster, Classic Parade Convertible, Art Deco Coupe Cruiser, Boulevard Ribbon Roadster, Heritage Wire-Wheel Car, Coastal Highway Roadster, Gatsby Vintage Touring, Museum Classic Roadster
 - **Retro Campers & Vans (10)**: Surfboard Retro Microbus, Mountain Road Camper Van, Sunny Beach Combi Van, Suitcase Adventure Bus, Peace Valley Camper, Two-Tone Touring Van, Coastal Breeze Microbus, Road Trip Luggage Van, National Park Camper, Horizon Classic Bus

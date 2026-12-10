@@ -24,7 +24,9 @@ import androidx.compose.ui.unit.Density
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.multiplayer.ClassroomTimerControls
+import com.example.multiplayer.GameQuickSettingsControls
 import com.example.multiplayer.LocalClassroomTimerControls
+import com.example.multiplayer.LocalGameQuickSettingsControls
 import kotlin.math.min
 import com.example.game.colorbynumber.ColorByNumberStageScreen
 import com.example.game.connectdots.ConnectDotsStageScreen
@@ -51,6 +53,7 @@ import com.example.ui.components.CanvasGestureControls
 import com.example.ui.components.ClassroomTimerDialog
 import com.example.ui.components.ConfettiShowcaseOverlay
 import com.example.ui.components.ImportNameDialog
+import com.example.ui.components.InGameQuickSettingsDialog
 import com.example.ui.components.LocalCanvasGestureControls
 import com.example.ui.components.LocalToolbarScaleControls
 import com.example.ui.components.ProcessingImportOverlay
@@ -129,6 +132,7 @@ private fun DrawableAppRoot(
     }
     var editingPlayerNameIndex by remember { mutableStateOf<Int?>(null) }
     var showTimerDialog by remember { mutableStateOf(false) }
+    var showInGameQuickSettings by remember { mutableStateOf(false) }
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -153,29 +157,44 @@ private fun DrawableAppRoot(
         )
     }
 
-    val canvasGestureControls = remember(soundSettings.twoFingerPanZoomEnabled) {
+    val canvasGestureControls = remember(
+        soundSettings.twoFingerPanZoomEnabled,
+        soundSettings.zoomControlsMinimizedByDefault
+    ) {
         CanvasGestureControls(
             twoFingerPanZoomEnabled = soundSettings.twoFingerPanZoomEnabled,
-            onToggleTwoFingerPanZoom = viewModel::toggleTwoFingerPanZoom
+            zoomControlsMinimizedByDefault = soundSettings.zoomControlsMinimizedByDefault,
+            onToggleTwoFingerPanZoom = viewModel::toggleTwoFingerPanZoom,
+            onToggleZoomMinimizedByDefault = viewModel::toggleZoomControlsMinimizedByDefault
         )
     }
 
     val toolbarScaleControls = remember(
         soundSettings.toolbarScale,
+        soundSettings.toolbarHeightFraction,
         soundSettings.toolbarDragResizeEnabled
     ) {
         ToolbarScaleControls(
             scale = soundSettings.toolbarScale,
+            verticalHeightFraction = soundSettings.toolbarHeightFraction,
             dragResizeEnabled = soundSettings.toolbarDragResizeEnabled,
             onScaleChange = viewModel::setToolbarScale,
+            onVerticalHeightChange = viewModel::setToolbarHeightFraction,
             onToggleDragResize = viewModel::toggleToolbarDragResize
+        )
+    }
+
+    val quickSettingsControls = remember {
+        GameQuickSettingsControls(
+            onOpenQuickSettings = { showInGameQuickSettings = true }
         )
     }
 
     CompositionLocalProvider(
         LocalClassroomTimerControls provides timerControls,
         LocalCanvasGestureControls provides canvasGestureControls,
-        LocalToolbarScaleControls provides toolbarScaleControls
+        LocalToolbarScaleControls provides toolbarScaleControls,
+        LocalGameQuickSettingsControls provides quickSettingsControls
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize()
@@ -639,11 +658,12 @@ private fun DrawableAppRoot(
                         onSetAutoStartMultiplayerTimer = viewModel::setAutoStartMultiplayerTimer,
                         onSetDefaultTimerMinutes = viewModel::setDefaultTimerMinutes,
                         onSetTwoFingerPanZoomEnabled = viewModel::setTwoFingerPanZoomEnabled,
-                        onSetToolbarScale = viewModel::setToolbarScale,
+                        onSetZoomControlsMinimizedByDefault = viewModel::setZoomControlsMinimizedByDefault,
+                        onSetToolbarHeightFraction = viewModel::setToolbarHeightFraction,
                         onSetToolbarDragResizeEnabled = viewModel::setToolbarDragResizeEnabled,
                         onCheckForUpdate = { viewModel.checkForGitHubUpdate() },
                         onDownloadUpdate = viewModel::downloadGitHubUpdate,
-                        onNavigateBack = viewModel::navigateToModeSelect
+                        onNavigateBack = viewModel::navigateBackFromSettings
                     )
                 }
             }
@@ -683,6 +703,24 @@ private fun DrawableAppRoot(
                     onTogglePause = viewModel::toggleTimerPause,
                     onResetTimer = { resetSec -> viewModel.resetTimerToPaused(resetSec) },
                     onDismiss = { showTimerDialog = false }
+                )
+            }
+
+            if (showInGameQuickSettings) {
+                InGameQuickSettingsDialog(
+                    soundSettings = soundSettings,
+                    onSetToolbarHeightFraction = viewModel::setToolbarHeightFraction,
+                    onSetToolbarDragResizeEnabled = viewModel::setToolbarDragResizeEnabled,
+                    onSetZoomControlsMinimizedByDefault = viewModel::setZoomControlsMinimizedByDefault,
+                    onSetTwoFingerPanZoomEnabled = viewModel::setTwoFingerPanZoomEnabled,
+                    onSetThemeMode = viewModel::setThemeMode,
+                    onSetHurraySoundEnabled = viewModel::setHurraySoundEnabled,
+                    onSetTapPopSoundEnabled = viewModel::setTapPopSoundEnabled,
+                    onOpenAllSettings = {
+                        showInGameQuickSettings = false
+                        viewModel.navigateToSettings()
+                    },
+                    onDismiss = { showInGameQuickSettings = false }
                 )
             }
 

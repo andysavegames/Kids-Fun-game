@@ -28,6 +28,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AlternateEmail
 import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -44,11 +45,13 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.SettingsBrightness
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -81,11 +84,14 @@ import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import com.example.R
 import com.example.settings.AppThemeMode
+import com.example.settings.COMPACT_TOOLBAR_HEIGHT_FRACTION
 import com.example.settings.CelebrationSoundStyle
-import com.example.settings.DEFAULT_TOOLBAR_SCALE
-import com.example.settings.MAX_TOOLBAR_SCALE
-import com.example.settings.MIN_TOOLBAR_SCALE
+import com.example.settings.DEFAULT_TOOLBAR_HEIGHT_FRACTION
+import com.example.settings.MAX_TOOLBAR_HEIGHT_FRACTION
+import com.example.settings.MIN_TOOLBAR_HEIGHT_FRACTION
+import com.example.settings.STANDARD_TOOLBAR_HEIGHT_FRACTION
 import com.example.settings.SoundSettings
+import com.example.settings.TALL_TOOLBAR_HEIGHT_FRACTION
 import com.example.update.GitHubUpdateManager
 import com.example.update.UpdateUiState
 import java.util.Locale
@@ -120,7 +126,8 @@ fun SettingsScreen(
     onSetAutoStartMultiplayerTimer: (Boolean) -> Unit,
     onSetDefaultTimerMinutes: (Int) -> Unit,
     onSetTwoFingerPanZoomEnabled: (Boolean) -> Unit,
-    onSetToolbarScale: (Float) -> Unit,
+    onSetZoomControlsMinimizedByDefault: (Boolean) -> Unit,
+    onSetToolbarHeightFraction: (Float) -> Unit,
     onSetToolbarDragResizeEnabled: (Boolean) -> Unit,
     onCheckForUpdate: () -> Unit,
     onDownloadUpdate: () -> Unit,
@@ -338,11 +345,13 @@ fun SettingsScreen(
                 AppearanceGroupContent(
                     selectedMode = soundSettings.themeMode,
                     twoFingerPanZoomEnabled = soundSettings.twoFingerPanZoomEnabled,
-                    toolbarScale = soundSettings.toolbarScale,
+                    zoomControlsMinimizedByDefault = soundSettings.zoomControlsMinimizedByDefault,
+                    toolbarHeightFraction = soundSettings.toolbarHeightFraction,
                     toolbarDragResizeEnabled = soundSettings.toolbarDragResizeEnabled,
                     onSelectMode = onSetThemeMode,
                     onSetTwoFingerPanZoomEnabled = onSetTwoFingerPanZoomEnabled,
-                    onSetToolbarScale = onSetToolbarScale,
+                    onSetZoomControlsMinimizedByDefault = onSetZoomControlsMinimizedByDefault,
+                    onSetToolbarHeightFraction = onSetToolbarHeightFraction,
                     onSetToolbarDragResizeEnabled = onSetToolbarDragResizeEnabled,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -496,15 +505,17 @@ private fun SettingsGroupCard(
 private fun AppearanceGroupContent(
     selectedMode: AppThemeMode,
     twoFingerPanZoomEnabled: Boolean,
-    toolbarScale: Float,
+    zoomControlsMinimizedByDefault: Boolean,
+    toolbarHeightFraction: Float,
     toolbarDragResizeEnabled: Boolean,
     onSelectMode: (AppThemeMode) -> Unit,
     onSetTwoFingerPanZoomEnabled: (Boolean) -> Unit,
-    onSetToolbarScale: (Float) -> Unit,
+    onSetZoomControlsMinimizedByDefault: (Boolean) -> Unit,
+    onSetToolbarHeightFraction: (Float) -> Unit,
     onSetToolbarDragResizeEnabled: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val scalePercent = (toolbarScale * 100f).roundToInt()
+    val heightPercent = (toolbarHeightFraction * 100f).roundToInt()
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -679,21 +690,21 @@ private fun AppearanceGroupContent(
                             color = MaterialTheme.colorScheme.primaryContainer
                         ) {
                             Text(
-                                text = "$scalePercent%",
+                                text = "$heightPercent%",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier
                                     .padding(horizontal = 14.dp, vertical = 6.dp)
-                                    .testTag("settings_toolbar_scale_value")
+                                    .testTag("settings_toolbar_height_value")
                             )
                         }
                         FilledTonalButton(
-                            onClick = { onSetToolbarScale(DEFAULT_TOOLBAR_SCALE) },
-                            enabled = kotlin.math.abs(toolbarScale - DEFAULT_TOOLBAR_SCALE) > 0.01f,
+                            onClick = { onSetToolbarHeightFraction(DEFAULT_TOOLBAR_HEIGHT_FRACTION) },
+                            enabled = kotlin.math.abs(toolbarHeightFraction - DEFAULT_TOOLBAR_HEIGHT_FRACTION) > 0.01f,
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
-                                .testTag("settings_toolbar_scale_reset")
+                                .testTag("settings_toolbar_height_reset")
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Refresh,
@@ -706,14 +717,76 @@ private fun AppearanceGroupContent(
                     }
                 }
 
-                Slider(
-                    value = toolbarScale,
-                    onValueChange = { onSetToolbarScale(it) },
-                    valueRange = MIN_TOOLBAR_SCALE..MAX_TOOLBAR_SCALE,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("settings_toolbar_scale_slider")
-                )
+                // Quick - / Slider / + Vertical Height Adjustment Row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    val canShrink = toolbarHeightFraction > MIN_TOOLBAR_HEIGHT_FRACTION + 0.01f
+                    val canGrow = toolbarHeightFraction < MAX_TOOLBAR_HEIGHT_FRACTION - 0.01f
+
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (canShrink) MaterialTheme.colorScheme.primaryContainer
+                                else MaterialTheme.colorScheme.surfaceVariant
+                            )
+                            .clickable(enabled = canShrink) {
+                                onSetToolbarHeightFraction(
+                                    (toolbarHeightFraction - 0.05f)
+                                        .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
+                                )
+                            }
+                            .testTag("settings_toolbar_height_decrease"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Remove,
+                            contentDescription = stringResource(R.string.toolbar_height_decrease),
+                            tint = if (canShrink) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+
+                    Slider(
+                        value = toolbarHeightFraction,
+                        onValueChange = { onSetToolbarHeightFraction(it) },
+                        valueRange = MIN_TOOLBAR_HEIGHT_FRACTION..MAX_TOOLBAR_HEIGHT_FRACTION,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("settings_toolbar_height_slider")
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (canGrow) MaterialTheme.colorScheme.primaryContainer
+                                else MaterialTheme.colorScheme.surfaceVariant
+                            )
+                            .clickable(enabled = canGrow) {
+                                onSetToolbarHeightFraction(
+                                    (toolbarHeightFraction + 0.05f)
+                                        .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
+                                )
+                            }
+                            .testTag("settings_toolbar_height_increase"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Add,
+                            contentDescription = stringResource(R.string.toolbar_height_increase),
+                            tint = if (canGrow) MaterialTheme.colorScheme.onPrimaryContainer
+                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -721,14 +794,26 @@ private fun AppearanceGroupContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     val presets = listOf(
-                        Triple(stringResource(R.string.settings_toolbar_preset_compact), 0.85f, "compact"),
-                        Triple(stringResource(R.string.settings_toolbar_preset_default), 1.00f, "default"),
-                        Triple(stringResource(R.string.settings_toolbar_preset_large), 1.25f, "large")
+                        Triple(
+                            stringResource(R.string.settings_toolbar_preset_compact),
+                            COMPACT_TOOLBAR_HEIGHT_FRACTION,
+                            "compact"
+                        ),
+                        Triple(
+                            stringResource(R.string.settings_toolbar_preset_default),
+                            STANDARD_TOOLBAR_HEIGHT_FRACTION,
+                            "default"
+                        ),
+                        Triple(
+                            stringResource(R.string.settings_toolbar_preset_large),
+                            TALL_TOOLBAR_HEIGHT_FRACTION,
+                            "large"
+                        )
                     )
                     presets.forEach { (label, presetValue, tagKey) ->
-                        val isPresetSelected = kotlin.math.abs(toolbarScale - presetValue) < 0.03f
+                        val isPresetSelected = kotlin.math.abs(toolbarHeightFraction - presetValue) < 0.03f
                         FilledTonalButton(
-                            onClick = { onSetToolbarScale(presetValue) },
+                            onClick = { onSetToolbarHeightFraction(presetValue) },
                             colors = ButtonDefaults.filledTonalButtonColors(
                                 containerColor = if (isPresetSelected) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.surfaceVariant,
@@ -759,6 +844,7 @@ private fun AppearanceGroupContent(
             }
         }
 
+        // Canvas & Zoom Controls Card
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surface,
@@ -766,7 +852,20 @@ private fun AppearanceGroupContent(
             border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Box(modifier = Modifier.padding(10.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                SettingsSwitchRow(
+                    icon = Icons.Rounded.ZoomIn,
+                    title = stringResource(R.string.settings_zoom_minimized_title),
+                    description = stringResource(R.string.settings_zoom_minimized_desc),
+                    checked = zoomControlsMinimizedByDefault,
+                    onCheckedChange = onSetZoomControlsMinimizedByDefault,
+                    testTag = "settings_switch_zoom_minimized_default"
+                )
                 SettingsSwitchRow(
                     icon = Icons.Rounded.TouchApp,
                     title = stringResource(R.string.settings_two_finger_title),

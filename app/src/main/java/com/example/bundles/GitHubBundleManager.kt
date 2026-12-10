@@ -45,12 +45,12 @@ object GitHubBundleManager {
         "color-fill-bundle-9" to listOf("b9_001", "b9_021", "b9_031", "b9_051"),
         "color-fill-bundle-10" to listOf("b10_001", "b10_031", "b10_061", "b10_081"),
         "color-fill-bundle-11" to listOf("b11_001", "b11_021", "b11_061", "b11_091"),
-        "color-fill-bundle-12" to listOf("b12_001", "b12_011", "b12_021", "b12_061"),
-        "color-fill-bundle-13" to listOf("b13_001", "b13_011", "b13_032", "b13_091"),
-        "color-fill-bundle-14" to listOf("b14_001", "b14_042", "b14_071", "b14_091"),
+        "color-fill-bundle-12" to listOf("b12_001", "b12_012", "b12_031", "b12_061"),
+        "color-fill-bundle-13" to listOf("b13_001", "b13_011", "b13_032", "b13_061"),
+        "color-fill-bundle-14" to listOf("b14_001", "b14_011", "b14_041", "b14_071"),
         "color-fill-bundle-15" to listOf("b15_002", "b15_012", "b15_044", "b15_071"),
         "color-fill-bundle-16" to listOf("b16_002", "b16_021", "b16_044", "b16_071"),
-        "color-fill-bundle-17" to listOf("b17_001", "b17_011", "b17_031", "b17_041"),
+        "color-fill-bundle-17" to listOf("b17_001", "b17_011", "b17_031", "b17_071"),
         "color-fill-bundle-18" to listOf("b18_001", "b18_011", "b18_041", "b18_099"),
         "color-fill-bundle-19" to listOf("b19_001", "b19_011", "b19_041", "b19_071"),
         "color-fill-bundle-20" to listOf("b20_001", "b20_011", "b20_051", "b20_081")
@@ -288,15 +288,15 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-12",
             title = "Medium Bundle 12: Wild Habitats & Wildlife Scenes",
-            subtitle = "100 Detailed Medium Wildlife Scenes • 10 Biomes",
-            description = "100 richer medium-level wildlife-in-habitat coloring pages across Savanna, Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Outback, Bamboo Highlands & Coastal Cliffs! Every scene pairs a distinct species with layered habitat details.",
+            subtitle = "100 Truly Unique Wild Habitats & Wildlife • 10 Biomes",
+            description = "100 genuinely unique Medium-level wildlife-in-habitat coloring pages with zero repeats — African Savanna, Tropical Rainforest, Alpine Peaks, Polar Tundra, Woodland Forest, Desert Canyons, River Wetlands, Australian Outback, Bamboo Highlands, and Coastal Cliffs!",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-12/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-12/images/b12_001.png",
-                "$RAW_BUNDLES_BASE/bundle-12/images/b12_011.png",
-                "$RAW_BUNDLES_BASE/bundle-12/images/b12_021.png",
+                "$RAW_BUNDLES_BASE/bundle-12/images/b12_012.png",
+                "$RAW_BUNDLES_BASE/bundle-12/images/b12_031.png",
                 "$RAW_BUNDLES_BASE/bundle-12/images/b12_061.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-12"].orEmpty(),
@@ -305,16 +305,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-13",
             title = "Medium Bundle 13: World Landmarks & Architecture",
-            subtitle = "100 Detailed Medium Landmarks • 10 Architectural Themes",
-            description = "100 medium-detail world landmarks & architectural coloring scenes — Eiffel Tower, Taj Mahal, Great Pyramids, Colosseum, Kyoto Pagoda, Golden Gate Bridge, Fairytale Castles, St. Basil Domes, Cozy World Houses, Grand Fountains, Ferris Wheels & Spaceport Towers!",
+            subtitle = "100 Truly Unique World Landmarks & Architecture • 10 Themes",
+            description = "100 genuinely unique Medium-level world landmarks & architectural coloring pages with zero repeats — European Icons, Asian Wonders, Ancient Civilizations, Americas & Modern, Castles & Fortresses, Bridges & Towers, Domes & Cathedrals, Cozy World Houses, Plazas & Gates, and Engineering Marvels!",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-13/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-13/images/b13_001.png",
                 "$RAW_BUNDLES_BASE/bundle-13/images/b13_011.png",
                 "$RAW_BUNDLES_BASE/bundle-13/images/b13_032.png",
-                "$RAW_BUNDLES_BASE/bundle-13/images/b13_091.png"
+                "$RAW_BUNDLES_BASE/bundle-13/images/b13_061.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-13"].orEmpty(),
             difficulty = BundleDifficulty.MEDIUM
@@ -322,16 +322,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-14",
             title = "Medium Bundle 14: Botanical Gardens & Floral Art",
-            subtitle = "100 Detailed Medium Botanical Pages • 10 Floral Themes",
-            description = "100 medium-detail botanical & floral art coloring pages — Roses & Peonies, Sunflowers & Meadows, Tropical Hibiscus & Orchids, Spring Tulips & Cherry Blossoms, Succulents & Terrariums, Lush Ferns, Fruit Orchard Branches, Zen Bonsai Trees, Woodland Mushrooms & Floral Wreaths!",
+            subtitle = "100 Truly Unique Botanical Gardens & Floral Art • 10 Themes",
+            description = "100 genuinely unique Medium-level botanical & floral coloring pages with zero duplicates — Roses & Peonies, Sunflowers & Meadows, Tropical & Exotic Blooms, Spring Bulbs & Blossoms, Succulents & Terrariums, Lush Leaves & Ferns, Fruit Orchard Branches, Zen Bonsai Trees, Woodland Mushrooms, and Floral Wreaths!",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-14/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-14/images/b14_001.png",
-                "$RAW_BUNDLES_BASE/bundle-14/images/b14_042.png",
-                "$RAW_BUNDLES_BASE/bundle-14/images/b14_071.png",
-                "$RAW_BUNDLES_BASE/bundle-14/images/b14_091.png"
+                "$RAW_BUNDLES_BASE/bundle-14/images/b14_011.png",
+                "$RAW_BUNDLES_BASE/bundle-14/images/b14_041.png",
+                "$RAW_BUNDLES_BASE/bundle-14/images/b14_071.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-14"].orEmpty(),
             difficulty = BundleDifficulty.MEDIUM
@@ -373,16 +373,16 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-17",
             title = "Medium Bundle 17: Rainforest Life & Jungle Canopy",
-            subtitle = "100 Detailed Medium Rainforest Drawings • 10 Jungle Themes",
-            description = "100 vibrant medium-detail rainforest coloring pages — Toucans & Macaws, Red-Eyed Tree Frogs, Jaguars & Ocelots, Hanging Sloths, Blue Morpho Butterflies, Jungle Waterfalls, River Dolphins, Chameleons, Hummingbirds & Tapirs!",
+            subtitle = "100 Truly Unique Rainforest & Jungle Drawings • 10 Jungle Themes",
+            description = "100 genuinely unique Medium-level rainforest coloring pages with zero repeats — Toucans & Macaws, Tree Frogs & Amphibians, Jaguars & Jungle Cats, Sloths & Canopy Monkeys, Morpho Butterflies & Beetles, Waterfalls & Canopy Bridges, Amazon River Life, Chameleons & Reptiles, Jungle Orchids & Hummingbirds, and Forest Floor Friends!",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-17/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-17/images/b17_001.png",
                 "$RAW_BUNDLES_BASE/bundle-17/images/b17_011.png",
                 "$RAW_BUNDLES_BASE/bundle-17/images/b17_031.png",
-                "$RAW_BUNDLES_BASE/bundle-17/images/b17_041.png"
+                "$RAW_BUNDLES_BASE/bundle-17/images/b17_071.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-17"].orEmpty(),
             difficulty = BundleDifficulty.MEDIUM
@@ -407,10 +407,10 @@ object GitHubBundleManager {
         RemoteBundleInfo(
             id = "color-fill-bundle-19",
             title = "Medium Bundle 19: Classic Vehicles & Vintage Rides",
-            subtitle = "100 Detailed Medium Vintage Vehicles • 10 Classic Themes",
-            description = "100 charming medium-detail vintage vehicle coloring pages — 1930s Roadsters, Retro Camper Vans, Classic Beetles, Double-Decker Buses, Stunt Biplanes, Italian Scooters, Farm Tractors, Paddle Steamboats, Ice Cream Trucks & Grand Prix Racers!",
+            subtitle = "100 Truly Unique Classic Vehicles & Vintage Rides • 10 Themes",
+            description = "100 genuinely unique Medium-level classic vehicle coloring pages with zero repeats — Vintage Roadsters, Retro Campers & Vans, Classic Beetles & City Cars, Double-Decker & City Buses, Vintage Biplanes, Retro Scooters, Farm Tractors & Pickups, Paddle Steamboats, Vintage Service Trucks, and Classic Grand Prix Racers!",
             itemCount = 100,
-            version = 1,
+            version = 3,
             manifestUrl = "$RAW_BUNDLES_BASE/bundle-19/manifest.json",
             previewUrls = listOf(
                 "$RAW_BUNDLES_BASE/bundle-19/images/b19_001.png",

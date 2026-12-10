@@ -191,8 +191,23 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         _uiState.update { it.copy(currentScreen = DrawableScreen.MODE_SELECT, winnerCelebration = null) }
     }
 
+    private var settingsReturnScreen: DrawableScreen = DrawableScreen.MODE_SELECT
+
     fun navigateToSettings() {
+        val current = _uiState.value.currentScreen
+        if (current != DrawableScreen.SETTINGS) {
+            settingsReturnScreen = current
+        }
         _uiState.update { it.copy(currentScreen = DrawableScreen.SETTINGS) }
+    }
+
+    fun navigateBackFromSettings() {
+        val target = if (settingsReturnScreen == DrawableScreen.SETTINGS) {
+            DrawableScreen.MODE_SELECT
+        } else {
+            settingsReturnScreen
+        }
+        _uiState.update { it.copy(currentScreen = target) }
     }
 
     fun openMultiplayerCountSelect() {
@@ -384,6 +399,10 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { soundSettingsRepository.setToolbarScale(scale) }
     }
 
+    fun setToolbarHeightFraction(fraction: Float) {
+        viewModelScope.launch { soundSettingsRepository.setToolbarHeightFraction(fraction) }
+    }
+
     fun setToolbarDragResizeEnabled(enabled: Boolean) {
         viewModelScope.launch { soundSettingsRepository.setToolbarDragResizeEnabled(enabled) }
     }
@@ -391,6 +410,15 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
     fun toggleToolbarDragResize() {
         val next = !soundSettings.value.toolbarDragResizeEnabled
         viewModelScope.launch { soundSettingsRepository.setToolbarDragResizeEnabled(next) }
+    }
+
+    fun setZoomControlsMinimizedByDefault(minimized: Boolean) {
+        viewModelScope.launch { soundSettingsRepository.setZoomControlsMinimizedByDefault(minimized) }
+    }
+
+    fun toggleZoomControlsMinimizedByDefault() {
+        val next = !soundSettings.value.zoomControlsMinimizedByDefault
+        viewModelScope.launch { soundSettingsRepository.setZoomControlsMinimizedByDefault(next) }
     }
 
     fun previewCelebrationSound() {
