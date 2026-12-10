@@ -334,7 +334,58 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-20/images/b20_051.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-20/images/b20_081.png"
       ]
+    },
+    {
+      "id": "color-fill-bundle-21",
+      "title": "Color Fill Bundle 21: Cute Computers & Tech Buddies",
+      "subtitle": "100 Adorable Kawaii Computer Parts & Tech Buddies \u2022 10 Themes",
+      "description": "100 super-cute kawaii computer parts & tech buddy coloring pages with zero repeats \u2014 Cute Monitors & Screens, Laptops & Tablets, Mice & Keyboards, CPU & Computer Brains, Storage & Drives, Desktop Towers, Audio & Printers, Wi-Fi & Gadgets, Coding Friends, and Classroom Tech!",
+      "difficulty": "normal",
+      "itemCount": 100,
+      "version": 2,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_031.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_061.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-22",
+      "title": "Color Fill Bundle 22: Computer Hardware & Digital Studio",
+      "subtitle": "100 Studio-Grade Computer Hardware & Tech Pages \u2022 10 Themes",
+      "description": "100 detailed Medium-level computer hardware & digital studio coloring pages with zero repeats \u2014 Desktop Workstations, Custom PC Towers, CPUs & GPUs, Laptops & Tablets, Mechanical Keyboards & Mice, Audio & Streaming Gear, Networking & Servers, Printers & 3D Makers, Retro Computers, and Robotics & Coding Labs!",
+      "difficulty": "medium",
+      "itemCount": 100,
+      "version": 2,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_022.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_041.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_061.png"
+      ]
+    },
+    {
+      "id": "color-fill-bundle-23",
+      "title": "Hard Bundle 23: Computer Architecture & Circuit Engineering",
+      "subtitle": "100 Intricate Engineering Blueprints & Cutaways \u2022 10 Themes",
+      "description": "100 genuinely unique, intricate Hard-level computer architecture & circuit engineering coloring pages \u2014 Silicon Dies & Quantum Chandeliers, Multi-Layer PCBs, Watercooling Cutaways, Optical & Storage Mechanics, Hyperscale Data Centers, Historic Computing Machines, Robotics & Actuators, Network Engineering, Audio DSP, and Future Tech!",
+      "difficulty": "hard",
+      "itemCount": 100,
+      "version": 2,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_007.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_045.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_061.png"
+      ]
     }
   ],
-  "catalogVersion": 39
+  "catalogVersion": 45
 }

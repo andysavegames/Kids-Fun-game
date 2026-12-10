@@ -49,7 +49,10 @@ object BundleOneDrawingEngine {
         "color-fill-bundle-17" to "bundle_17_recipes.json",
         "color-fill-bundle-18" to "bundle_18_recipes.json",
         "color-fill-bundle-19" to "bundle_19_recipes.json",
-        "color-fill-bundle-20" to "bundle_20_recipes.json"
+        "color-fill-bundle-20" to "bundle_20_recipes.json",
+        "color-fill-bundle-21" to "bundle_21_recipes.json",
+        "color-fill-bundle-22" to "bundle_22_recipes.json",
+        "color-fill-bundle-23" to "bundle_23_recipes.json"
     )
 
     private val prefixToBundleId = mapOf(
@@ -72,7 +75,10 @@ object BundleOneDrawingEngine {
         "b17_" to "color-fill-bundle-17",
         "b18_" to "color-fill-bundle-18",
         "b19_" to "color-fill-bundle-19",
-        "b20_" to "color-fill-bundle-20"
+        "b20_" to "color-fill-bundle-20",
+        "b21_" to "color-fill-bundle-21",
+        "b22_" to "color-fill-bundle-22",
+        "b23_" to "color-fill-bundle-23"
     )
 
     private val cachedByBundle = ConcurrentHashMap<String, List<OfflineBundleRecipe>>()

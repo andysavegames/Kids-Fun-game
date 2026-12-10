@@ -1,0 +1,611 @@
+{
+  "bundleId": "color-fill-bundle-22",
+  "title": "Color Fill Bundle 22: Computer Hardware & Digital Studio",
+  "subtitle": "100 Studio-Grade Computer Hardware & Tech Pages \u2022 10 Themes",
+  "description": "100 detailed Medium-level computer hardware & digital studio coloring pages with zero repeats \u2014 Desktop Workstations, Custom PC Towers, CPUs & GPUs, Laptops & Tablets, Mechanical Keyboards & Mice, Audio & Streaming Gear, Networking & Servers, Printers & 3D Makers, Retro Computers, and Robotics & Coding Labs!",
+  "difficulty": "medium",
+  "version": 2,
+  "itemCount": 100,
+  "items": [
+    {
+      "id": "b22_001",
+      "title": "Dual-Monitor Developer Desk",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_001.png"
+    },
+    {
+      "id": "b22_002",
+      "title": "Cozy Window Coding Corner",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_002.png"
+    },
+    {
+      "id": "b22_003",
+      "title": "Ultrawide Creative Studio Desk",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_003.png"
+    },
+    {
+      "id": "b22_004",
+      "title": "Vertical Split-Screen Coder Setup",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_004.png"
+    },
+    {
+      "id": "b22_005",
+      "title": "Standing Ergonomic Tech Desk",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_005.png"
+    },
+    {
+      "id": "b22_006",
+      "title": "Triple-Monitor Flight Sim Cockpit",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_006.png"
+    },
+    {
+      "id": "b22_007",
+      "title": "Minimalist All-in-One Studio",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_007.png"
+    },
+    {
+      "id": "b22_008",
+      "title": "Isometric L-Shaped Home Office",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_008.png"
+    },
+    {
+      "id": "b22_009",
+      "title": "Architect CAD Drafting Desk",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_009.png"
+    },
+    {
+      "id": "b22_010",
+      "title": "Classroom Computer Lab Bench",
+      "category": "Desktop Workstations & Desks",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_010.png"
+    },
+    {
+      "id": "b22_011",
+      "title": "Tempered Glass Gaming Tower",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_011.png"
+    },
+    {
+      "id": "b22_012",
+      "title": "Open-Frame Showcase Test Bench",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_012.png"
+    },
+    {
+      "id": "b22_013",
+      "title": "Compact Mini-ITX Cube Rig",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_013.png"
+    },
+    {
+      "id": "b22_014",
+      "title": "Dual-Chamber Panoramic Case",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_014.png"
+    },
+    {
+      "id": "b22_015",
+      "title": "Liquid-Cooled Custom Loop Tower",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_015.png"
+    },
+    {
+      "id": "b22_016",
+      "title": "Retro 1990s Beige Tower & CRT",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_016.png"
+    },
+    {
+      "id": "b22_017",
+      "title": "Silent Workstation Aluminum Tower",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_017.png"
+    },
+    {
+      "id": "b22_018",
+      "title": "Wall-Mounted Showcase PC Frame",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_018.png"
+    },
+    {
+      "id": "b22_019",
+      "title": "Portable LAN-Party Carry Rig",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_019.png"
+    },
+    {
+      "id": "b22_020",
+      "title": "Rackmount Studio Blade Chassis",
+      "category": "PC Towers & Custom Builds",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_020.png"
+    },
+    {
+      "id": "b22_021",
+      "title": "Multi-Core Desktop CPU Package",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_021.png"
+    },
+    {
+      "id": "b22_022",
+      "title": "ATX Full-Size Motherboard Layout",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_022.png"
+    },
+    {
+      "id": "b22_023",
+      "title": "Triple-Fan Flagship Graphics Card",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_023.png"
+    },
+    {
+      "id": "b22_024",
+      "title": "Twin-Stick Heatsink RAM Modules",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_024.png"
+    },
+    {
+      "id": "b22_025",
+      "title": "Dual-Tower Air CPU Cooler",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_025.png"
+    },
+    {
+      "id": "b22_026",
+      "title": "All-in-One Liquid CPU Cooler",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_026.png"
+    },
+    {
+      "id": "b22_027",
+      "title": "Modular ATX Power Supply Unit",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_027.png"
+    },
+    {
+      "id": "b22_028",
+      "title": "High-Speed NVMe M.2 SSD Module",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_028.png"
+    },
+    {
+      "id": "b22_029",
+      "title": "Open-Platter Mechanical Hard Drive",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_029.png"
+    },
+    {
+      "id": "b22_030",
+      "title": "High-Airflow RGB Case Fan Assembly",
+      "category": "Processors, Motherboards & Core Parts",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_030.png"
+    },
+    {
+      "id": "b22_031",
+      "title": "Sleek Aluminum Ultrabook Laptop",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_031.png"
+    },
+    {
+      "id": "b22_032",
+      "title": "Rugged Field Engineering Laptop",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_032.png"
+    },
+    {
+      "id": "b22_033",
+      "title": "Dual-Screen Creator Pro Laptop",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_033.png"
+    },
+    {
+      "id": "b22_034",
+      "title": "360-Degree Convertible Stylus Laptop",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_034.png"
+    },
+    {
+      "id": "b22_035",
+      "title": "Pro Tablet on Floating Magnetic Stand",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_035.png"
+    },
+    {
+      "id": "b22_036",
+      "title": "Artist Pen-Display Drawing Pad",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_036.png"
+    },
+    {
+      "id": "b22_037",
+      "title": "Handheld PC Gaming Console",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_037.png"
+    },
+    {
+      "id": "b22_038",
+      "title": "E-Ink Digital Notebook Tablet",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_038.png"
+    },
+    {
+      "id": "b22_039",
+      "title": "Foldable Dual-Panel Pocket Computer",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_039.png"
+    },
+    {
+      "id": "b22_040",
+      "title": "Laptop Cooling Pad & Docking Stand",
+      "category": "Laptops, Tablets & Mobile Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_040.png"
+    },
+    {
+      "id": "b22_041",
+      "title": "Custom 75% Mechanical Keyboard",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_041.png"
+    },
+    {
+      "id": "b22_042",
+      "title": "Split Ergonomic Tenting Keyboard",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_042.png"
+    },
+    {
+      "id": "b22_043",
+      "title": "Mechanical Key Switch Cutaway",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_043.png"
+    },
+    {
+      "id": "b22_044",
+      "title": "Ergonomic Vertical Wireless Mouse",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_044.png"
+    },
+    {
+      "id": "b22_045",
+      "title": "Ultralight Honeycomb Gaming Mouse",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_045.png"
+    },
+    {
+      "id": "b22_046",
+      "title": "Studio Precision Trackball Mouse",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_046.png"
+    },
+    {
+      "id": "b22_047",
+      "title": "Macro Stream Deck Control Pad",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_047.png"
+    },
+    {
+      "id": "b22_048",
+      "title": "Video Editor Jog-Shuttle Console",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_048.png"
+    },
+    {
+      "id": "b22_049",
+      "title": "Trackpad & Wireless Keypad Pair",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_049.png"
+    },
+    {
+      "id": "b22_050",
+      "title": "Pro Flight Joystick & Throttle Quadrant",
+      "category": "Keyboards, Mice & Input Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_050.png"
+    },
+    {
+      "id": "b22_051",
+      "title": "Studio Condenser Microphone on Boom Arm",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_051.png"
+    },
+    {
+      "id": "b22_052",
+      "title": "Open-Back Studio Monitor Headphones",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_052.png"
+    },
+    {
+      "id": "b22_053",
+      "title": "USB Audio Interface & Preamp Box",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_053.png"
+    },
+    {
+      "id": "b22_054",
+      "title": "Dual-Speaker Bookshelf Studio Monitors",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_054.png"
+    },
+    {
+      "id": "b22_055",
+      "title": "4K Ring-Light Streaming Webcam Rig",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_055.png"
+    },
+    {
+      "id": "b22_056",
+      "title": "Broadcast Audio Mixer & Fader Deck",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_056.png"
+    },
+    {
+      "id": "b22_057",
+      "title": "Wireless Gaming Headset & Base Dock",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_057.png"
+    },
+    {
+      "id": "b22_058",
+      "title": "Desktop Soundbar & Under-Desk Subwoofer",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_058.png"
+    },
+    {
+      "id": "b22_059",
+      "title": "Acoustic Studio Wall Panel & Pop Booth",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_059.png"
+    },
+    {
+      "id": "b22_060",
+      "title": "Portable Digital Field Audio Recorder",
+      "category": "Audio, Microphones & Streaming Gear",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_060.png"
+    },
+    {
+      "id": "b22_061",
+      "title": "Multi-Antenna Wi-Fi 7 Gaming Router",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_061.png"
+    },
+    {
+      "id": "b22_062",
+      "title": "Mesh Wi-Fi Pod Trio Setup",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_062.png"
+    },
+    {
+      "id": "b22_063",
+      "title": "4-Bay Desktop NAS Storage Vault",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_063.png"
+    },
+    {
+      "id": "b22_064",
+      "title": "24-Port Managed Ethernet Switch",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_064.png"
+    },
+    {
+      "id": "b22_065",
+      "title": "Data Center 42U Server Rack Cabinet",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_065.png"
+    },
+    {
+      "id": "b22_066",
+      "title": "Fiber-Optic Patch Panel & Transceivers",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_066.png"
+    },
+    {
+      "id": "b22_067",
+      "title": "Hardware Firewall & VPN Security Box",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_067.png"
+    },
+    {
+      "id": "b22_068",
+      "title": "Uninterruptible Power Supply (UPS) Tower",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_068.png"
+    },
+    {
+      "id": "b22_069",
+      "title": "Satellite Broadband Dish & Modem Kit",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_069.png"
+    },
+    {
+      "id": "b22_070",
+      "title": "Smart-Home IoT Hub & Sensor Array",
+      "category": "Networking, Servers & Cloud Hardware",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_070.png"
+    },
+    {
+      "id": "b22_071",
+      "title": "CoreXY 3D Filament Printer",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_071.png"
+    },
+    {
+      "id": "b22_072",
+      "title": "Resin SLA 3D Printer with UV Hood",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_072.png"
+    },
+    {
+      "id": "b22_073",
+      "title": "Desktop Laser Cutter & Engraver",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_073.png"
+    },
+    {
+      "id": "b22_074",
+      "title": "All-in-One Inkjet Photo Printer",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_074.png"
+    },
+    {
+      "id": "b22_075",
+      "title": "Wide-Format Architect Plotter Printer",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_075.png"
+    },
+    {
+      "id": "b22_076",
+      "title": "Flatbed Document & Photo Scanner",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_076.png"
+    },
+    {
+      "id": "b22_077",
+      "title": "Thermal Shipping Label Printer",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_077.png"
+    },
+    {
+      "id": "b22_078",
+      "title": "Handheld 3D Object Laser Scanner",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_078.png"
+    },
+    {
+      "id": "b22_079",
+      "title": "CNC Desktop Wood & PCB Milling Rig",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_079.png"
+    },
+    {
+      "id": "b22_080",
+      "title": "3D Printing Pen & Filament Spool Rack",
+      "category": "Printers, Scanners & 3D Makers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_080.png"
+    },
+    {
+      "id": "b22_081",
+      "title": "1984 Classic All-in-One Macintosh Box",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_081.png"
+    },
+    {
+      "id": "b22_082",
+      "title": "1980s Home Computer & Cassette Deck",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_082.png"
+    },
+    {
+      "id": "b22_083",
+      "title": "1970s Mainframe Reel-to-Reel Tape Drive",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_083.png"
+    },
+    {
+      "id": "b22_084",
+      "title": "1990s Translucent Colored CRT Desktop",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_084.png"
+    },
+    {
+      "id": "b22_085",
+      "title": "Vintage 5.25 & 3.5-Inch Floppy Disk Set",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_085.png"
+    },
+    {
+      "id": "b22_086",
+      "title": "Retro Dual-Monitor CRT LAN Party Desk",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_086.png"
+    },
+    {
+      "id": "b22_087",
+      "title": "Classic Mechanical Punch-Card Reader",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_087.png"
+    },
+    {
+      "id": "b22_088",
+      "title": "Early 2000s Flip-Top Pocket PDA",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_088.png"
+    },
+    {
+      "id": "b22_089",
+      "title": "Classic 1980s Dot-Matrix Tractor Printer",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_089.png"
+    },
+    {
+      "id": "b22_090",
+      "title": "Vintage Acoustic Coupler Telephone Modem",
+      "category": "Retro & Historic Computers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_090.png"
+    },
+    {
+      "id": "b22_091",
+      "title": "Single-Board Computer Microcontroller",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_091.png"
+    },
+    {
+      "id": "b22_092",
+      "title": "Breadboard LED & Resistor Circuit Lab",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_092.png"
+    },
+    {
+      "id": "b22_093",
+      "title": "Desktop 6-Axis Robotic Gripper Arm",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_093.png"
+    },
+    {
+      "id": "b22_094",
+      "title": "Autonomous Wheeled Coding Rover Bot",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_094.png"
+    },
+    {
+      "id": "b22_095",
+      "title": "VR Headset & Dual Motion Controllers",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_095.png"
+    },
+    {
+      "id": "b22_096",
+      "title": "Digital Oscilloscope & Test Probes",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_096.png"
+    },
+    {
+      "id": "b22_097",
+      "title": "Precision Soldering Station & PCB Vise",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_097.png"
+    },
+    {
+      "id": "b22_098",
+      "title": "Programmable Quadcopter Camera Drone",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_098.png"
+    },
+    {
+      "id": "b22_099",
+      "title": "Smartwatch & Fitness Sensor Teardown",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_099.png"
+    },
+    {
+      "id": "b22_100",
+      "title": "Classroom STEM Coding & Robotics Table",
+      "category": "Robotics, Coding & Maker Labs",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-22/images/b22_100.png"
+    }
+  ]
+}

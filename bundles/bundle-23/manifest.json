@@ -1,0 +1,611 @@
+{
+  "bundleId": "color-fill-bundle-23",
+  "title": "Hard Bundle 23: Computer Architecture & Circuit Engineering",
+  "subtitle": "100 Intricate Engineering Blueprints & Cutaways \u2022 10 Themes",
+  "description": "100 genuinely unique, intricate Hard-level computer architecture & circuit engineering coloring pages \u2014 Silicon Dies & Quantum Chandeliers, Multi-Layer PCBs, Watercooling Cutaways, Optical & Storage Mechanics, Hyperscale Data Centers, Historic Computing Machines, Robotics & Actuators, Network Engineering, Audio DSP, and Future Tech!",
+  "difficulty": "hard",
+  "version": 2,
+  "itemCount": 100,
+  "items": [
+    {
+      "id": "b23_001",
+      "title": "Multi-Core CPU Silicon Die Floorplan",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_001.png"
+    },
+    {
+      "id": "b23_002",
+      "title": "300mm Photolithography Silicon Wafer",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_002.png"
+    },
+    {
+      "id": "b23_003",
+      "title": "3D Stacked HBM Chiplet Interposer",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_003.png"
+    },
+    {
+      "id": "b23_004",
+      "title": "Flagship GPU Shader Matrix Blueprint",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_004.png"
+    },
+    {
+      "id": "b23_005",
+      "title": "EUV Lithography Optics & Wafer Stage",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_005.png"
+    },
+    {
+      "id": "b23_006",
+      "title": "CPU LGA Pin Grid & Socket Retention",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_006.png"
+    },
+    {
+      "id": "b23_007",
+      "title": "Quantum Computing Cryogenic Chandelier",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_007.png"
+    },
+    {
+      "id": "b23_008",
+      "title": "FPGA Configurable Logic Array Fabric",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_008.png"
+    },
+    {
+      "id": "b23_009",
+      "title": "Neuromorphic AI Brain-Chip Architecture",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_009.png"
+    },
+    {
+      "id": "b23_010",
+      "title": "FinFET Nanoscale Transistor Cross-Section",
+      "category": "Silicon Chips & Microarchitecture Blueprints",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_010.png"
+    },
+    {
+      "id": "b23_011",
+      "title": "E-ATX Flagship Server Motherboard Blueprint",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_011.png"
+    },
+    {
+      "id": "b23_012",
+      "title": "Multi-Layer PCB Trace & Via Cross-Section",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_012.png"
+    },
+    {
+      "id": "b23_013",
+      "title": "Digital Logic Gate Adder Schematic",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_013.png"
+    },
+    {
+      "id": "b23_014",
+      "title": "16-Phase VRM Power Delivery Circuitry",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_014.png"
+    },
+    {
+      "id": "b23_015",
+      "title": "High-Speed PCIe 5.0 Expansion Bus Cutaway",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_015.png"
+    },
+    {
+      "id": "b23_016",
+      "title": "BGA Chip Soldering & Reballing Grid",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_016.png"
+    },
+    {
+      "id": "b23_017",
+      "title": "Open-Source Microcontroller PCB Blueprint",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_017.png"
+    },
+    {
+      "id": "b23_018",
+      "title": "Modular Power Supply Internal Circuitry",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_018.png"
+    },
+    {
+      "id": "b23_019",
+      "title": "Audio DAC & Vacuum Tube Preamp PCB",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_019.png"
+    },
+    {
+      "id": "b23_020",
+      "title": "RF Wireless Transceiver & Trace Antenna",
+      "category": "Motherboards, Circuits & PCB Engineering",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_020.png"
+    },
+    {
+      "id": "b23_021",
+      "title": "Hard-Line Dual-Loop Watercooled PC Cutaway",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_021.png"
+    },
+    {
+      "id": "b23_022",
+      "title": "GPU Vapor Chamber & Triple-Fan Exploded",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_022.png"
+    },
+    {
+      "id": "b23_023",
+      "title": "Dual-Tower 6-Heatpipe CPU Cooler Cutaway",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_023.png"
+    },
+    {
+      "id": "b23_024",
+      "title": "Server-Grade Immersion Cooling Tank Rig",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_024.png"
+    },
+    {
+      "id": "b23_025",
+      "title": "360mm Copper Radiator & Fan Cross-Section",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_025.png"
+    },
+    {
+      "id": "b23_026",
+      "title": "Custom Distro-Plate Waterway Manifold",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_026.png"
+    },
+    {
+      "id": "b23_027",
+      "title": "Magnetic-Levitation Fan Exploded Assembly",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_027.png"
+    },
+    {
+      "id": "b23_028",
+      "title": "Laptop Vapor-Chamber & Blower Internals",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_028.png"
+    },
+    {
+      "id": "b23_029",
+      "title": "Phase-Change Sub-Zero Compressor Cooler",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_029.png"
+    },
+    {
+      "id": "b23_030",
+      "title": "Peltier Thermoelectric Cryo-Cooler Array",
+      "category": "Extreme Cooling & Mechanical PC Cutaways",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_030.png"
+    },
+    {
+      "id": "b23_031",
+      "title": "Multi-Platter Enterprise Hard Drive Cutaway",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_031.png"
+    },
+    {
+      "id": "b23_032",
+      "title": "Blu-Ray Optical Laser Pickup Mechanism",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_032.png"
+    },
+    {
+      "id": "b23_033",
+      "title": "3D V-NAND Flash Memory Staircase Array",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_033.png"
+    },
+    {
+      "id": "b23_034",
+      "title": "8-Bay Rackmount RAID Storage Cutaway",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_034.png"
+    },
+    {
+      "id": "b23_035",
+      "title": "Enterprise LTO Tape Library Robot Vault",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_035.png"
+    },
+    {
+      "id": "b23_036",
+      "title": "Quad-NVMe PCIe Gen5 Active Carrier Card",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_036.png"
+    },
+    {
+      "id": "b23_037",
+      "title": "SDXC & CFexpress Card Internal Teardown",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_037.png"
+    },
+    {
+      "id": "b23_038",
+      "title": "Vintage Magnetic Core Memory Woven Matrix",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_038.png"
+    },
+    {
+      "id": "b23_039",
+      "title": "Holographic Glass Crystal Optical Storage",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_039.png"
+    },
+    {
+      "id": "b23_040",
+      "title": "Dual-Actuator Hard Drive Gimbal Macro",
+      "category": "Storage Mechanics & Optical Precision",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_040.png"
+    },
+    {
+      "id": "b23_041",
+      "title": "Hyperscale Data Center Cold-Aisle Corridor",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_041.png"
+    },
+    {
+      "id": "b23_042",
+      "title": "Exascale Liquid-Cooled Supercomputer Hall",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_042.png"
+    },
+    {
+      "id": "b23_043",
+      "title": "Subsea Underwater Data Center Vessel",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_043.png"
+    },
+    {
+      "id": "b23_044",
+      "title": "Modular Shipping-Container Edge Datacenter",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_044.png"
+    },
+    {
+      "id": "b23_045",
+      "title": "Submarine Transoceanic Fiber Cable Cutaway",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_045.png"
+    },
+    {
+      "id": "b23_046",
+      "title": "Satellite Constellation Ground Station",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_046.png"
+    },
+    {
+      "id": "b23_047",
+      "title": "8-GPU SXM AI Training Server Blueprint",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_047.png"
+    },
+    {
+      "id": "b23_048",
+      "title": "Data Center Chiller Plant & Cooling Towers",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_048.png"
+    },
+    {
+      "id": "b23_049",
+      "title": "Zero-Trust Biometric Server Vault Airlock",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_049.png"
+    },
+    {
+      "id": "b23_050",
+      "title": "Cloud Edge 5G Micro-Datacenter Tower",
+      "category": "Supercomputers & Hyperscale Data Centers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_050.png"
+    },
+    {
+      "id": "b23_051",
+      "title": "Babbage Analytical Engine Gearwork",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_051.png"
+    },
+    {
+      "id": "b23_052",
+      "title": "Enigma Cipher Rotor & Plugboard",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_052.png"
+    },
+    {
+      "id": "b23_053",
+      "title": "ENIAC Vacuum Tube Rack Array",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_053.png"
+    },
+    {
+      "id": "b23_054",
+      "title": "IBM Punch Card Tabulator Blueprint",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_054.png"
+    },
+    {
+      "id": "b23_055",
+      "title": "Apollo Guidance Computer Rope Memory",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_055.png"
+    },
+    {
+      "id": "b23_056",
+      "title": "PDP-11 Minicomputer Front Switch Panel",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_056.png"
+    },
+    {
+      "id": "b23_057",
+      "title": "Cray-1 Vector Supercomputer Horseshoe",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_057.png"
+    },
+    {
+      "id": "b23_058",
+      "title": "Mechanical Curta Stepped-Drum Calculator",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_058.png"
+    },
+    {
+      "id": "b23_059",
+      "title": "Cathode-Ray Tube Electron Gun Cutaway",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_059.png"
+    },
+    {
+      "id": "b23_060",
+      "title": "Teletype Paper-Tape Punch Mechanism",
+      "category": "Historic Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_060.png"
+    },
+    {
+      "id": "b23_061",
+      "title": "6-Axis Articulated Industrial Robot Arm",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_061.png"
+    },
+    {
+      "id": "b23_062",
+      "title": "Harmonic Drive Strain-Wave Gear Cutaway",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_062.png"
+    },
+    {
+      "id": "b23_063",
+      "title": "Brushless Gimbal & Optical Encoder Motor",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_063.png"
+    },
+    {
+      "id": "b23_064",
+      "title": "Autonomous LiDAR Spinning Turret Cutaway",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_064.png"
+    },
+    {
+      "id": "b23_065",
+      "title": "Quadruped Robot Hydraulic Actuator Leg",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_065.png"
+    },
+    {
+      "id": "b23_066",
+      "title": "CoreXY 3D Printer Extruder & Gantry",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_066.png"
+    },
+    {
+      "id": "b23_067",
+      "title": "5-Axis CNC Spindle & Ball-Screw Stage",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_067.png"
+    },
+    {
+      "id": "b23_068",
+      "title": "Bionic Myoelectric Prosthetic Hand Blueprint",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_068.png"
+    },
+    {
+      "id": "b23_069",
+      "title": "Planetary Mars Rover Avionics & Suspension",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_069.png"
+    },
+    {
+      "id": "b23_070",
+      "title": "Precision Delta Pick-and-Place PCB Robot",
+      "category": "Robotics & Actuators",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_070.png"
+    },
+    {
+      "id": "b23_071",
+      "title": "Core 400G Optical Backplane Switch Chassis",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_071.png"
+    },
+    {
+      "id": "b23_072",
+      "title": "Dense WDM Fiber Prism Multiplexer Blueprint",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_072.png"
+    },
+    {
+      "id": "b23_073",
+      "title": "Phased-Array 5G Millimeter-Wave Antenna",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_073.png"
+    },
+    {
+      "id": "b23_074",
+      "title": "Deep-Space Parabolic Dish Feed Horn",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_074.png"
+    },
+    {
+      "id": "b23_075",
+      "title": "Fiber-Optic Fusion Splicer Alignment Rig",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_075.png"
+    },
+    {
+      "id": "b23_076",
+      "title": "Software-Defined Radio Spectrum Analyzer",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_076.png"
+    },
+    {
+      "id": "b23_077",
+      "title": "Enterprise Fiber Patch Panel Cross-Connect",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_077.png"
+    },
+    {
+      "id": "b23_078",
+      "title": "Microwave Backhaul Horn & Waveguide Tower",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_078.png"
+    },
+    {
+      "id": "b23_079",
+      "title": "Silicon Photonics Mach-Zehnder Modulator",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_079.png"
+    },
+    {
+      "id": "b23_080",
+      "title": "Hardware Security Module Cryptographic Vault",
+      "category": "Network & Telecom",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_080.png"
+    },
+    {
+      "id": "b23_081",
+      "title": "Micro-OLED Stacked Pixel Substructure",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_081.png"
+    },
+    {
+      "id": "b23_082",
+      "title": "Full-Frame CMOS Image Sensor Microlens Grid",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_082.png"
+    },
+    {
+      "id": "b23_083",
+      "title": "Cinema Camera Optical Prism & Rolling Shutter",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_083.png"
+    },
+    {
+      "id": "b23_084",
+      "title": "Modular Analog Synthesizer Patch Matrix",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_084.png"
+    },
+    {
+      "id": "b23_085",
+      "title": "Planar Magnetic Headphone Transducer Cutaway",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_085.png"
+    },
+    {
+      "id": "b23_086",
+      "title": "Digital Storage Oscilloscope Circuit Bench",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_086.png"
+    },
+    {
+      "id": "b23_087",
+      "title": "Spatial VR Pancake-Lens Optical Stack",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_087.png"
+    },
+    {
+      "id": "b23_088",
+      "title": "Precision MEMS Gyroscope & Accelerometer Die",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_088.png"
+    },
+    {
+      "id": "b23_089",
+      "title": "Electronic Ink Microcapsule Display Cross-Section",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_089.png"
+    },
+    {
+      "id": "b23_090",
+      "title": "Broadcast Studio SDI Routing Matrix Console",
+      "category": "Displays & DSP",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_090.png"
+    },
+    {
+      "id": "b23_091",
+      "title": "Photonic Optical Neural Network Chip",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_091.png"
+    },
+    {
+      "id": "b23_092",
+      "title": "DNA Molecular Data Storage Microfluidic Lab",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_092.png"
+    },
+    {
+      "id": "b23_093",
+      "title": "Orbital Solar Space-Data-Center Satellite",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_093.png"
+    },
+    {
+      "id": "b23_094",
+      "title": "Carbon Nanotube Field-Effect Gate Lattice",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_094.png"
+    },
+    {
+      "id": "b23_095",
+      "title": "Trapped-Ion Quantum Laser Cavity Processor",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_095.png"
+    },
+    {
+      "id": "b23_096",
+      "title": "Brain-Computer Interface Micro-Electrode Array",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_096.png"
+    },
+    {
+      "id": "b23_097",
+      "title": "Wafer-Scale Single-Die AI Superchip System",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_097.png"
+    },
+    {
+      "id": "b23_098",
+      "title": "Graphene Spintronics Magnetic Logic Junction",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_098.png"
+    },
+    {
+      "id": "b23_099",
+      "title": "Cryogenic Superconducting Josephson Array",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_099.png"
+    },
+    {
+      "id": "b23_100",
+      "title": "Dyson-Ring Autonomous Compute Architecture",
+      "category": "Future Computing",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_100.png"
+    }
+  ]
+}

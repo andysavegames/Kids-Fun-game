@@ -53,7 +53,10 @@ object GitHubBundleManager {
         "color-fill-bundle-17" to listOf("b17_001", "b17_011", "b17_031", "b17_071"),
         "color-fill-bundle-18" to listOf("b18_001", "b18_011", "b18_041", "b18_099"),
         "color-fill-bundle-19" to listOf("b19_001", "b19_011", "b19_041", "b19_071"),
-        "color-fill-bundle-20" to listOf("b20_001", "b20_011", "b20_051", "b20_081")
+        "color-fill-bundle-20" to listOf("b20_001", "b20_011", "b20_051", "b20_081"),
+        "color-fill-bundle-21" to listOf("b21_001", "b21_021", "b21_031", "b21_061"),
+        "color-fill-bundle-22" to listOf("b22_001", "b22_022", "b22_041", "b22_061"),
+        "color-fill-bundle-23" to listOf("b23_001", "b23_007", "b23_045", "b23_061")
     )
 
     private val folderByBundleId = mapOf(
@@ -76,7 +79,10 @@ object GitHubBundleManager {
         "color-fill-bundle-17" to "bundle-17",
         "color-fill-bundle-18" to "bundle-18",
         "color-fill-bundle-19" to "bundle-19",
-        "color-fill-bundle-20" to "bundle-20"
+        "color-fill-bundle-20" to "bundle-20",
+        "color-fill-bundle-21" to "bundle-21",
+        "color-fill-bundle-22" to "bundle-22",
+        "color-fill-bundle-23" to "bundle-23"
     )
 
     private val knownDifficultyByBundleId = mapOf(
@@ -88,7 +94,9 @@ object GitHubBundleManager {
         "color-fill-bundle-17" to BundleDifficulty.MEDIUM,
         "color-fill-bundle-18" to BundleDifficulty.HARD,
         "color-fill-bundle-19" to BundleDifficulty.MEDIUM,
-        "color-fill-bundle-20" to BundleDifficulty.HARD
+        "color-fill-bundle-20" to BundleDifficulty.HARD,
+        "color-fill-bundle-22" to BundleDifficulty.MEDIUM,
+        "color-fill-bundle-23" to BundleDifficulty.HARD
     )
 
     fun resolveDifficulty(
@@ -436,6 +444,57 @@ object GitHubBundleManager {
                 "$RAW_BUNDLES_BASE/bundle-20/images/b20_081.png"
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-20"].orEmpty(),
+            difficulty = BundleDifficulty.HARD
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-21",
+            title = "Color Fill Bundle 21: Cute Computers & Tech Buddies",
+            subtitle = "100 Adorable Kawaii Computer Parts & Tech Buddies • 10 Themes",
+            description = "100 super-cute kawaii computer parts & tech buddy coloring pages with zero repeats — Cute Monitors & Screens, Laptops & Tablets, Mice & Keyboards, CPU & Computer Brains, Storage & Drives, Desktop Towers, Audio & Printers, Wi-Fi & Gadgets, Coding Friends, and Classroom Tech!",
+            itemCount = 100,
+            version = 2,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-21/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-21/images/b21_001.png",
+                "$RAW_BUNDLES_BASE/bundle-21/images/b21_021.png",
+                "$RAW_BUNDLES_BASE/bundle-21/images/b21_031.png",
+                "$RAW_BUNDLES_BASE/bundle-21/images/b21_061.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-21"].orEmpty(),
+            difficulty = BundleDifficulty.NORMAL
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-22",
+            title = "Color Fill Bundle 22: Computer Hardware & Digital Studio",
+            subtitle = "100 Studio-Grade Computer Hardware & Tech Pages • 10 Themes",
+            description = "100 detailed Medium-level computer hardware & digital studio coloring pages with zero repeats — Desktop Workstations, Custom PC Towers, CPUs & GPUs, Laptops & Tablets, Mechanical Keyboards & Mice, Audio & Streaming Gear, Networking & Servers, Printers & 3D Makers, Retro Computers, and Robotics & Coding Labs!",
+            itemCount = 100,
+            version = 2,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-22/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-22/images/b22_001.png",
+                "$RAW_BUNDLES_BASE/bundle-22/images/b22_022.png",
+                "$RAW_BUNDLES_BASE/bundle-22/images/b22_041.png",
+                "$RAW_BUNDLES_BASE/bundle-22/images/b22_061.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-22"].orEmpty(),
+            difficulty = BundleDifficulty.MEDIUM
+        ),
+        RemoteBundleInfo(
+            id = "color-fill-bundle-23",
+            title = "Hard Bundle 23: Computer Architecture & Circuit Engineering",
+            subtitle = "100 Intricate Engineering Blueprints & Cutaways • 10 Themes",
+            description = "100 genuinely unique, intricate Hard-level computer architecture & circuit engineering coloring pages — Silicon Dies & Quantum Chandeliers, Multi-Layer PCBs, Watercooling Cutaways, Optical & Storage Mechanics, Hyperscale Data Centers, Historic Computing Machines, Robotics & Actuators, Network Engineering, Audio DSP, and Future Tech!",
+            itemCount = 100,
+            version = 2,
+            manifestUrl = "$RAW_BUNDLES_BASE/bundle-23/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/bundle-23/images/b23_001.png",
+                "$RAW_BUNDLES_BASE/bundle-23/images/b23_007.png",
+                "$RAW_BUNDLES_BASE/bundle-23/images/b23_045.png",
+                "$RAW_BUNDLES_BASE/bundle-23/images/b23_061.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-23"].orEmpty(),
             difficulty = BundleDifficulty.HARD
         )
     )

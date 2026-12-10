@@ -31,6 +31,8 @@ KNOWN_DIFFICULTY = {
     "color-fill-bundle-18": "hard",
     "color-fill-bundle-19": "medium",
     "color-fill-bundle-20": "hard",
+    "color-fill-bundle-22": "medium",
+    "color-fill-bundle-23": "hard",
 }
 
 

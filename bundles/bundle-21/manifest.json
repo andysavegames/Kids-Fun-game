@@ -1,0 +1,611 @@
+{
+  "bundleId": "color-fill-bundle-21",
+  "title": "Color Fill Bundle 21: Cute Computers & Tech Buddies",
+  "subtitle": "100 Adorable Kawaii Computer Parts & Tech Buddies \u2022 10 Themes",
+  "description": "100 super-cute kawaii computer parts & tech buddy coloring pages with zero repeats \u2014 Cute Monitors & Screens, Laptops & Tablets, Mice & Keyboards, CPU & Computer Brains, Storage & Drives, Desktop Towers, Audio & Printers, Wi-Fi & Gadgets, Coding Friends, and Classroom Tech!",
+  "difficulty": "normal",
+  "version": 2,
+  "itemCount": 100,
+  "items": [
+    {
+      "id": "b21_001",
+      "title": "Smiling Desktop Monitor Buddy",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_001.png"
+    },
+    {
+      "id": "b21_002",
+      "title": "Sleepy CRT Retro Monitor",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_002.png"
+    },
+    {
+      "id": "b21_003",
+      "title": "Cat-Ear Kawaii Gaming Monitor",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_003.png"
+    },
+    {
+      "id": "b21_004",
+      "title": "Twin-Screen Bestie Monitors",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_004.png"
+    },
+    {
+      "id": "b21_005",
+      "title": "Heart-Screen Love Monitor",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_005.png"
+    },
+    {
+      "id": "b21_006",
+      "title": "Ultrawide Curved Screen Buddy",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_006.png"
+    },
+    {
+      "id": "b21_007",
+      "title": "Drawing Tablet Pen Display",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_007.png"
+    },
+    {
+      "id": "b21_008",
+      "title": "Classroom Smart-Board Buddy",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_008.png"
+    },
+    {
+      "id": "b21_009",
+      "title": "Pixel Arcade Monitor Buddy",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_009.png"
+    },
+    {
+      "id": "b21_010",
+      "title": "Mini Pocket Screen Pal",
+      "category": "Cute Monitors & Screens",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_010.png"
+    },
+    {
+      "id": "b21_011",
+      "title": "Happy Open Laptop Buddy",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_011.png"
+    },
+    {
+      "id": "b21_012",
+      "title": "Bunny-Ear Kids Laptop",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_012.png"
+    },
+    {
+      "id": "b21_013",
+      "title": "Sticker-Covered School Laptop",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_013.png"
+    },
+    {
+      "id": "b21_014",
+      "title": "Cozy Napping Closed Laptop",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_014.png"
+    },
+    {
+      "id": "b21_015",
+      "title": "Smiling Tablet & Stylus Pal",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_015.png"
+    },
+    {
+      "id": "b21_016",
+      "title": "Flip Tent Convertible Laptop",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_016.png"
+    },
+    {
+      "id": "b21_017",
+      "title": "Bear-Case Kids Tablet Buddy",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_017.png"
+    },
+    {
+      "id": "b21_018",
+      "title": "Cozy E-Reader Book Pal",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_018.png"
+    },
+    {
+      "id": "b21_019",
+      "title": "DJ Music Laptop Buddy",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_019.png"
+    },
+    {
+      "id": "b21_020",
+      "title": "Rocket-Coder Laptop Buddy",
+      "category": "Cute Laptops & Tablets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_020.png"
+    },
+    {
+      "id": "b21_021",
+      "title": "Whiskered Computer Mouse Buddy",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_021.png"
+    },
+    {
+      "id": "b21_022",
+      "title": "Wireless Pastel Mouse Pal",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_022.png"
+    },
+    {
+      "id": "b21_023",
+      "title": "Rainbow Mechanical Keyboard",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_023.png"
+    },
+    {
+      "id": "b21_024",
+      "title": "Happy Keycap Character",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_024.png"
+    },
+    {
+      "id": "b21_025",
+      "title": "Kawaii Spacebar Pillow Buddy",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_025.png"
+    },
+    {
+      "id": "b21_026",
+      "title": "Gaming Mouse with Glowing Wheel",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_026.png"
+    },
+    {
+      "id": "b21_027",
+      "title": "Smiling Trackpad Touch Pal",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_027.png"
+    },
+    {
+      "id": "b21_028",
+      "title": "Cute Numeric Keypad Buddy",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_028.png"
+    },
+    {
+      "id": "b21_029",
+      "title": "Ergonomic Wave Keyboard Buddy",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_029.png"
+    },
+    {
+      "id": "b21_030",
+      "title": "Mouse on Cloud Mousepad",
+      "category": "Cute Mice & Keyboards",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_030.png"
+    },
+    {
+      "id": "b21_031",
+      "title": "Genius CPU Microchip Buddy",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_031.png"
+    },
+    {
+      "id": "b21_032",
+      "title": "Crowned King Processor Chip",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_032.png"
+    },
+    {
+      "id": "b21_033",
+      "title": "Smiling RAM Memory Stick Twins",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_033.png"
+    },
+    {
+      "id": "b21_034",
+      "title": "Spinning Rainbow Cooling Fan",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_034.png"
+    },
+    {
+      "id": "b21_035",
+      "title": "Cute Graphics Card GPU Hero",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_035.png"
+    },
+    {
+      "id": "b21_036",
+      "title": "Friendly Motherboard City Buddy",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_036.png"
+    },
+    {
+      "id": "b21_037",
+      "title": "Happy Power Supply Box PSU",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_037.png"
+    },
+    {
+      "id": "b21_038",
+      "title": "Tiny Thermal Paste Tube Pal",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_038.png"
+    },
+    {
+      "id": "b21_039",
+      "title": "Smiling Heat-Sink Fin Tower",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_039.png"
+    },
+    {
+      "id": "b21_040",
+      "title": "Little CMOS Coin Battery Pal",
+      "category": "Cute CPU & Computer Brains",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_040.png"
+    },
+    {
+      "id": "b21_041",
+      "title": "Smiling USB Flash Drive Buddy",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_041.png"
+    },
+    {
+      "id": "b21_042",
+      "title": "Cap-Wearing Thumb Drive Pal",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_042.png"
+    },
+    {
+      "id": "b21_043",
+      "title": "Cute Hard Disk Drive HDD Buddy",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_043.png"
+    },
+    {
+      "id": "b21_044",
+      "title": "Super-Fast NVMe SSD Stick Pal",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_044.png"
+    },
+    {
+      "id": "b21_045",
+      "title": "Retro Floppy Disk Buddy",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_045.png"
+    },
+    {
+      "id": "b21_046",
+      "title": "Tiny SD Memory Card Pal",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_046.png"
+    },
+    {
+      "id": "b21_047",
+      "title": "Shiny Spinning CD/DVD Buddy",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_047.png"
+    },
+    {
+      "id": "b21_048",
+      "title": "Portable External Drive Pal",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_048.png"
+    },
+    {
+      "id": "b21_049",
+      "title": "Smiling Cloud Storage Fluffy Pal",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_049.png"
+    },
+    {
+      "id": "b21_050",
+      "title": "Cute Backup Folder Buddy",
+      "category": "Cute Storage & Drives",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_050.png"
+    },
+    {
+      "id": "b21_051",
+      "title": "Smiling PC Tower Buddy",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_051.png"
+    },
+    {
+      "id": "b21_052",
+      "title": "Glass Gaming PC Case Pal",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_052.png"
+    },
+    {
+      "id": "b21_053",
+      "title": "All-in-One Cozy Desktop",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_053.png"
+    },
+    {
+      "id": "b21_054",
+      "title": "Mini Cube PC Box Buddy",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_054.png"
+    },
+    {
+      "id": "b21_055",
+      "title": "Tall Server Rack Tower Pal",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_055.png"
+    },
+    {
+      "id": "b21_056",
+      "title": "Tiny Single-Board Mini PC",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_056.png"
+    },
+    {
+      "id": "b21_057",
+      "title": "Retro Beige Desktop PC",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_057.png"
+    },
+    {
+      "id": "b21_058",
+      "title": "Rainbow LED Cat PC Tower",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_058.png"
+    },
+    {
+      "id": "b21_059",
+      "title": "Carry-Handle Mini LAN PC",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_059.png"
+    },
+    {
+      "id": "b21_060",
+      "title": "Workstation Twin-Fan Tower",
+      "category": "Cute Desktop Towers & Cases",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_060.png"
+    },
+    {
+      "id": "b21_061",
+      "title": "Cat-Ear Kawaii Headphones",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_061.png"
+    },
+    {
+      "id": "b21_062",
+      "title": "Smiling Studio Podcast Mic",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_062.png"
+    },
+    {
+      "id": "b21_063",
+      "title": "Clip-On Webcam Buddy",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_063.png"
+    },
+    {
+      "id": "b21_064",
+      "title": "Happy Printer Printing a Heart",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_064.png"
+    },
+    {
+      "id": "b21_065",
+      "title": "Cute 3D Printer Buddy",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_065.png"
+    },
+    {
+      "id": "b21_066",
+      "title": "Twin Desk Speaker Besties",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_066.png"
+    },
+    {
+      "id": "b21_067",
+      "title": "Wireless Earbuds Case Pal",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_067.png"
+    },
+    {
+      "id": "b21_068",
+      "title": "Kawaii VR Headset Goggles",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_068.png"
+    },
+    {
+      "id": "b21_069",
+      "title": "Smiling Flatbed Scanner Buddy",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_069.png"
+    },
+    {
+      "id": "b21_070",
+      "title": "Classroom Projector Pal",
+      "category": "Cute Audio, Webcams & Printers",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_070.png"
+    },
+    {
+      "id": "b21_071",
+      "title": "Smiling Wi-Fi Router Buddy",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_071.png"
+    },
+    {
+      "id": "b21_072",
+      "title": "Curvy USB-C Cable Snake Pal",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_072.png"
+    },
+    {
+      "id": "b21_073",
+      "title": "Happy Power Strip Family",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_073.png"
+    },
+    {
+      "id": "b21_074",
+      "title": "Smiling HDMI Plug Pal",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_074.png"
+    },
+    {
+      "id": "b21_075",
+      "title": "Pocket Power Bank Buddy",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_075.png"
+    },
+    {
+      "id": "b21_076",
+      "title": "Kawaii Game Controller Buddy",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_076.png"
+    },
+    {
+      "id": "b21_077",
+      "title": "Smiling Smartwatch Tech Pal",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_077.png"
+    },
+    {
+      "id": "b21_078",
+      "title": "Cute Ethernet Plug Pal",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_078.png"
+    },
+    {
+      "id": "b21_079",
+      "title": "Happy Bluetooth Dongle Buddy",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_079.png"
+    },
+    {
+      "id": "b21_080",
+      "title": "Handheld Barcode Scanner Pal",
+      "category": "Cute Cables, Wi-Fi & Gadgets",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_080.png"
+    },
+    {
+      "id": "b21_081",
+      "title": "Happy Code Window Buddy",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_081.png"
+    },
+    {
+      "id": "b21_082",
+      "title": "Cute Computer Bug Ladybug",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_082.png"
+    },
+    {
+      "id": "b21_083",
+      "title": "Smiling Mouse Cursor Arrow",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_083.png"
+    },
+    {
+      "id": "b21_084",
+      "title": "Cozy Hourglass Loading Pal",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_084.png"
+    },
+    {
+      "id": "b21_085",
+      "title": "Rainbow Wi-Fi Signal Buddy",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_085.png"
+    },
+    {
+      "id": "b21_086",
+      "title": "Detective Search Magnifier",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_086.png"
+    },
+    {
+      "id": "b21_087",
+      "title": "Guardian Padlock Security Pal",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_087.png"
+    },
+    {
+      "id": "b21_088",
+      "title": "Super-Charged Battery Buddy",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_088.png"
+    },
+    {
+      "id": "b21_089",
+      "title": "Happy Music App Note Buddy",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_089.png"
+    },
+    {
+      "id": "b21_090",
+      "title": "Kawaii Paint Palette & Brush",
+      "category": "Cute Coding & Pixel Friends",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_090.png"
+    },
+    {
+      "id": "b21_091",
+      "title": "Cozy Desk Lamp & Mini Laptop",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_091.png"
+    },
+    {
+      "id": "b21_092",
+      "title": "Rolling Swivel Chair Buddy",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_092.png"
+    },
+    {
+      "id": "b21_093",
+      "title": "Octopus Multi-Port USB Hub",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_093.png"
+    },
+    {
+      "id": "b21_094",
+      "title": "Sticky Note Screen Pal",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_094.png"
+    },
+    {
+      "id": "b21_095",
+      "title": "Cozy Cloud Wrist Rest Pal",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_095.png"
+    },
+    {
+      "id": "b21_096",
+      "title": "Classroom Coding Robot Car",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_096.png"
+    },
+    {
+      "id": "b21_097",
+      "title": "Smartphone Video-Call Pal",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_097.png"
+    },
+    {
+      "id": "b21_098",
+      "title": "Computer Lab Charging Cart",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_098.png"
+    },
+    {
+      "id": "b21_099",
+      "title": "Cozy Cocoa Mug & Keyboard",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_099.png"
+    },
+    {
+      "id": "b21_100",
+      "title": "Golden Coding Champion PC",
+      "category": "Cute Desk & Classroom Tech",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-21/images/b21_100.png"
+    }
+  ]
+}
