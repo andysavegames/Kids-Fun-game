@@ -3,51 +3,38 @@ package com.example.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Height
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.settings.DEFAULT_TOOLBAR_HEIGHT_FRACTION
 import com.example.settings.DEFAULT_TOOLBAR_SCALE
 import com.example.settings.MAX_TOOLBAR_HEIGHT_FRACTION
 import com.example.settings.MIN_TOOLBAR_HEIGHT_FRACTION
-import kotlin.math.roundToInt
 
 private const val TOOLBAR_HEIGHT_STEP = 0.06f
 
@@ -56,7 +43,7 @@ private const val TOOLBAR_HEIGHT_STEP = 0.06f
  * Controls:
  * - Vertical rail height fraction (`0.55f..1.00f`) on vertical side toolbars (Fill the Color)
  *   and vertical density/height on bottom game toolbars.
- * - Optional tactile on-canvas vertical drag & +/- stepper bar.
+ * - Optional tap-only `-` / `+` toolbar size stepper bar controlled from Settings & Quick Settings.
  */
 data class ToolbarScaleControls(
     val scale: Float = DEFAULT_TOOLBAR_SCALE,
@@ -70,151 +57,96 @@ data class ToolbarScaleControls(
 val LocalToolbarScaleControls = compositionLocalOf { ToolbarScaleControls() }
 
 /**
- * Tactile vertical resize handle bar with both smooth vertical drag AND quick - / + step buttons
- * displayed on player toolbars when the "Resize Toolbar" toggle is turned ON.
- *
- * @param dragUpIncreases When true (bottom-anchored toolbars), dragging UP grows vertical height.
- *                        When false (top-anchored handles), dragging DOWN grows vertical height.
+ * Clean tap-only `-` and `+` toolbar size bar displayed on player toolbars when enabled
+ * via Settings or In-Game Quick Settings (no drag gesture and no percentage readout).
  */
 @Composable
 fun ToolbarVerticalDragHandleBar(
     tag: String,
-    dragUpIncreases: Boolean = true,
+    @Suppress("UNUSED_PARAMETER") dragUpIncreases: Boolean = true,
     compact: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val controls = LocalToolbarScaleControls.current
     if (!controls.dragResizeEnabled) return
 
-    var liveFraction by remember(controls.verticalHeightFraction) {
-        mutableFloatStateOf(controls.verticalHeightFraction)
-    }
-    val currentOnHeightChange by rememberUpdatedState(controls.onVerticalHeightChange)
-    val density = LocalDensity.current
+    val currentFraction = controls.verticalHeightFraction
+    val canShrink = currentFraction > MIN_TOOLBAR_HEIGHT_FRACTION + 0.01f
+    val canGrow = currentFraction < MAX_TOOLBAR_HEIGHT_FRACTION - 0.01f
+    val buttonSize = if (compact) 26.dp else 30.dp
+    val iconSize = if (compact) 15.dp else 18.dp
 
-    val heightPercent = (liveFraction * 100f).roundToInt()
-    val canShrink = liveFraction > MIN_TOOLBAR_HEIGHT_FRACTION + 0.01f
-    val canGrow = liveFraction < MAX_TOOLBAR_HEIGHT_FRACTION - 0.01f
-
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.96f),
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)),
-        shadowElevation = 2.dp,
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .pointerInput(dragUpIncreases) {
-                detectVerticalDragGestures(
-                    onDragEnd = {
-                        currentOnHeightChange(
-                            liveFraction.coerceIn(
-                                MIN_TOOLBAR_HEIGHT_FRACTION,
-                                MAX_TOOLBAR_HEIGHT_FRACTION
-                            )
-                        )
-                    },
-                    onVerticalDrag = { change, dragAmountPx ->
-                        change.consume()
-                        val deltaDp = dragAmountPx / density.density
-                        val direction = if (dragUpIncreases) -1f else 1f
-                        val next = (liveFraction + direction * (deltaDp / 260f))
-                            .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
-                        liveFraction = next
-                        currentOnHeightChange(next)
-                    }
-                )
-            }
-            .testTag(tag)
+            .testTag(tag),
+        contentAlignment = Alignment.Center
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    horizontal = if (compact) 4.dp else 8.dp,
-                    vertical = if (compact) 2.dp else 4.dp
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+        Surface(
+            shape = RoundedCornerShape(999.dp),
+            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.96f),
+            border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
+            shadowElevation = 2.dp
         ) {
-            // Quick Decrease Vertical Height (-)
-            Box(
-                modifier = Modifier
-                    .size(if (compact) 22.dp else 26.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (canShrink) MaterialTheme.colorScheme.surface
-                        else MaterialTheme.colorScheme.surface.copy(alpha = 0.35f)
-                    )
-                    .clickable(enabled = canShrink) {
-                        val next = (liveFraction - TOOLBAR_HEIGHT_STEP)
-                            .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
-                        liveFraction = next
-                        currentOnHeightChange(next)
-                    }
-                    .testTag("${tag}_decrease"),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Remove,
-                    contentDescription = stringResource(R.string.toolbar_height_decrease),
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(if (compact) 13.dp else 16.dp)
-                )
-            }
-
-            // Center drag grip & live height readout
             Row(
+                modifier = Modifier.padding(
+                    horizontal = if (compact) 6.dp else 8.dp,
+                    vertical = if (compact) 3.dp else 4.dp
+                ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier.weight(1f)
+                horizontalArrangement = Arrangement.spacedBy(if (compact) 10.dp else 14.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Height,
-                    contentDescription = stringResource(R.string.toolbar_drag_handle_hint),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(if (compact) 13.dp else 15.dp)
-                )
+                // Decrease Toolbar Size (-)
                 Box(
                     modifier = Modifier
-                        .padding(horizontal = if (compact) 4.dp else 8.dp)
-                        .width(if (compact) 22.dp else 36.dp)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(MaterialTheme.colorScheme.primary)
-                )
-                Text(
-                    text = if (compact) "$heightPercent%" else "Height • $heightPercent%",
-                    fontSize = if (compact) 10.sp else 11.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    maxLines = 1
-                )
-            }
-
-            // Quick Increase Vertical Height (+)
-            Box(
-                modifier = Modifier
-                    .size(if (compact) 22.dp else 26.dp)
-                    .clip(CircleShape)
-                    .background(
-                        if (canGrow) MaterialTheme.colorScheme.surface
-                        else MaterialTheme.colorScheme.surface.copy(alpha = 0.35f)
+                        .size(buttonSize)
+                        .clip(CircleShape)
+                        .background(
+                            if (canShrink) MaterialTheme.colorScheme.surface
+                            else MaterialTheme.colorScheme.surface.copy(alpha = 0.35f)
+                        )
+                        .clickable(enabled = canShrink) {
+                            val next = (currentFraction - TOOLBAR_HEIGHT_STEP)
+                                .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
+                            controls.onVerticalHeightChange(next)
+                        }
+                        .testTag("${tag}_decrease"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Remove,
+                        contentDescription = stringResource(R.string.toolbar_height_decrease),
+                        tint = if (canShrink) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                        modifier = Modifier.size(iconSize)
                     )
-                    .clickable(enabled = canGrow) {
-                        val next = (liveFraction + TOOLBAR_HEIGHT_STEP)
-                            .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
-                        liveFraction = next
-                        currentOnHeightChange(next)
-                    }
-                    .testTag("${tag}_increase"),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = stringResource(R.string.toolbar_height_increase),
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(if (compact) 13.dp else 16.dp)
-                )
+                }
+
+                // Increase Toolbar Size (+)
+                Box(
+                    modifier = Modifier
+                        .size(buttonSize)
+                        .clip(CircleShape)
+                        .background(
+                            if (canGrow) MaterialTheme.colorScheme.surface
+                            else MaterialTheme.colorScheme.surface.copy(alpha = 0.35f)
+                        )
+                        .clickable(enabled = canGrow) {
+                            val next = (currentFraction + TOOLBAR_HEIGHT_STEP)
+                                .coerceIn(MIN_TOOLBAR_HEIGHT_FRACTION, MAX_TOOLBAR_HEIGHT_FRACTION)
+                            controls.onVerticalHeightChange(next)
+                        }
+                        .testTag("${tag}_increase"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Add,
+                        contentDescription = stringResource(R.string.toolbar_height_increase),
+                        tint = if (canGrow) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+                        modifier = Modifier.size(iconSize)
+                    )
+                }
             }
         }
     }
@@ -223,7 +155,7 @@ fun ToolbarVerticalDragHandleBar(
 /**
  * Wraps any bottom player drawing/color toolbar inside games so that:
  * 1. Its vertical height & swatch scale adapt cleanly to `verticalHeightFraction` and `scale`.
- * 2. When `dragResizeEnabled` is ON, a tactile drag + +/- stepper handle appears along its top edge.
+ * 2. When toolbar size controls are enabled, a clean `-` / `+` pill appears along its top edge.
  */
 @Composable
 fun ResizableBottomToolbarContainer(

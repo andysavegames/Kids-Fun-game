@@ -9,6 +9,11 @@ import android.graphics.Path as AndroidPath
 import android.graphics.RectF as AndroidRectF
 import android.graphics.Shader
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -20,15 +25,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Visibility
@@ -42,6 +51,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -52,23 +62,21 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.ColoringTemplateEntity
 import com.example.multiplayer.MultiplayerSplitStage
+import com.example.ui.components.ReferencePreviewFloatingCard
 import com.example.ui.components.WinnerCelebrationOverlay
 import com.example.ui.theme.LocalIsDarkStudio
 import com.example.ui.theme.PlayerLaneTheme
 import com.example.viewmodel.DrawableUiState
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.sin
 import kotlin.random.Random
 
 private enum class JigsawGridSize(val label: String, val dim: Int) {
@@ -76,7 +84,7 @@ private enum class JigsawGridSize(val label: String, val dim: Int) {
     HARD_4X4("G3–5 (4×4)", 4)
 }
 
-private val JIGSAW_THEMES = listOf(
+internal val JIGSAW_THEMES = listOf(
     "Rainbow Castle",
     "Rocket Blastoff",
     "Coral Submarine",
@@ -85,7 +93,7 @@ private val JIGSAW_THEMES = listOf(
     "Starry Campfire"
 )
 
-private fun renderArtworkBitmap(themeIndex: Int, sizePx: Int = 540): Bitmap {
+internal fun renderBuiltInJigsawBitmap(themeIndex: Int, sizePx: Int = 540): Bitmap {
     val bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
     val c = AndroidCanvas(bmp)
     val p = AndroidPaint(AndroidPaint.ANTI_ALIAS_FLAG)
@@ -347,6 +355,9 @@ private class JigsawPlayerState(val dim: Int, initialOrder: List<Int>) {
 @Composable
 fun JigsawPuzzleStageScreen(
     uiState: DrawableUiState,
+    jigsawBundleTemplates: List<ColoringTemplateEntity> = emptyList(),
+    initialSelectedPictureId: String? = null,
+    onOpenJigsawPackages: () -> Unit = {},
     onNavigateBack: () -> Unit,
     onPlayerCountChange: (Int) -> Unit,
     onEditPlayerName: (Int) -> Unit,
@@ -361,19 +372,66 @@ fun JigsawPuzzleStageScreen(
 ) {
     BackHandler(onBack = onNavigateBack)
 
+    val context = LocalContext.current
+    val allPictures = remember(jigsawBundleTemplates) {
+        val builtIns = JIGSAW_THEMES.mapIndexed { idx, title ->
+            JigsawPictureOption.BuiltIn(themeIndex = idx, title = title)
+        }
+        val bundled = jigsawBundleTemplates.map { JigsawPictureOption.BundleItem(it) }
+        builtIns + bundled
+    }
+
     var gridSize by remember { mutableStateOf(JigsawGridSize.EASY_3X3) }
     var roundSeed by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var showGhostPreview by remember { mutableStateOf(false) }
+    var showReferencePreview by remember { mutableStateOf(false) }
+    var showPicturePicker by remember { mutableStateOf(false) }
+    var selectedPictureId by remember {
+        mutableStateOf(
+            initialSelectedPictureId?.takeIf { id -> allPictures.any { it.id == id } }
+                ?: allPictures.first().id
+        )
+    }
+    var lastAppliedInitialId by remember { mutableStateOf(initialSelectedPictureId) }
 
-    val themeIndex = remember(roundSeed) { abs(roundSeed.toInt()) % JIGSAW_THEMES.size }
-    val themeName = JIGSAW_THEMES[themeIndex]
+    LaunchedEffect(initialSelectedPictureId, allPictures) {
+        if (!initialSelectedPictureId.isNullOrBlank() &&
+            initialSelectedPictureId != lastAppliedInitialId &&
+            allPictures.any { it.id == initialSelectedPictureId }
+        ) {
+            selectedPictureId = initialSelectedPictureId
+            lastAppliedInitialId = initialSelectedPictureId
+            roundSeed = System.currentTimeMillis()
+        }
+    }
 
-    val fullArtwork = remember(themeIndex) { renderArtworkBitmap(themeIndex) }
+    val activePicture = remember(selectedPictureId, allPictures) {
+        allPictures.firstOrNull { it.id == selectedPictureId } ?: allPictures.first()
+    }
+    val themeName = activePicture.title
+    val activeLocalPath = (activePicture as? JigsawPictureOption.BundleItem)?.template?.localFilePath
+
+    val fullArtwork = remember(activePicture.id, activeLocalPath) {
+        loadJigsawPictureBitmap(context, activePicture, 540)
+    }
     val slicedTiles = remember(fullArtwork, gridSize) { sliceArtwork(fullArtwork, gridSize.dim) }
-    val initialOrder = remember(gridSize, roundSeed) { createShuffledOrder(gridSize.dim * gridSize.dim, roundSeed) }
+    val initialOrder = remember(gridSize, roundSeed, activePicture.id) {
+        createShuffledOrder(gridSize.dim * gridSize.dim, roundSeed)
+    }
 
-    val playerStates = remember(gridSize, roundSeed) {
+    val playerStates = remember(gridSize, roundSeed, activePicture.id) {
         List(4) { JigsawPlayerState(gridSize.dim, initialOrder) }
+    }
+
+    fun pickNextRandomPicture() {
+        val nextPicture = if (allPictures.size > 1) {
+            val candidates = allPictures.filter { it.id != activePicture.id }
+            candidates[Random.nextInt(candidates.size)]
+        } else {
+            activePicture
+        }
+        selectedPictureId = nextPicture.id
+        roundSeed = System.currentTimeMillis()
+        onDismissWinnerCelebration()
     }
 
     val latestPlayerCount by rememberUpdatedState(uiState.playerCount)
@@ -428,18 +486,38 @@ fun JigsawPuzzleStageScreen(
                     }
                 }
 
+                // In-game Picture Picker button (6 Built-In + Installed Jigsaw Bundle scenes)
                 FilledTonalButton(
-                    onClick = { showGhostPreview = !showGhostPreview },
+                    onClick = { showPicturePicker = true },
                     colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = if (showGhostPreview) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.surfaceVariant,
-                        contentColor = if (showGhostPreview) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    ),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    modifier = Modifier.testTag("jigsaw_pictures_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Collections,
+                        contentDescription = "Choose picture",
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Pictures (${allPictures.size})", style = MaterialTheme.typography.labelLarge)
+                }
+
+                // Peek Reference Toggle (Top-right floating solved card matching Fill the Color)
+                FilledTonalButton(
+                    onClick = { showReferencePreview = !showReferencePreview },
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = if (showReferencePreview) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = if (showReferencePreview) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
                     ),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                     modifier = Modifier.testTag("jigsaw_peek_button")
                 ) {
                     Icon(
-                        if (showGhostPreview) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
-                        contentDescription = "Peek preview",
+                        if (showReferencePreview) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                        contentDescription = "Toggle solved picture preview",
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
@@ -458,14 +536,11 @@ fun JigsawPuzzleStageScreen(
                 }
 
                 FilledTonalButton(
-                    onClick = {
-                        roundSeed = System.currentTimeMillis()
-                        onDismissWinnerCelebration()
-                    },
+                    onClick = { pickNextRandomPicture() },
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                     modifier = Modifier.testTag("jigsaw_new_picture_button")
                 ) {
-                    Icon(Icons.Rounded.RestartAlt, contentDescription = "New picture", modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.RestartAlt, contentDescription = "Next random picture", modifier = Modifier.size(18.dp))
                 }
             }
         ) { playerIndex, laneTheme, laneModifier ->
@@ -474,9 +549,7 @@ fun JigsawPuzzleStageScreen(
                 isCompact = uiState.playerCount >= 3,
                 laneTheme = laneTheme,
                 state = playerStates[playerIndex],
-                fullArtwork = fullArtwork,
                 slicedTiles = slicedTiles,
-                showGhostPreview = showGhostPreview,
                 isLocked = uiState.isBoardLocked,
                 onPlayTapPop = onPlayTapPop,
                 onPlayGentleNudge = onPlayGentleNudge,
@@ -489,6 +562,40 @@ fun JigsawPuzzleStageScreen(
             )
         }
 
+        // Top-Right Floating Solved Picture Card (exact same Peek experience as Fill the Color!)
+        AnimatedVisibility(
+            visible = showReferencePreview,
+            enter = fadeIn() + scaleIn(initialScale = 0.92f),
+            exit = fadeOut() + scaleOut(targetScale = 0.92f),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(top = 60.dp, end = 16.dp)
+        ) {
+            ReferencePreviewFloatingCard(
+                title = "Solved Picture",
+                referenceBitmap = fullArtwork,
+                onClose = { showReferencePreview = false },
+                imageAspectRatio = 1f,
+                imageContentScale = ContentScale.Crop
+            )
+        }
+
+        if (showPicturePicker) {
+            JigsawPicturePickerDialog(
+                pictures = allPictures,
+                selectedPictureId = activePicture.id,
+                hasInstalledJigsawBundle = jigsawBundleTemplates.isNotEmpty(),
+                onSelectPicture = { chosen ->
+                    selectedPictureId = chosen.id
+                    roundSeed = System.currentTimeMillis()
+                    onDismissWinnerCelebration()
+                },
+                onOpenJigsawPackages = onOpenJigsawPackages,
+                onDismiss = { showPicturePicker = false }
+            )
+        }
+
         uiState.winnerCelebration?.takeIf { it.isVisible }?.let { celebration ->
             WinnerCelebrationOverlay(
                 winnerPlayerIndex = celebration.winnerPlayerIndex,
@@ -497,8 +604,7 @@ fun JigsawPuzzleStageScreen(
                 templateTitle = celebration.templateTitle,
                 onKeepColoring = onDismissWinnerCelebration,
                 onPlayNewRound = {
-                    onDismissWinnerCelebration()
-                    roundSeed = System.currentTimeMillis()
+                    pickNextRandomPicture()
                 }
             )
         }
@@ -511,9 +617,7 @@ private fun JigsawLane(
     isCompact: Boolean,
     laneTheme: PlayerLaneTheme,
     state: JigsawPlayerState,
-    fullArtwork: Bitmap,
     slicedTiles: List<Bitmap>,
-    showGhostPreview: Boolean,
     isLocked: Boolean,
     onPlayTapPop: () -> Unit,
     onPlayGentleNudge: () -> Unit,
@@ -523,7 +627,6 @@ private fun JigsawLane(
     val isDark = LocalIsDarkStudio.current
     val laneAccent = laneTheme.accent
     val dim = state.dim
-    val fullImageBitmap = remember(fullArtwork) { fullArtwork.asImageBitmap() }
     val tileImageBitmaps = remember(slicedTiles) { slicedTiles.map { it.asImageBitmap() } }
 
     Column(
@@ -661,18 +764,6 @@ private fun JigsawLane(
                                 }
                             }
                         }
-                    }
-
-                    // Optional translucent ghost preview overlay
-                    if (showGhostPreview && !state.completed) {
-                        Image(
-                            bitmap = fullImageBitmap,
-                            contentDescription = "Picture guide preview",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .alpha(0.42f)
-                        )
                     }
                 }
             }

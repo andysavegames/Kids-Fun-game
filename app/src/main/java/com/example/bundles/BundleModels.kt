@@ -23,6 +23,27 @@ enum class BundleDifficulty(
     }
 }
 
+/**
+ * Separates Color Fill line-art bundles from full-color Jigsaw Puzzle picture bundles.
+ */
+enum class BundleGameType(
+    val key: String,
+    val label: String
+) {
+    COLOR_FILL("color_fill", "Color Fill"),
+    JIGSAW("jigsaw", "Jigsaw");
+
+    companion object {
+        fun fromKeyOrBundleId(rawGameType: String?, bundleId: String): BundleGameType {
+            return when (rawGameType?.trim()?.lowercase()) {
+                "jigsaw" -> JIGSAW
+                "color_fill", "colorfill" -> COLOR_FILL
+                else -> if (bundleId.startsWith("jigsaw-", ignoreCase = true)) JIGSAW else COLOR_FILL
+            }
+        }
+    }
+}
+
 data class RemoteBundleInfo(
     val id: String,
     val title: String,
@@ -33,7 +54,8 @@ data class RemoteBundleInfo(
     val manifestUrl: String,
     val previewUrls: List<String>,
     val offlinePreviewIds: List<String> = emptyList(),
-    val difficulty: BundleDifficulty = BundleDifficulty.NORMAL
+    val difficulty: BundleDifficulty = BundleDifficulty.NORMAL,
+    val gameType: BundleGameType = BundleGameType.COLOR_FILL
 )
 
 data class RemoteBundleItem(

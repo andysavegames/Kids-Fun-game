@@ -60,8 +60,6 @@ fun ModeSelectScreen(
     selectedMultiplayerCount: Int,
     savedArtworkCount: Int,
     installedBundleDrawingCount: Int,
-    toolbarDragResizeEnabled: Boolean,
-    onToggleToolbarDragResize: () -> Unit,
     onStartSinglePlayer: () -> Unit,
     onOpenMultiplayerCountSelect: () -> Unit,
     onOpenPackages: () -> Unit,
@@ -124,38 +122,6 @@ fun ModeSelectScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                FilledTonalButton(
-                    onClick = onToggleToolbarDragResize,
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = if (toolbarDragResizeEnabled) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainerHighest
-                        },
-                        contentColor = if (toolbarDragResizeEnabled) {
-                            MaterialTheme.colorScheme.onPrimary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        }
-                    ),
-                    modifier = Modifier
-                        .minimumInteractiveComponentSize()
-                        .testTag("mode_resize_toolbar_toggle")
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Height,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(
-                            if (toolbarDragResizeEnabled) R.string.home_resize_toolbar_on
-                            else R.string.home_resize_toolbar_off
-                        )
-                    )
-                }
-
                 FilledTonalButton(
                     onClick = onOpenPackages,
                     colors = ButtonDefaults.filledTonalButtonColors(

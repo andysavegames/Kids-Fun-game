@@ -35,8 +35,10 @@ import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.DownloadDone
 import androidx.compose.material.icons.rounded.Eco
+import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.AlertDialog
@@ -78,6 +80,7 @@ import coil.compose.SubcomposeAsyncImage
 import com.example.R
 import com.example.bundles.BundleCatalogUiState
 import com.example.bundles.BundleDifficulty
+import com.example.bundles.BundleGameType
 import com.example.bundles.BundleOneDrawingEngine
 import com.example.bundles.GitHubBundleManager
 import com.example.bundles.RemoteBundleInfo
@@ -100,12 +103,39 @@ fun PackagesTabContent(
     onInstallBundle: (RemoteBundleInfo) -> Unit,
     onRemoveBundle: (String) -> Unit,
     onSelectTemplateAndPlay: (ColoringTemplateEntity) -> Unit,
-    initialSubTab: Int = if (bundleTemplates.isEmpty()) 1 else 0
+    initialSubTab: Int = if (bundleTemplates.isEmpty()) 1 else 0,
+    initialGameType: BundleGameType = BundleGameType.COLOR_FILL,
+    lockedGameType: BundleGameType? = null
 ) {
-    // Default to Install sub-tab if no bundles are downloaded yet so teachers see available bundles right away!
-    var subTab by remember { mutableIntStateOf(initialSubTab) }
-    var selectedDifficulty by remember { mutableStateOf(BundleDifficulty.ALL) }
-    var selectedCategory by remember { mutableStateOf("All") }
+    var selectedGameType by remember(lockedGameType, initialGameType) {
+        mutableStateOf(lockedGameType ?: initialGameType)
+    }
+    val activeGameType = lockedGameType ?: selectedGameType
+
+    val gameTypeForBundleId: (String) -> BundleGameType = remember(catalogState.bundles) {
+        { bundleId -> GitHubBundleManager.resolveGameType(bundleId, catalogState.bundles) }
+    }
+
+    val colorFillBundleCount = remember(catalogState.bundles) {
+        catalogState.bundles.count { it.gameType == BundleGameType.COLOR_FILL }
+    }
+    val jigsawBundleCount = remember(catalogState.bundles) {
+        catalogState.bundles.count { it.gameType == BundleGameType.JIGSAW }
+    }
+
+    val scopedTemplates = remember(bundleTemplates, activeGameType, catalogState.bundles) {
+        bundleTemplates.filter { gameTypeForBundleId(it.bundleId) == activeGameType }
+    }
+    val scopedCatalogBundles = remember(catalogState.bundles, activeGameType) {
+        catalogState.bundles.filter { it.gameType == activeGameType }
+    }
+
+    // Default to Install sub-tab if no bundles are downloaded yet in the active game tab!
+    var subTab by remember(activeGameType) {
+        mutableIntStateOf(if (scopedTemplates.isEmpty()) 1 else initialSubTab)
+    }
+    var selectedDifficulty by remember(activeGameType) { mutableStateOf(BundleDifficulty.ALL) }
+    var selectedCategory by remember(activeGameType) { mutableStateOf("All") }
     var confirmRemoveBundleId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
@@ -118,33 +148,33 @@ fun PackagesTabContent(
         { bundleId -> GitHubBundleManager.resolveDifficulty(bundleId, catalogState.bundles) }
     }
 
-    val installedByBundleId = remember(bundleTemplates) {
-        bundleTemplates.groupBy { it.bundleId }
+    val installedByBundleId = remember(scopedTemplates) {
+        scopedTemplates.groupBy { it.bundleId }
     }
 
     // Counts for Downloaded sub-tab difficulty pills (drawing counts)
-    val downloadedCountByDifficulty = remember(bundleTemplates, catalogState.bundles) {
+    val downloadedCountByDifficulty = remember(scopedTemplates, catalogState.bundles) {
         mapOf(
-            BundleDifficulty.ALL to bundleTemplates.size,
-            BundleDifficulty.NORMAL to bundleTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.NORMAL },
-            BundleDifficulty.MEDIUM to bundleTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.MEDIUM },
-            BundleDifficulty.HARD to bundleTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.HARD }
+            BundleDifficulty.ALL to scopedTemplates.size,
+            BundleDifficulty.NORMAL to scopedTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.NORMAL },
+            BundleDifficulty.MEDIUM to scopedTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.MEDIUM },
+            BundleDifficulty.HARD to scopedTemplates.count { difficultyForBundleId(it.bundleId) == BundleDifficulty.HARD }
         )
     }
 
     // Counts for Install sub-tab difficulty pills (available bundle counts)
-    val catalogCountByDifficulty = remember(catalogState.bundles) {
+    val catalogCountByDifficulty = remember(scopedCatalogBundles) {
         mapOf(
-            BundleDifficulty.ALL to catalogState.bundles.size,
-            BundleDifficulty.NORMAL to catalogState.bundles.count { it.difficulty == BundleDifficulty.NORMAL },
-            BundleDifficulty.MEDIUM to catalogState.bundles.count { it.difficulty == BundleDifficulty.MEDIUM },
-            BundleDifficulty.HARD to catalogState.bundles.count { it.difficulty == BundleDifficulty.HARD }
+            BundleDifficulty.ALL to scopedCatalogBundles.size,
+            BundleDifficulty.NORMAL to scopedCatalogBundles.count { it.difficulty == BundleDifficulty.NORMAL },
+            BundleDifficulty.MEDIUM to scopedCatalogBundles.count { it.difficulty == BundleDifficulty.MEDIUM },
+            BundleDifficulty.HARD to scopedCatalogBundles.count { it.difficulty == BundleDifficulty.HARD }
         )
     }
 
-    val difficultyFilteredTemplates = remember(bundleTemplates, selectedDifficulty, catalogState.bundles) {
-        if (selectedDifficulty == BundleDifficulty.ALL) bundleTemplates
-        else bundleTemplates.filter { difficultyForBundleId(it.bundleId) == selectedDifficulty }
+    val difficultyFilteredTemplates = remember(scopedTemplates, selectedDifficulty, activeGameType, catalogState.bundles) {
+        if (activeGameType == BundleGameType.JIGSAW || selectedDifficulty == BundleDifficulty.ALL) scopedTemplates
+        else scopedTemplates.filter { difficultyForBundleId(it.bundleId) == selectedDifficulty }
     }
 
     val categories = remember(difficultyFilteredTemplates) {
@@ -159,28 +189,64 @@ fun PackagesTabContent(
         else difficultyFilteredTemplates.filter { it.category.equals(effectiveSelectedCategory, ignoreCase = true) }
     }
 
-    val filteredInstalledBundles = remember(installedByBundleId, selectedDifficulty, catalogState.bundles) {
-        if (selectedDifficulty == BundleDifficulty.ALL) installedByBundleId.entries.toList()
-        else installedByBundleId.entries.filter { (bundleId, _) ->
-            difficultyForBundleId(bundleId) == selectedDifficulty
+    val filteredInstalledBundles = remember(installedByBundleId, selectedDifficulty, activeGameType, catalogState.bundles) {
+        if (activeGameType == BundleGameType.JIGSAW || selectedDifficulty == BundleDifficulty.ALL) {
+            installedByBundleId.entries.toList()
+        } else {
+            installedByBundleId.entries.filter { (bundleId, _) ->
+                difficultyForBundleId(bundleId) == selectedDifficulty
+            }
         }
     }
 
-    val filteredAvailableBundles = remember(catalogState.bundles, selectedDifficulty) {
-        if (selectedDifficulty == BundleDifficulty.ALL) catalogState.bundles
-        else catalogState.bundles.filter { it.difficulty == selectedDifficulty }
+    val filteredAvailableBundles = remember(scopedCatalogBundles, selectedDifficulty, activeGameType) {
+        if (activeGameType == BundleGameType.JIGSAW || selectedDifficulty == BundleDifficulty.ALL) {
+            scopedCatalogBundles
+        } else {
+            scopedCatalogBundles.filter { it.difficulty == selectedDifficulty }
+        }
     }
 
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Sub-tab bar: Downloaded | Install + Refresh action
+        // Top row: Game-Type Switcher (Color Fill | Jigsaw) + Downloaded/Install sub-tabs + Refresh action
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            if (lockedGameType == null) {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        SubTabChip(
+                            title = "Color Fill ($colorFillBundleCount)",
+                            icon = Icons.Rounded.Palette,
+                            selected = activeGameType == BundleGameType.COLOR_FILL,
+                            testTag = "packages_gametype_color_fill",
+                            onClick = { selectedGameType = BundleGameType.COLOR_FILL }
+                        )
+                        SubTabChip(
+                            title = "Jigsaw ($jigsawBundleCount)",
+                            icon = Icons.Rounded.Extension,
+                            selected = activeGameType == BundleGameType.JIGSAW,
+                            testTag = "packages_gametype_jigsaw",
+                            onClick = { selectedGameType = BundleGameType.JIGSAW }
+                        )
+                    }
+                }
+            }
+
             Surface(
                 shape = RoundedCornerShape(14.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -191,14 +257,14 @@ fun PackagesTabContent(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     SubTabChip(
-                        title = "${stringResource(R.string.packages_downloaded)} (${bundleTemplates.size})",
+                        title = "${stringResource(R.string.packages_downloaded)} (${scopedTemplates.size})",
                         icon = Icons.Rounded.DownloadDone,
                         selected = subTab == 0,
                         testTag = "packages_subtab_downloaded",
                         onClick = { subTab = 0 }
                     )
                     SubTabChip(
-                        title = "${stringResource(R.string.packages_install)} (${catalogState.bundles.size.coerceAtLeast(1)})",
+                        title = "${stringResource(R.string.packages_install)} (${scopedCatalogBundles.size.coerceAtLeast(1)})",
                         icon = Icons.Rounded.CloudDownload,
                         selected = subTab == 1,
                         testTag = "packages_subtab_install",
@@ -206,8 +272,6 @@ fun PackagesTabContent(
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.weight(1f))
 
             if (subTab == 1) {
                 OutlinedButton(
@@ -233,9 +297,13 @@ fun PackagesTabContent(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Check GitHub Bundles")
                 }
-            } else if (bundleTemplates.isNotEmpty()) {
+            } else if (scopedTemplates.isNotEmpty()) {
                 Text(
-                    text = "Tap any drawing to play • Also usable in Color by Number, Speed Color & Trace",
+                    text = if (activeGameType == BundleGameType.JIGSAW) {
+                        "Tap any picture to launch Jigsaw Puzzle directly!"
+                    } else {
+                        "Tap any drawing to play • Also usable in Color by Number, Speed Color & Trace"
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -244,19 +312,21 @@ fun PackagesTabContent(
             }
         }
 
-        // Difficulty Category Top Bar (All | Normal | Medium | Hard) — shared across BOTH Downloaded and Install sections!
-        DifficultyCategoryTopBar(
-            selectedDifficulty = selectedDifficulty,
-            countsByDifficulty = if (subTab == 0) downloadedCountByDifficulty else catalogCountByDifficulty,
-            onSelectDifficulty = { tier ->
-                selectedDifficulty = tier
-                selectedCategory = "All"
-            }
-        )
+        // Difficulty Category Top Bar (All | Normal | Medium | Hard) — shown for Color Fill bundles
+        if (activeGameType == BundleGameType.COLOR_FILL) {
+            DifficultyCategoryTopBar(
+                selectedDifficulty = selectedDifficulty,
+                countsByDifficulty = if (subTab == 0) downloadedCountByDifficulty else catalogCountByDifficulty,
+                onSelectDifficulty = { tier ->
+                    selectedDifficulty = tier
+                    selectedCategory = "All"
+                }
+            )
+        }
 
         if (subTab == 0) {
-            // SUB-TAB 1: DOWNLOADED DRAWINGS
-            if (bundleTemplates.isEmpty()) {
+            // SUB-TAB 1: DOWNLOADED DRAWINGS / JIGSAW PICTURES
+            if (scopedTemplates.isEmpty()) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
@@ -280,20 +350,32 @@ fun PackagesTabContent(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Inventory2,
+                                    imageVector = if (activeGameType == BundleGameType.JIGSAW) {
+                                        Icons.Rounded.Extension
+                                    } else {
+                                        Icons.Rounded.Inventory2
+                                    },
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(34.dp)
                                 )
                             }
                             Text(
-                                text = "No Drawing Bundles Downloaded Yet",
+                                text = if (activeGameType == BundleGameType.JIGSAW) {
+                                    "No Jigsaw Bundles Downloaded Yet"
+                                } else {
+                                    "No Drawing Bundles Downloaded Yet"
+                                },
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center
                             )
                             Text(
-                                text = "Install Color Fill Bundle 1 (100 kid-friendly drawings) or future GitHub bundles from the Install tab!",
+                                text = if (activeGameType == BundleGameType.JIGSAW) {
+                                    "Install Jigsaw Bundle 1 (50 vibrant full-color scenes across Animals, Space, Ocean, Vehicles & Castles) from the Install tab!"
+                                } else {
+                                    "Install Color Fill Bundle 1 (100 kid-friendly drawings) or future GitHub bundles from the Install tab!"
+                                },
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center
@@ -307,7 +389,13 @@ fun PackagesTabContent(
                             ) {
                                 Icon(Icons.Rounded.CloudDownload, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Browse & Install Bundles")
+                                Text(
+                                    if (activeGameType == BundleGameType.JIGSAW) {
+                                        "Browse & Install Jigsaw Bundles"
+                                    } else {
+                                        "Browse & Install Bundles"
+                                    }
+                                )
                             }
                         }
                     }
@@ -389,12 +477,20 @@ fun PackagesTabContent(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(filteredDownloaded, key = { it.id }) { template ->
-                        TemplateThumbnailCard(
-                            template = template,
-                            isSelected = template.id == selectedTemplateId,
-                            onClick = { onSelectTemplateAndPlay(template) },
-                            onDelete = null
-                        )
+                        if (activeGameType == BundleGameType.JIGSAW) {
+                            JigsawDownloadedTemplateCard(
+                                template = template,
+                                isSelected = template.id == selectedTemplateId,
+                                onClick = { onSelectTemplateAndPlay(template) }
+                            )
+                        } else {
+                            TemplateThumbnailCard(
+                                template = template,
+                                isSelected = template.id == selectedTemplateId,
+                                onClick = { onSelectTemplateAndPlay(template) },
+                                onDelete = null
+                            )
+                        }
                     }
                 }
             }
@@ -431,6 +527,7 @@ fun PackagesTabContent(
                             bundleId = bundleId,
                             title = bundleTitle,
                             difficulty = bundleDiff,
+                            isJigsaw = activeGameType == BundleGameType.JIGSAW,
                             items = items,
                             isRemoving = isRemoving,
                             onOpenDownloaded = {
@@ -537,11 +634,12 @@ fun PackagesTabContent(
     if (removeId != null) {
         val count = installedByBundleId[removeId]?.size ?: 0
         val title = catalogState.bundles.firstOrNull { it.id == removeId }?.title ?: removeId
+        val itemNoun = if (gameTypeForBundleId(removeId) == BundleGameType.JIGSAW) "scenes" else "drawings"
         AlertDialog(
             onDismissRequest = { confirmRemoveBundleId = null },
             title = { Text("Remove $title?") },
             text = {
-                Text("This will delete all $count drawings from $title off this device. You can always download it again later.")
+                Text("This will delete all $count $itemNoun from $title off this device. You can always download it again later.")
             },
             confirmButton = {
                 Button(
@@ -719,10 +817,90 @@ private fun DifficultyBadgePill(difficulty: BundleDifficulty) {
 }
 
 @Composable
+private fun JigsawDownloadedTemplateCard(
+    template: ColoringTemplateEntity,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+            width = if (isSelected) 2.5.dp else 1.dp,
+            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+        ),
+        shadowElevation = if (isSelected) 4.dp else 1.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("jigsaw_downloaded_card_${template.id}")
+    ) {
+        Column(
+            modifier = Modifier.padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color.White)
+            ) {
+                SubcomposeAsyncImage(
+                    model = File(template.localFilePath),
+                    contentDescription = template.title,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                if (template.category.isNotBlank()) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.94f),
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(6.dp)
+                    ) {
+                        Text(
+                            text = template.category,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+                if (isSelected) {
+                    Icon(
+                        imageVector = Icons.Rounded.CheckCircle,
+                        contentDescription = "Selected",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(6.dp)
+                            .size(22.dp)
+                            .background(Color.White, CircleShape)
+                    )
+                }
+            }
+            Text(
+                text = template.title,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 2.dp)
+            )
+        }
+    }
+}
+
+@Composable
 private fun InstalledBundleCard(
     bundleId: String,
     title: String,
     difficulty: BundleDifficulty,
+    isJigsaw: Boolean,
     items: List<ColoringTemplateEntity>,
     isRemoving: Boolean,
     onOpenDownloaded: () -> Unit,
@@ -751,15 +929,15 @@ private fun InstalledBundleCard(
                         shape = RoundedCornerShape(10.dp),
                         color = Color.White,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        modifier = Modifier.size(width = 58.dp, height = 74.dp)
+                        modifier = if (isJigsaw) Modifier.size(64.dp) else Modifier.size(width = 58.dp, height = 74.dp)
                     ) {
                         SubcomposeAsyncImage(
                             model = File(entity.localFilePath),
                             contentDescription = entity.title,
-                            contentScale = ContentScale.Fit,
+                            contentScale = if (isJigsaw) ContentScale.Crop else ContentScale.Fit,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(3.dp)
+                                .padding(if (isJigsaw) 0.dp else 3.dp)
                         )
                     }
                 }
@@ -787,10 +965,29 @@ private fun InstalledBundleCard(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-                    DifficultyBadgePill(difficulty = difficulty)
+                    if (isJigsaw) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.secondaryContainer
+                        ) {
+                            Text(
+                                text = "Jigsaw",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
+                    } else {
+                        DifficultyBadgePill(difficulty = difficulty)
+                    }
                 }
                 Text(
-                    text = "${items.size} drawings installed on device • Ready for all games",
+                    text = if (isJigsaw) {
+                        "${items.size} scenes installed on device • Ready for Jigsaw Puzzle"
+                    } else {
+                        "${items.size} drawings installed on device • Ready for all games"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -868,11 +1065,13 @@ private fun AvailableBundleCard(
             ) {
                 // Preview strip (up to 4 thumbnails, with offline vector fallback!)
                 val previewCount = maxOf(bundle.previewUrls.size, bundle.offlinePreviewIds.size).coerceIn(1, 4)
+                val isJigsaw = bundle.gameType == BundleGameType.JIGSAW
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (i in 0 until previewCount) {
                         BundlePreviewThumb(
                             imageUrl = bundle.previewUrls.getOrNull(i),
-                            offlineRecipeId = bundle.offlinePreviewIds.getOrNull(i)
+                            offlineRecipeId = bundle.offlinePreviewIds.getOrNull(i),
+                            isSquare = isJigsaw
                         )
                     }
                 }
@@ -893,7 +1092,22 @@ private fun AvailableBundleCard(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)
                         )
-                        DifficultyBadgePill(difficulty = bundle.difficulty)
+                        if (isJigsaw) {
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = MaterialTheme.colorScheme.secondaryContainer
+                            ) {
+                                Text(
+                                    text = "Jigsaw",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        } else {
+                            DifficultyBadgePill(difficulty = bundle.difficulty)
+                        }
                         Surface(
                             shape = RoundedCornerShape(50),
                             color = MaterialTheme.colorScheme.primaryContainer
@@ -994,7 +1208,7 @@ private fun AvailableBundleCard(
                             .clip(RoundedCornerShape(50))
                     )
                     Text(
-                        text = "Installing ${bundle.title}: ${downloadProgress.completed} of ${downloadProgress.total} drawings...",
+                        text = "Installing ${bundle.title}: ${downloadProgress.completed} of ${downloadProgress.total} ${if (bundle.gameType == BundleGameType.JIGSAW) "scenes" else "drawings"}...",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1007,40 +1221,52 @@ private fun AvailableBundleCard(
 @Composable
 private fun BundlePreviewThumb(
     imageUrl: String?,
-    offlineRecipeId: String?
+    offlineRecipeId: String?,
+    isSquare: Boolean = false
 ) {
     val context = LocalContext.current
-    val offlineBitmap by produceState<Bitmap?>(initialValue = null, offlineRecipeId) {
+    val offlineBitmap by produceState<Bitmap?>(initialValue = null, offlineRecipeId, isSquare) {
         value = if (!offlineRecipeId.isNullOrBlank()) {
             withContext(Dispatchers.IO) {
-                BundleOneDrawingEngine.renderRecipeToBitmap(context, offlineRecipeId, 180, 240)
+                if (isSquare) {
+                    BundleOneDrawingEngine.renderRecipeToBitmap(context, offlineRecipeId, 200, 200)
+                } else {
+                    BundleOneDrawingEngine.renderRecipeToBitmap(context, offlineRecipeId, 180, 240)
+                }
             }
         } else {
             null
         }
     }
 
+    val thumbModifier = if (isSquare) {
+        Modifier.size(72.dp)
+    } else {
+        Modifier.size(width = 64.dp, height = 82.dp)
+    }
+    val scaleMode = if (isSquare) ContentScale.Crop else ContentScale.Fit
+
     Surface(
         shape = RoundedCornerShape(10.dp),
         color = Color.White,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.size(width = 64.dp, height = 82.dp)
+        modifier = thumbModifier
     ) {
         if (!imageUrl.isNullOrBlank()) {
             SubcomposeAsyncImage(
                 model = imageUrl,
                 contentDescription = "Bundle preview",
-                contentScale = ContentScale.Fit,
+                contentScale = scaleMode,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(3.dp),
+                    .padding(if (isSquare) 0.dp else 3.dp),
                 error = {
                     val fallback = offlineBitmap
                     if (fallback != null && !fallback.isRecycled) {
                         Image(
                             bitmap = fallback.asImageBitmap(),
                             contentDescription = "Bundle preview",
-                            contentScale = ContentScale.Fit,
+                            contentScale = scaleMode,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
@@ -1051,7 +1277,7 @@ private fun BundlePreviewThumb(
                         Image(
                             bitmap = fallback.asImageBitmap(),
                             contentDescription = "Bundle preview",
-                            contentScale = ContentScale.Fit,
+                            contentScale = scaleMode,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
@@ -1063,10 +1289,10 @@ private fun BundlePreviewThumb(
                 Image(
                     bitmap = fallback.asImageBitmap(),
                     contentDescription = "Bundle preview",
-                    contentScale = ContentScale.Fit,
+                    contentScale = scaleMode,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(3.dp)
+                        .padding(if (isSquare) 0.dp else 3.dp)
                 )
             }
         }

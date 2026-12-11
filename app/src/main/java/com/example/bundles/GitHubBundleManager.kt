@@ -27,6 +27,7 @@ import java.util.concurrent.TimeUnit
 object GitHubBundleManager {
 
     const val BUNDLE_1_ID = "color-fill-bundle-1"
+    const val JIGSAW_BUNDLE_1_ID = "jigsaw-bundle-1"
     const val GITHUB_OWNER = "andysavegames"
     const val GITHUB_REPO = "Kids-Fun-game"
     private const val RAW_BUNDLES_BASE =
@@ -56,7 +57,8 @@ object GitHubBundleManager {
         "color-fill-bundle-20" to listOf("b20_001", "b20_011", "b20_051", "b20_081"),
         "color-fill-bundle-21" to listOf("b21_001", "b21_021", "b21_031", "b21_061"),
         "color-fill-bundle-22" to listOf("b22_001", "b22_022", "b22_041", "b22_061"),
-        "color-fill-bundle-23" to listOf("b23_001", "b23_007", "b23_045", "b23_061")
+        "color-fill-bundle-23" to listOf("b23_001", "b23_007", "b23_045", "b23_061"),
+        "jigsaw-bundle-1" to listOf("j1_001", "j1_011", "j1_021", "j1_041")
     )
 
     private val folderByBundleId = mapOf(
@@ -82,7 +84,8 @@ object GitHubBundleManager {
         "color-fill-bundle-20" to "bundle-20",
         "color-fill-bundle-21" to "bundle-21",
         "color-fill-bundle-22" to "bundle-22",
-        "color-fill-bundle-23" to "bundle-23"
+        "color-fill-bundle-23" to "bundle-23",
+        "jigsaw-bundle-1" to "jigsaw-bundle-1"
     )
 
     private val knownDifficultyByBundleId = mapOf(
@@ -105,6 +108,14 @@ object GitHubBundleManager {
     ): BundleDifficulty {
         catalogBundles.firstOrNull { it.id == bundleId }?.let { return it.difficulty }
         return knownDifficultyByBundleId[bundleId] ?: BundleDifficulty.NORMAL
+    }
+
+    fun resolveGameType(
+        bundleId: String,
+        catalogBundles: List<RemoteBundleInfo> = emptyList()
+    ): BundleGameType {
+        catalogBundles.firstOrNull { it.id == bundleId }?.let { return it.gameType }
+        return BundleGameType.fromKeyOrBundleId(null, bundleId)
     }
 
     private val client: OkHttpClient by lazy {
@@ -496,6 +507,24 @@ object GitHubBundleManager {
             ),
             offlinePreviewIds = offlinePreviewIdsByBundle["color-fill-bundle-23"].orEmpty(),
             difficulty = BundleDifficulty.HARD
+        ),
+        RemoteBundleInfo(
+            id = JIGSAW_BUNDLE_1_ID,
+            title = "Jigsaw Bundle 1: Mixed Kids Pack",
+            subtitle = "50 Full-Color Jigsaw Scenes • 5 Themes",
+            description = "50 vibrant full-color square Jigsaw Puzzle scenes across Animals, Space, Ocean, Vehicles & Castles (10 unique scenes per theme). Built specifically for 3×3 and 4×4 split-screen Jigsaw races!",
+            itemCount = 50,
+            version = 1,
+            manifestUrl = "$RAW_BUNDLES_BASE/jigsaw-bundle-1/manifest.json",
+            previewUrls = listOf(
+                "$RAW_BUNDLES_BASE/jigsaw-bundle-1/images/j1_001.png",
+                "$RAW_BUNDLES_BASE/jigsaw-bundle-1/images/j1_011.png",
+                "$RAW_BUNDLES_BASE/jigsaw-bundle-1/images/j1_021.png",
+                "$RAW_BUNDLES_BASE/jigsaw-bundle-1/images/j1_041.png"
+            ),
+            offlinePreviewIds = offlinePreviewIdsByBundle[JIGSAW_BUNDLE_1_ID].orEmpty(),
+            difficulty = BundleDifficulty.NORMAL,
+            gameType = BundleGameType.JIGSAW
         )
     )
 
@@ -567,6 +596,10 @@ object GitHubBundleManager {
                 } else {
                     knownDifficultyByBundleId[id] ?: BundleDifficulty.NORMAL
                 }
+                val resolvedGameType = BundleGameType.fromKeyOrBundleId(
+                    rawGameType = obj.optString("gameType", ""),
+                    bundleId = id
+                )
                 add(
                     RemoteBundleInfo(
                         id = id,
@@ -578,7 +611,8 @@ object GitHubBundleManager {
                         manifestUrl = obj.optString("manifestUrl", ""),
                         previewUrls = previews,
                         offlinePreviewIds = offlinePreviewIdsByBundle[id].orEmpty(),
-                        difficulty = resolvedDiff
+                        difficulty = resolvedDiff,
+                        gameType = resolvedGameType
                     )
                 )
             }
@@ -677,7 +711,7 @@ object GitHubBundleManager {
             if (!saved && canUseOffline) {
                 val recipe = offlineById[item.id]
                 if (recipe != null) {
-                    val bmp = BundleOneDrawingEngine.renderShapesToBitmap(recipe.shapesJson)
+                    val bmp = BundleOneDrawingEngine.renderRecipeBitmap(recipe)
                     try {
                         FileOutputStream(destFile).use { out ->
                             bmp.compress(Bitmap.CompressFormat.PNG, 95, out)

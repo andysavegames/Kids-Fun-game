@@ -19,6 +19,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,19 +29,20 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.DownloadDone
 import androidx.compose.material.icons.rounded.ImageSearch
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -73,6 +75,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -583,128 +587,181 @@ fun SearchImageTabContent(
         }
     }
 
-    // Hold-to-Import / Crop Action Dialog
+    // Hold-to-Import / Crop Action Dialog (spacious single-line button layout)
     if (capturedUrl != null && !showCropDialog) {
         val cleanTitle = query.trim().ifEmpty { "Web Clip Art" }.replaceFirstChar { it.uppercase() }
-        AlertDialog(
-            onDismissRequest = {
-                capturedUrl = null
-                capturedBitmap = null
-                captureError = null
-            },
-            title = {
-                Text(
-                    text = "Import Drawing into Game",
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
+        val dismissImportDialog = {
+            capturedUrl = null
+            capturedBitmap = null
+            captureError = null
+        }
+        Dialog(
+            onDismissRequest = dismissImportDialog,
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 8.dp,
+                modifier = Modifier
+                    .fillMaxWidth(0.92f)
+                    .widthIn(max = 540.dp)
+                    .testTag("web_import_preview_dialog")
+            ) {
                 Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    if (isFetchingCapturedBitmap) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(200.dp),
-                            contentAlignment = Alignment.Center
+                    // Header Row
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "Import Drawing into Game",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(
+                            onClick = dismissImportDialog,
+                            modifier = Modifier.size(40.dp)
                         ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                CircularProgressIndicator()
-                                Text("Loading image preview...")
-                            }
-                        }
-                    } else if (capturedBitmap != null) {
-                        val bmp = capturedBitmap!!
-                        Surface(
-                            shape = RoundedCornerShape(14.dp),
-                            color = Color.White,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(240.dp)
-                        ) {
-                            Image(
-                                bitmap = bmp.asImageBitmap(),
-                                contentDescription = "Captured drawing preview",
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(8.dp)
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = "Close import dialog"
                             )
                         }
-                        Text(
-                            text = "Resolution: ${bmp.width} × ${bmp.height} px • Choose Direct Import or Crop first!",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    } else {
-                        Text(
-                            text = captureError ?: "Ready to import image.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.error
-                        )
                     }
-                }
-            },
-            confirmButton = {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (capturedBitmap != null) {
-                        OutlinedButton(
-                            onClick = { showCropDialog = true },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.testTag("web_import_crop_button")
-                        ) {
-                            Icon(Icons.Rounded.Crop, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(5.dp))
-                            Text("Crop & Import")
-                        }
-                        Button(
-                            onClick = {
-                                val bmp = capturedBitmap
-                                capturedUrl = null
-                                capturedBitmap = null
-                                if (bmp != null) {
-                                    onImportCroppedBitmap(bmp, cleanTitle)
+
+                    // Preview Body
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        if (isFetchingCapturedBitmap) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(176.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    CircularProgressIndicator()
+                                    Text("Loading image preview...")
                                 }
-                            },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.testTag("web_import_direct_button")
-                        ) {
-                            Icon(Icons.Rounded.DownloadDone, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(5.dp))
-                            Text("Import into Game")
-                        }
-                    } else if (!capturedUrl.isNullOrBlank()) {
-                        Button(
-                            onClick = {
-                                val url = capturedUrl!!
-                                capturedUrl = null
-                                onDirectImportUrl(url, cleanTitle)
                             }
-                        ) {
-                            Text("Direct Import")
+                        } else if (capturedBitmap != null) {
+                            val bmp = capturedBitmap!!
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = Color.White,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(180.dp)
+                            ) {
+                                Image(
+                                    bitmap = bmp.asImageBitmap(),
+                                    contentDescription = "Captured drawing preview",
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(10.dp)
+                                )
+                            }
+                            Text(
+                                text = "Resolution: ${bmp.width} × ${bmp.height} px • Choose Crop or Direct Import",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        } else {
+                            Text(
+                                text = captureError ?: "Ready to import image.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.error
+                            )
                         }
                     }
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        capturedUrl = null
-                        capturedBitmap = null
-                        captureError = null
+
+                    // Clean Single-Line Action Bar (Cancel | Crop & Import | Import to Game)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        TextButton(
+                            onClick = dismissImportDialog,
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("web_import_cancel_button")
+                        ) {
+                            Text("Cancel", maxLines = 1, softWrap = false)
+                        }
+
+                        if (capturedBitmap != null) {
+                            OutlinedButton(
+                                onClick = { showCropDialog = true },
+                                shape = RoundedCornerShape(14.dp),
+                                contentPadding = PaddingValues(horizontal = 14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("web_import_crop_button")
+                            ) {
+                                Icon(Icons.Rounded.Crop, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Crop & Import", maxLines = 1, softWrap = false)
+                            }
+                            Button(
+                                onClick = {
+                                    val bmp = capturedBitmap
+                                    capturedUrl = null
+                                    capturedBitmap = null
+                                    if (bmp != null) {
+                                        onImportCroppedBitmap(bmp, cleanTitle)
+                                    }
+                                },
+                                shape = RoundedCornerShape(14.dp),
+                                contentPadding = PaddingValues(horizontal = 14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("web_import_direct_button")
+                            ) {
+                                Icon(Icons.Rounded.DownloadDone, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Import to Game", maxLines = 1, softWrap = false)
+                            }
+                        } else if (!capturedUrl.isNullOrBlank()) {
+                            Spacer(modifier = Modifier.weight(1f))
+                            Button(
+                                onClick = {
+                                    val url = capturedUrl!!
+                                    capturedUrl = null
+                                    onDirectImportUrl(url, cleanTitle)
+                                },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier.height(48.dp)
+                            ) {
+                                Text("Direct Import", maxLines = 1, softWrap = false)
+                            }
+                        }
                     }
-                ) {
-                    Text("Cancel")
                 }
             }
-        )
+        }
     }
 
     // Interactive Cropper Dialog -> imports straight into game!

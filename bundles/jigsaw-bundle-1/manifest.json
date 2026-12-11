@@ -1,0 +1,309 @@
+{
+  "id": "jigsaw-bundle-1",
+  "title": "Jigsaw Bundle 1: Mixed Kids Pack",
+  "gameType": "jigsaw",
+  "version": 1,
+  "itemCount": 50,
+  "items": [
+    {
+      "id": "j1_001",
+      "title": "Sunny Savanna Lion",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_001.png"
+    },
+    {
+      "id": "j1_002",
+      "title": "Bamboo Forest Panda",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_002.png"
+    },
+    {
+      "id": "j1_003",
+      "title": "Arctic Igloo Penguin",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_003.png"
+    },
+    {
+      "id": "j1_004",
+      "title": "Meadow Barn Cow",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_004.png"
+    },
+    {
+      "id": "j1_005",
+      "title": "Rainbow Jungle Parrot",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_005.png"
+    },
+    {
+      "id": "j1_006",
+      "title": "Autumn Forest Fox",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_006.png"
+    },
+    {
+      "id": "j1_007",
+      "title": "Oasis Safari Giraffe",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_007.png"
+    },
+    {
+      "id": "j1_008",
+      "title": "Cozy Pond Frog",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_008.png"
+    },
+    {
+      "id": "j1_009",
+      "title": "Moonlight Forest Owl",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_009.png"
+    },
+    {
+      "id": "j1_010",
+      "title": "River Splash Elephant",
+      "category": "Animals",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_010.png"
+    },
+    {
+      "id": "j1_011",
+      "title": "Saturn Ring Explorer",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_011.png"
+    },
+    {
+      "id": "j1_012",
+      "title": "Lunar Astronaut Walk",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_012.png"
+    },
+    {
+      "id": "j1_013",
+      "title": "Mars Rover Canyon",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_013.png"
+    },
+    {
+      "id": "j1_014",
+      "title": "Friendly Alien UFO",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_014.png"
+    },
+    {
+      "id": "j1_015",
+      "title": "Solar System Parade",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_015.png"
+    },
+    {
+      "id": "j1_016",
+      "title": "Space Station Orbit",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_016.png"
+    },
+    {
+      "id": "j1_017",
+      "title": "Comet Tail Galaxy",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_017.png"
+    },
+    {
+      "id": "j1_018",
+      "title": "Moon Base Greenhouse",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_018.png"
+    },
+    {
+      "id": "j1_019",
+      "title": "Space Dog Rocket",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_019.png"
+    },
+    {
+      "id": "j1_020",
+      "title": "Twin Moons Observatory",
+      "category": "Space",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_020.png"
+    },
+    {
+      "id": "j1_021",
+      "title": "Coral Reef Clownfish",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_021.png"
+    },
+    {
+      "id": "j1_022",
+      "title": "Gentle Blue Whale",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_022.png"
+    },
+    {
+      "id": "j1_023",
+      "title": "Sunken Treasure Chest",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_023.png"
+    },
+    {
+      "id": "j1_024",
+      "title": "Dancing Purple Octopus",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_024.png"
+    },
+    {
+      "id": "j1_025",
+      "title": "Sea Turtle Lagoon",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_025.png"
+    },
+    {
+      "id": "j1_026",
+      "title": "Tropical Island Palms",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_026.png"
+    },
+    {
+      "id": "j1_027",
+      "title": "Jumping Ocean Dolphins",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_027.png"
+    },
+    {
+      "id": "j1_028",
+      "title": "Glowing Jellyfish Reef",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_028.png"
+    },
+    {
+      "id": "j1_029",
+      "title": "Narwhal Iceberg Bay",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_029.png"
+    },
+    {
+      "id": "j1_030",
+      "title": "Pirate Ship Cove",
+      "category": "Ocean",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_030.png"
+    },
+    {
+      "id": "j1_031",
+      "title": "Mountain Steam Train",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_031.png"
+    },
+    {
+      "id": "j1_032",
+      "title": "City Fire Truck",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_032.png"
+    },
+    {
+      "id": "j1_033",
+      "title": "Yellow School Bus",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_033.png"
+    },
+    {
+      "id": "j1_034",
+      "title": "Sunset Biplane Flight",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_034.png"
+    },
+    {
+      "id": "j1_035",
+      "title": "Construction Excavator",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_035.png"
+    },
+    {
+      "id": "j1_036",
+      "title": "Farm Harvest Tractor",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_036.png"
+    },
+    {
+      "id": "j1_037",
+      "title": "Rescue Helicopter Flight",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_037.png"
+    },
+    {
+      "id": "j1_038",
+      "title": "Speed Racing Car",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_038.png"
+    },
+    {
+      "id": "j1_039",
+      "title": "Harbor Cruise Ferry",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_039.png"
+    },
+    {
+      "id": "j1_040",
+      "title": "Ice Cream Truck Park",
+      "category": "Vehicles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_040.png"
+    },
+    {
+      "id": "j1_041",
+      "title": "Royal Sunset Fortress",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_041.png"
+    },
+    {
+      "id": "j1_042",
+      "title": "Cloud Kingdom Palace",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_042.png"
+    },
+    {
+      "id": "j1_043",
+      "title": "Dragon Keep Mountain",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_043.png"
+    },
+    {
+      "id": "j1_044",
+      "title": "Winter Ice Palace",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_044.png"
+    },
+    {
+      "id": "j1_045",
+      "title": "Candy Gingerbread Castle",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_045.png"
+    },
+    {
+      "id": "j1_046",
+      "title": "Enchanted Treehouse Castle",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_046.png"
+    },
+    {
+      "id": "j1_047",
+      "title": "Underwater Mermaid Castle",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_047.png"
+    },
+    {
+      "id": "j1_048",
+      "title": "Desert Sandcastle Palace",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_048.png"
+    },
+    {
+      "id": "j1_049",
+      "title": "Wizard Star Tower",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_049.png"
+    },
+    {
+      "id": "j1_050",
+      "title": "Spring Blossom Pagoda",
+      "category": "Castles",
+      "imageUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_050.png"
+    }
+  ]
+}

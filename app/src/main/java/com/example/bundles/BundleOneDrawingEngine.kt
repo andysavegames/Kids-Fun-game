@@ -4,9 +4,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import android.graphics.Shader
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap
@@ -15,7 +17,9 @@ data class OfflineBundleRecipe(
     val id: String,
     val title: String,
     val category: String,
-    val shapesJson: JSONArray
+    val shapesJson: JSONArray,
+    val canvasWidth: Float = 600f,
+    val canvasHeight: Float = 800f
 )
 
 /**
@@ -52,7 +56,8 @@ object BundleOneDrawingEngine {
         "color-fill-bundle-20" to "bundle_20_recipes.json",
         "color-fill-bundle-21" to "bundle_21_recipes.json",
         "color-fill-bundle-22" to "bundle_22_recipes.json",
-        "color-fill-bundle-23" to "bundle_23_recipes.json"
+        "color-fill-bundle-23" to "bundle_23_recipes.json",
+        "jigsaw-bundle-1" to "jigsaw_bundle_1_recipes.json"
     )
 
     private val prefixToBundleId = mapOf(
@@ -78,7 +83,8 @@ object BundleOneDrawingEngine {
         "b20_" to "color-fill-bundle-20",
         "b21_" to "color-fill-bundle-21",
         "b22_" to "color-fill-bundle-22",
-        "b23_" to "color-fill-bundle-23"
+        "b23_" to "color-fill-bundle-23",
+        "j1_" to "jigsaw-bundle-1"
     )
 
     private val cachedByBundle = ConcurrentHashMap<String, List<OfflineBundleRecipe>>()
@@ -92,6 +98,8 @@ object BundleOneDrawingEngine {
         val loaded = runCatching {
             val raw = context.assets.open(assetFile).bufferedReader().use { it.readText() }
             val root = JSONObject(raw)
+            val canvasW = root.optDouble("width", BASE_WIDTH.toDouble()).toFloat()
+            val canvasH = root.optDouble("height", BASE_HEIGHT.toDouble()).toFloat()
             val items = root.optJSONArray("items") ?: JSONArray()
             buildList {
                 for (i in 0 until items.length()) {
@@ -101,7 +109,9 @@ object BundleOneDrawingEngine {
                             id = obj.optString("id"),
                             title = obj.optString("title"),
                             category = obj.optString("category"),
-                            shapesJson = obj.optJSONArray("shapes") ?: JSONArray()
+                            shapesJson = obj.optJSONArray("shapes") ?: JSONArray(),
+                            canvasWidth = canvasW,
+                            canvasHeight = canvasH
                         )
                     )
                 }
@@ -113,6 +123,18 @@ object BundleOneDrawingEngine {
         return loaded
     }
 
+    fun renderRecipeBitmap(
+        recipe: OfflineBundleRecipe,
+        width: Int = recipe.canvasWidth.toInt().coerceAtLeast(120),
+        height: Int = recipe.canvasHeight.toInt().coerceAtLeast(120)
+    ): Bitmap = renderShapesToBitmap(
+        shapes = recipe.shapesJson,
+        width = width,
+        height = height,
+        baseWidth = recipe.canvasWidth,
+        baseHeight = recipe.canvasHeight
+    )
+
     fun renderRecipeToBitmap(
         context: Context,
         recipeId: String,
@@ -123,26 +145,46 @@ object BundleOneDrawingEngine {
         val bundleId = prefixToBundleId[exactPrefix] ?: "color-fill-bundle-1"
         val recipe = loadRecipesForBundle(context, bundleId).firstOrNull { it.id == recipeId }
             ?: return null
-        return renderShapesToBitmap(recipe.shapesJson, width, height)
+        val targetW = width
+        val targetH = if (recipe.canvasWidth == recipe.canvasHeight && width != height) {
+            minOf(width, height)
+        } else {
+            height
+        }
+        val finalW = if (recipe.canvasWidth == recipe.canvasHeight && width != height) {
+            targetH
+        } else {
+            targetW
+        }
+        return renderShapesToBitmap(
+            shapes = recipe.shapesJson,
+            width = finalW,
+            height = targetH,
+            baseWidth = recipe.canvasWidth,
+            baseHeight = recipe.canvasHeight
+        )
     }
 
     fun renderShapesToBitmap(
         shapes: JSONArray,
         width: Int = 600,
-        height: Int = 800
+        height: Int = 800,
+        baseWidth: Float = BASE_WIDTH,
+        baseHeight: Float = BASE_HEIGHT
     ): Bitmap {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(Color.WHITE)
         canvas.save()
-        canvas.scale(width / BASE_WIDTH, height / BASE_HEIGHT)
+        canvas.scale(width / baseWidth, height / baseHeight)
 
+        val defaultStrokeColor = Color.parseColor("#111111")
         val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
         }
         val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            color = Color.parseColor("#111111")
+            color = defaultStrokeColor
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
         }
@@ -153,15 +195,36 @@ object BundleOneDrawingEngine {
         for (i in 0 until shapes.length()) {
             val s = shapes.optJSONObject(i) ?: continue
             val type = s.optString("t")
+
+            if (type == "grad") {
+                val x = s.optDouble("x", 0.0).toFloat()
+                val y = s.optDouble("y", 0.0).toFloat()
+                val w = s.optDouble("w", baseWidth.toDouble()).toFloat()
+                val h = s.optDouble("h", baseHeight.toDouble()).toFloat()
+                val c1 = runCatching { Color.parseColor(s.optString("c1", "#FFFFFF")) }.getOrDefault(Color.WHITE)
+                val c2 = runCatching { Color.parseColor(s.optString("c2", "#FFFFFF")) }.getOrDefault(Color.WHITE)
+                fillPaint.shader = LinearGradient(x, y, x, y + h, c1, c2, Shader.TileMode.CLAMP)
+                canvas.drawRect(x, y, x + w, y + h, fillPaint)
+                fillPaint.shader = null
+                continue
+            }
+
             val sw = s.optDouble("sw", 9.0).toFloat()
             val fillStr = s.optString("fill", "white")
             val hasFill = fillStr != "none" && type != "line" && type != "arc"
             val fillColor = when (fillStr) {
                 "white", "#FFFFFF", "#ffffff" -> Color.WHITE
-                "#111111", "black", "#000000" -> Color.parseColor("#111111")
+                "#111111", "black", "#000000" -> defaultStrokeColor
                 else -> runCatching { Color.parseColor(fillStr) }.getOrDefault(Color.WHITE)
             }
+            val strokeStr = s.optString("stroke", "")
+            val strokeColor = if (strokeStr.isBlank()) {
+                defaultStrokeColor
+            } else {
+                runCatching { Color.parseColor(strokeStr) }.getOrDefault(defaultStrokeColor)
+            }
             fillPaint.color = fillColor
+            strokePaint.color = strokeColor
             strokePaint.strokeWidth = sw
 
             when (type) {

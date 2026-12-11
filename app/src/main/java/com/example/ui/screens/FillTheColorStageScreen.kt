@@ -57,15 +57,13 @@ import com.example.viewmodel.DrawableUiState
 @Composable
 fun FillTheColorStageScreen(
     uiState: DrawableUiState,
-    templates: List<ColoringTemplateEntity>,
     laneSessions: List<LaneCanvasSession>,
     onNavigateBack: () -> Unit,
     onPlayerCountChange: (Int) -> Unit,
     onEditPlayerName: (Int) -> Unit,
     onTimerClick: () -> Unit,
     onToggleReferencePreview: () -> Unit,
-    onSelectTemplate: (ColoringTemplateEntity) -> Unit,
-    onDeleteImportedTemplate: (ColoringTemplateEntity) -> Unit,
+    onOpenDrawingPicker: () -> Unit,
     onImportDrawingClick: () -> Unit,
     onSaveAllClick: () -> Unit,
     onResetAllBoardsAndPresets: () -> Unit,
@@ -89,7 +87,6 @@ fun FillTheColorStageScreen(
 ) {
     BackHandler(onBack = onNavigateBack)
 
-    var showTemplateDialog by remember { mutableStateOf(false) }
     var showClearAllConfirm by remember { mutableStateOf(false) }
 
     val templateTitle = uiState.selectedTemplate?.title ?: stringResource(R.string.template_dino)
@@ -152,7 +149,7 @@ fun FillTheColorStageScreen(
                 }
 
                 FilledTonalButton(
-                    onClick = { showTemplateDialog = true },
+                    onClick = onOpenDrawingPicker,
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
                         .testTag("teacher_drawings_button")
@@ -280,17 +277,6 @@ fun FillTheColorStageScreen(
                 onPlayNewRound = onPlayNewRound
             )
         }
-    }
-
-    if (showTemplateDialog) {
-        TemplatePickerDialog(
-            templates = templates,
-            selectedTemplateId = uiState.selectedTemplate?.id,
-            onSelectTemplate = onSelectTemplate,
-            onDeleteImportedTemplate = onDeleteImportedTemplate,
-            onImportNewClick = onImportDrawingClick,
-            onDismiss = { showTemplateDialog = false }
-        )
     }
 
     if (showClearAllConfirm) {

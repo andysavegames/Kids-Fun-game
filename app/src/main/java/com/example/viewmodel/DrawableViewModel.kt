@@ -14,6 +14,7 @@ import com.example.R
 import com.example.audio.CelebrationAudioManager
 import com.example.bundles.BundleCatalogUiState
 import com.example.bundles.BundleDownloadProgress
+import com.example.bundles.BundleGameType
 import com.example.bundles.GitHubBundleManager
 import com.example.bundles.RemoteBundleInfo
 import com.example.data.ColoringTemplateEntity
@@ -75,6 +76,10 @@ data class WinnerCelebrationState(
 
 data class DrawableUiState(
     val currentScreen: DrawableScreen = DrawableScreen.MODE_SELECT,
+    val returnToStageFromDrawingPicker: Boolean = false,
+    val packagesInitialGameType: BundleGameType = BundleGameType.COLOR_FILL,
+    val returnToJigsawFromPackages: Boolean = false,
+    val selectedJigsawTemplateId: String? = null,
     val activeGame: DrawableGameDescriptor = DrawableGameRegistry.fillTheColor,
     val playerCount: Int = DrawableGameDescriptor.DEFAULT_SMART_BOARD_PLAYERS,
     val lastMultiplayerCount: Int = DrawableGameDescriptor.DEFAULT_SMART_BOARD_PLAYERS,
@@ -255,6 +260,7 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 activeGame = game,
                 winnerCelebration = null,
                 showReferencePreview = false,
+                returnToStageFromDrawingPicker = false,
                 currentScreen = if (game.requiresDrawingPicker) {
                     DrawableScreen.DRAWING_SELECT
                 } else {
@@ -267,9 +273,34 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun openDrawingPickerFromStage() {
+        _uiState.update {
+            it.copy(
+                currentScreen = DrawableScreen.DRAWING_SELECT,
+                returnToStageFromDrawingPicker = true,
+                winnerCelebration = null
+            )
+        }
+    }
+
     fun navigateBackToGameSelect() {
+        if (_uiState.value.returnToStageFromDrawingPicker) {
+            _uiState.update {
+                it.copy(
+                    currentScreen = DrawableScreen.GAME_STAGE,
+                    returnToStageFromDrawingPicker = false
+                )
+            }
+            return
+        }
         resetClassroomTimer()
-        _uiState.update { it.copy(currentScreen = DrawableScreen.GAME_SELECT, winnerCelebration = null) }
+        _uiState.update {
+            it.copy(
+                currentScreen = DrawableScreen.GAME_SELECT,
+                returnToStageFromDrawingPicker = false,
+                winnerCelebration = null
+            )
+        }
     }
 
     fun navigateBackFromStage() {
@@ -279,19 +310,73 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
         } else {
             DrawableScreen.GAME_SELECT
         }
-        _uiState.update { it.copy(currentScreen = backScreen, winnerCelebration = null) }
+        _uiState.update {
+            it.copy(
+                currentScreen = backScreen,
+                returnToStageFromDrawingPicker = false,
+                winnerCelebration = null
+            )
+        }
     }
 
     fun navigateToGallery() {
         _uiState.update { it.copy(currentScreen = DrawableScreen.GALLERY) }
     }
 
-    fun navigateToPackages() {
-        _uiState.update { it.copy(currentScreen = DrawableScreen.PACKAGES) }
+    fun navigateToPackages(
+        initialGameType: BundleGameType = BundleGameType.COLOR_FILL,
+        returnToJigsaw: Boolean = false
+    ) {
+        _uiState.update {
+            it.copy(
+                currentScreen = DrawableScreen.PACKAGES,
+                packagesInitialGameType = initialGameType,
+                returnToJigsawFromPackages = returnToJigsaw
+            )
+        }
         refreshBundleCatalog()
     }
 
+    fun navigateBackFromPackages() {
+        if (_uiState.value.returnToJigsawFromPackages) {
+            _uiState.update {
+                it.copy(
+                    currentScreen = DrawableScreen.GAME_STAGE,
+                    activeGame = DrawableGameRegistry.jigsawPuzzle,
+                    returnToJigsawFromPackages = false
+                )
+            }
+            return
+        }
+        navigateToModeSelect()
+    }
+
     fun openTemplateFromPackages(template: ColoringTemplateEntity) {
+        val gameType = GitHubBundleManager.resolveGameType(
+            bundleId = template.bundleId,
+            catalogBundles = _bundleCatalogState.value.bundles
+        )
+        if (gameType == BundleGameType.JIGSAW) {
+            resetClassroomTimer()
+            val targetPlayers = if (_uiState.value.returnToJigsawFromPackages) {
+                _uiState.value.playerCount
+            } else {
+                1
+            }
+            _uiState.update {
+                it.copy(
+                    activeGame = DrawableGameRegistry.jigsawPuzzle,
+                    playerCount = targetPlayers,
+                    currentScreen = DrawableScreen.GAME_STAGE,
+                    selectedJigsawTemplateId = template.id,
+                    returnToJigsawFromPackages = false,
+                    returnToStageFromDrawingPicker = false,
+                    winnerCelebration = null
+                )
+            }
+            return
+        }
+
         val currentTemplateId = _uiState.value.selectedTemplate?.id
         resetClassroomTimer()
         _uiState.update {
@@ -299,6 +384,8 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 activeGame = DrawableGameRegistry.fillTheColor,
                 playerCount = 1,
                 currentScreen = DrawableScreen.GAME_STAGE,
+                returnToJigsawFromPackages = false,
+                returnToStageFromDrawingPicker = false,
                 winnerCelebration = null
             )
         }
@@ -309,12 +396,24 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
 
     fun openGameWithTemplate(template: ColoringTemplateEntity) {
         val currentTemplateId = _uiState.value.selectedTemplate?.id
-        resetClassroomTimer()
-        _uiState.update { it.copy(currentScreen = DrawableScreen.GAME_STAGE, winnerCelebration = null) }
-        if (currentTemplateId != template.id || _uiState.value.preparedLineArt == null) {
-            loadTemplate(template, resetCanvases = true)
+        val wasInStage = _uiState.value.returnToStageFromDrawingPicker
+        val isSameTemplate = currentTemplateId == template.id && _uiState.value.preparedLineArt != null
+        if (!isSameTemplate || !wasInStage) {
+            resetClassroomTimer()
         }
-        maybeAutoStartMultiplayerTimer()
+        _uiState.update {
+            it.copy(
+                currentScreen = DrawableScreen.GAME_STAGE,
+                returnToStageFromDrawingPicker = false,
+                winnerCelebration = null
+            )
+        }
+        if (!isSameTemplate) {
+            loadTemplate(template, resetCanvases = true)
+            maybeAutoStartMultiplayerTimer()
+        } else if (!wasInStage) {
+            maybeAutoStartMultiplayerTimer()
+        }
     }
 
     fun setPlayerCount(count: Int) {
@@ -841,7 +940,11 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 repository.insertBundleTemplates(entities)
                 _bundleCatalogState.update { it.copy(activeDownload = null) }
                 _snackbarMessages.tryEmit(
-                    "Installed ${bundle.title} (${entities.size} drawings)! Ready in Downloaded tab & other games."
+                    if (bundle.gameType == BundleGameType.JIGSAW) {
+                        "Installed ${bundle.title} (${entities.size} scenes)! Ready in Jigsaw Puzzle & Downloaded tab."
+                    } else {
+                        "Installed ${bundle.title} (${entities.size} drawings)! Ready in Downloaded tab & other games."
+                    }
                 )
             } catch (e: Exception) {
                 _bundleCatalogState.update { it.copy(activeDownload = null) }
@@ -861,8 +964,14 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 if (_uiState.value.selectedTemplate?.bundleId == bundleId) {
                     loadTemplate(repository.builtInTemplates.first(), resetCanvases = true)
                 }
+                if (_uiState.value.selectedJigsawTemplateId?.startsWith("bundle_${bundleId}_") == true) {
+                    _uiState.update { it.copy(selectedJigsawTemplateId = null) }
+                }
+                val isJigsaw = GitHubBundleManager.resolveGameType(bundleId, _bundleCatalogState.value.bundles) == BundleGameType.JIGSAW
                 _bundleCatalogState.update { it.copy(removingBundleId = null) }
-                _snackbarMessages.tryEmit("Removed bundle ($removedCount drawings deleted).")
+                _snackbarMessages.tryEmit(
+                    "Removed bundle ($removedCount ${if (isJigsaw) "scenes" else "drawings"} deleted)."
+                )
             } catch (_: Exception) {
                 _bundleCatalogState.update { it.copy(removingBundleId = null) }
                 _snackbarMessages.tryEmit("Could not remove bundle.")
@@ -904,7 +1013,8 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 _uiState.update {
                     it.copy(
                         isImportingImage = false,
-                        currentScreen = DrawableScreen.GAME_STAGE
+                        currentScreen = DrawableScreen.GAME_STAGE,
+                        returnToStageFromDrawingPicker = false
                     )
                 }
                 loadTemplate(imported, resetCanvases = true)
@@ -935,7 +1045,8 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 _uiState.update {
                     it.copy(
                         isImportingImage = false,
-                        currentScreen = DrawableScreen.GAME_STAGE
+                        currentScreen = DrawableScreen.GAME_STAGE,
+                        returnToStageFromDrawingPicker = false
                     )
                 }
                 loadTemplate(imported, resetCanvases = true)
@@ -1017,7 +1128,8 @@ class DrawableViewModel(application: Application) : AndroidViewModel(application
                 _uiState.update {
                     it.copy(
                         isImportingImage = false,
-                        currentScreen = DrawableScreen.GAME_STAGE
+                        currentScreen = DrawableScreen.GAME_STAGE,
+                        returnToStageFromDrawingPicker = false
                     )
                 }
                 loadTemplate(imported, resetCanvases = true)

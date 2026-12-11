@@ -385,7 +385,25 @@
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_045.png",
         "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/bundle-23/images/b23_061.png"
       ]
+    },
+    {
+      "id": "jigsaw-bundle-1",
+      "title": "Jigsaw Bundle 1: Mixed Kids Pack",
+      "subtitle": "50 Full-Color Jigsaw Scenes \u2022 5 Themes",
+      "description": "50 vibrant full-color square Jigsaw Puzzle scenes across Animals, Space, Ocean, Vehicles & Castles (10 unique scenes per theme). Built specifically for 3\u00d73 and 4\u00d74 split-screen Jigsaw races!",
+      "gameType": "jigsaw",
+      "difficulty": "normal",
+      "itemCount": 50,
+      "version": 1,
+      "status": "ready",
+      "manifestUrl": "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/manifest.json",
+      "previewUrls": [
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_001.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_011.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_021.png",
+        "https://raw.githubusercontent.com/andysavegames/Kids-Fun-game/main/bundles/jigsaw-bundle-1/images/j1_041.png"
+      ]
     }
   ],
-  "catalogVersion": 45
+  "catalogVersion": 46
 }

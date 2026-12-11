@@ -1,12 +1,15 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,6 +38,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +48,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import com.example.R
 import com.example.ui.theme.PlayerLaneThemes
 
@@ -143,22 +148,38 @@ fun PlayerCountSelectScreen(
         ) {
             for (count in 2..4) {
                 val isSelected = count == safeSelected
-                Surface(
-                    onClick = { onSelectPlayerCount(count) },
-                    shape = RoundedCornerShape(24.dp),
-                    color = if (isSelected) {
+                val cardContainerColor by animateColorAsState(
+                    targetValue = if (isSelected) {
                         MaterialTheme.colorScheme.secondaryContainer
                     } else {
                         MaterialTheme.colorScheme.surface
                     },
-                    shadowElevation = if (isSelected) 4.dp else 1.dp,
+                    animationSpec = tween(durationMillis = 180),
+                    label = "player_card_bg_$count"
+                )
+                val cardBorderColor by animateColorAsState(
+                    targetValue = if (isSelected) {
+                        MaterialTheme.colorScheme.secondary
+                    } else {
+                        MaterialTheme.colorScheme.outlineVariant
+                    },
+                    animationSpec = tween(durationMillis = 180),
+                    label = "player_card_border_$count"
+                )
+                val cardElevation by animateDpAsState(
+                    targetValue = if (isSelected) 4.dp else 1.dp,
+                    animationSpec = tween(durationMillis = 180),
+                    label = "player_card_elevation_$count"
+                )
+
+                Surface(
+                    onClick = { onSelectPlayerCount(count) },
+                    shape = RoundedCornerShape(24.dp),
+                    color = cardContainerColor,
+                    shadowElevation = cardElevation,
                     border = BorderStroke(
                         width = if (isSelected) 3.dp else 1.5.dp,
-                        color = if (isSelected) {
-                            MaterialTheme.colorScheme.secondary
-                        } else {
-                            MaterialTheme.colorScheme.outlineVariant
-                        }
+                        color = cardBorderColor
                     ),
                     modifier = Modifier
                         .weight(1f)
@@ -168,7 +189,7 @@ fun PlayerCountSelectScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(16.dp),
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalArrangement = Arrangement.SpaceBetween,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
@@ -203,46 +224,78 @@ fun PlayerCountSelectScreen(
                             }
                         }
 
-                        // Live Split-Screen Board Diagram
-                        Row(
+                        // Centered Widescreen 16:9 Split-Screen Board Preview
+                        BoxWithConstraints(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
-                                .padding(vertical = 12.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(MaterialTheme.colorScheme.surface)
-                                .border(
-                                    width = 1.dp,
-                                    color = MaterialTheme.colorScheme.outlineVariant,
-                                    shape = RoundedCornerShape(16.dp)
-                                )
-                                .padding(8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                .padding(vertical = 10.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                            for (idx in 0 until count) {
-                                val laneTheme = PlayerLaneThemes[idx % PlayerLaneThemes.size]
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .fillMaxHeight()
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(laneTheme.softTint)
-                                        .border(2.dp, laneTheme.accent, RoundedCornerShape(10.dp)),
-                                    contentAlignment = Alignment.Center
-                                ) {
+                            val targetAspectRatio = 16f / 9f
+                            val frameWidth = min(maxWidth, maxHeight * targetAspectRatio)
+                            val frameHeight = frameWidth / targetAspectRatio
+                            val framePadding = if (count >= 4) 6.dp else 7.dp
+                            val laneGap = if (count >= 4) 4.dp else 6.dp
+                            val innerWidth = (frameWidth - (framePadding * 2) - (laneGap * (count - 1)))
+                                .coerceAtLeast(32.dp)
+                            val laneWidth = innerWidth / count
+                            val badgeSize = (laneWidth * 0.56f)
+                                .coerceIn(22.dp, if (count >= 4) 26.dp else 32.dp)
+                            val laneCornerRadius = if (count >= 4) 8.dp else 10.dp
+
+                            Row(
+                                modifier = Modifier
+                                    .size(width = frameWidth, height = frameHeight)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .border(
+                                        width = 1.dp,
+                                        color = if (isSelected) {
+                                            MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f)
+                                        } else {
+                                            MaterialTheme.colorScheme.outlineVariant
+                                        },
+                                        shape = RoundedCornerShape(14.dp)
+                                    )
+                                    .padding(framePadding),
+                                horizontalArrangement = Arrangement.spacedBy(laneGap)
+                            ) {
+                                for (idx in 0 until count) {
+                                    val laneTheme = PlayerLaneThemes[idx % PlayerLaneThemes.size]
                                     Box(
                                         modifier = Modifier
-                                            .size(32.dp)
-                                            .clip(CircleShape)
-                                            .background(laneTheme.accent),
+                                            .weight(1f)
+                                            .fillMaxHeight()
+                                            .clip(RoundedCornerShape(laneCornerRadius))
+                                            .background(laneTheme.softTint)
+                                            .border(
+                                                width = 1.5.dp,
+                                                color = laneTheme.accent,
+                                                shape = RoundedCornerShape(laneCornerRadius)
+                                            ),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Text(
-                                            text = "P${idx + 1}",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            color = laneTheme.badgeText
-                                        )
+                                        Box(
+                                            modifier = Modifier
+                                                .size(badgeSize)
+                                                .clip(CircleShape)
+                                                .background(laneTheme.accent),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = "P${idx + 1}",
+                                                style = if (badgeSize >= 28.dp) {
+                                                    MaterialTheme.typography.labelMedium
+                                                } else {
+                                                    MaterialTheme.typography.labelSmall
+                                                },
+                                                fontWeight = FontWeight.ExtraBold,
+                                                color = laneTheme.badgeText,
+                                                maxLines = 1,
+                                                softWrap = false
+                                            )
+                                        }
                                     }
                                 }
                             }

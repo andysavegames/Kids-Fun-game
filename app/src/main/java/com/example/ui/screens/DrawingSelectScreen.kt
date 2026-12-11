@@ -98,7 +98,13 @@ fun DrawingSelectScreen(
     var selectedTab by remember { mutableIntStateOf(0) }
 
     val builtInTemplates = remember(templates) { templates.filter { it.isBuiltIn } }
-    val bundleTemplates = remember(templates) { templates.filter { !it.isBuiltIn && it.bundleId.isNotBlank() } }
+    val bundleTemplates = remember(templates) {
+        templates.filter {
+            !it.isBuiltIn &&
+                it.bundleId.isNotBlank() &&
+                com.example.bundles.GitHubBundleManager.resolveGameType(it.bundleId) == com.example.bundles.BundleGameType.COLOR_FILL
+        }
+    }
     val importedTemplates = remember(templates) { templates.filter { !it.isBuiltIn && it.bundleId.isBlank() } }
     val isSinglePlayer = playerCount == 1
 
@@ -262,7 +268,7 @@ fun DrawingSelectScreen(
             }
 
             2 -> {
-                // TAB 3: Packages (Downloaded drawings + Install/Remove GitHub Bundles)
+                // TAB 3: Packages (Color Fill line-art bundles only — Jigsaw bundles live in Jigsaw/Packages)
                 PackagesTabContent(
                     bundleTemplates = bundleTemplates,
                     selectedTemplateId = selectedTemplateId,
@@ -270,7 +276,8 @@ fun DrawingSelectScreen(
                     onRefreshCatalog = onRefreshBundleCatalog,
                     onInstallBundle = onInstallBundle,
                     onRemoveBundle = onRemoveBundle,
-                    onSelectTemplateAndPlay = onSelectTemplateAndPlay
+                    onSelectTemplateAndPlay = onSelectTemplateAndPlay,
+                    lockedGameType = com.example.bundles.BundleGameType.COLOR_FILL
                 )
             }
 

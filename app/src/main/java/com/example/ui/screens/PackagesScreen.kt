@@ -35,14 +35,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.bundles.BundleCatalogUiState
+import com.example.bundles.BundleGameType
 import com.example.bundles.RemoteBundleInfo
 import com.example.data.ColoringTemplateEntity
 import com.example.ui.components.PackagesTabContent
 
 /**
- * Full-screen Packages & Drawing Bundles Manager accessible directly from the Starting Page.
- * Lets teachers and students browse previews, download/install themed bundles, remove installed
- * packs, or launch any downloaded drawing directly into Fill the Color.
+ * Full-screen Packages & Drawing Bundles Manager accessible directly from the Starting Page
+ * or Jigsaw Puzzle. Lets teachers and students browse previews, download/install themed
+ * Color Fill or Jigsaw bundles, remove installed packs, or launch any item directly into play.
  */
 @Composable
 fun PackagesScreen(
@@ -53,7 +54,8 @@ fun PackagesScreen(
     onInstallBundle: (RemoteBundleInfo) -> Unit,
     onRemoveBundle: (String) -> Unit,
     onSelectTemplateAndPlay: (ColoringTemplateEntity) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    initialGameType: BundleGameType = BundleGameType.COLOR_FILL
 ) {
     BackHandler(onBack = onNavigateBack)
 
@@ -147,7 +149,9 @@ fun PackagesScreen(
                 onInstallBundle = onInstallBundle,
                 onRemoveBundle = onRemoveBundle,
                 onSelectTemplateAndPlay = onSelectTemplateAndPlay,
-                initialSubTab = 1
+                initialSubTab = 1,
+                initialGameType = initialGameType,
+                lockedGameType = null
             )
         }
     }

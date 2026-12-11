@@ -581,7 +581,9 @@ fun ReferencePreviewFloatingCard(
     title: String,
     referenceBitmap: Bitmap?,
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    imageAspectRatio: Float = 3f / 4f,
+    imageContentScale: ContentScale = ContentScale.Fit
 ) {
     Surface(
         shape = RoundedCornerShape(18.dp),
@@ -589,7 +591,7 @@ fun ReferencePreviewFloatingCard(
         shadowElevation = 6.dp,
         border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
         modifier = modifier
-            .widthIn(min = 140.dp, max = 186.dp)
+            .widthIn(min = 148.dp, max = 196.dp)
             .testTag("reference_preview_card")
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
@@ -606,7 +608,7 @@ fun ReferencePreviewFloatingCard(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
-                IconButton(onClick = onClose, modifier = Modifier.size(26.dp)) {
+                IconButton(onClick = onClose, modifier = Modifier.size(28.dp)) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
                         contentDescription = "Hide Reference",
@@ -617,7 +619,7 @@ fun ReferencePreviewFloatingCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(3f / 4f)
+                    .aspectRatio(imageAspectRatio)
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color.White),
                 contentAlignment = Alignment.Center
@@ -625,11 +627,11 @@ fun ReferencePreviewFloatingCard(
                 if (referenceBitmap != null && !referenceBitmap.isRecycled) {
                     Image(
                         bitmap = referenceBitmap.asImageBitmap(),
-                        contentDescription = "Color Reference",
-                        contentScale = ContentScale.Fit,
+                        contentDescription = "Solved Reference Picture",
+                        contentScale = imageContentScale,
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(4.dp)
+                            .padding(if (imageContentScale == ContentScale.Crop) 0.dp else 4.dp)
                     )
                 }
             }

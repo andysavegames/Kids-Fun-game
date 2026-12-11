@@ -171,8 +171,8 @@
     <string name="game_word_scramble_desc">Tap jumbled letter tiles in order to unscramble Grade 1–5 vocabulary words before time runs out!</string>
     <string name="settings_toolbar_scale_title">Toolbar Vertical Height</string>
     <string name="settings_toolbar_scale_desc">Adjust the vertical height of player color and toolbars so kids of any height can reach comfortably.</string>
-    <string name="settings_toolbar_drag_title">On-Canvas Height Resize Bar</string>
-    <string name="settings_toolbar_drag_desc">Show a drag and +/- height handle directly on player toolbars inside games for instant live adjustments.</string>
+    <string name="settings_toolbar_drag_title">On-Canvas Toolbar Size (- / +)</string>
+    <string name="settings_toolbar_drag_desc">Show quick - and + buttons directly on player toolbars inside games for instant size adjustments.</string>
     <string name="settings_toolbar_preset_compact">Compact</string>
     <string name="settings_toolbar_preset_default">Standard</string>
     <string name="settings_toolbar_preset_large">Tall</string>

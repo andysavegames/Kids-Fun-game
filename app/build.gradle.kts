@@ -13,11 +13,23 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
+    val versionJsonText = rootProject.file("version.json").takeIf { it.exists() }?.readText().orEmpty()
+    val fallbackVersionCode = Regex("\"versionCode\"\\s*:\\s*(\\d+)")
+      .find(versionJsonText)
+      ?.groupValues
+      ?.getOrNull(1)
+      ?.toIntOrNull() ?: 1
+    val fallbackVersionName = Regex("\"versionName\"\\s*:\\s*\"([^\"]+)\"")
+      .find(versionJsonText)
+      ?.groupValues
+      ?.getOrNull(1)
+      ?.takeIf { it.isNotBlank() } ?: "1.0.0"
+
     applicationId = "com.aistudio.drawable.kmpzrq"
     minSdk = 24
     targetSdk = 36
-    versionCode = (project.findProperty("appVersionCode") as? String)?.toIntOrNull() ?: 1
-    versionName = (project.findProperty("appVersionName") as? String) ?: "1.0.0"
+    versionCode = (project.findProperty("appVersionCode") as? String)?.toIntOrNull() ?: fallbackVersionCode
+    versionName = (project.findProperty("appVersionName") as? String)?.takeIf { it.isNotBlank() } ?: fallbackVersionName
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bundles.BundleGameType
+import com.example.bundles.GitHubBundleManager
 import com.example.multiplayer.ClassroomTimerControls
 import com.example.multiplayer.GameQuickSettingsControls
 import com.example.multiplayer.LocalClassroomTimerControls
@@ -130,6 +132,16 @@ private fun DrawableAppRoot(
     val bundleTemplates = remember(templates) {
         templates.filter { !it.isBuiltIn && it.bundleId.isNotBlank() }
     }
+    val colorFillBundleTemplates = remember(bundleTemplates, bundleCatalogState.bundles) {
+        bundleTemplates.filter {
+            GitHubBundleManager.resolveGameType(it.bundleId, bundleCatalogState.bundles) == BundleGameType.COLOR_FILL
+        }
+    }
+    val jigsawBundleTemplates = remember(bundleTemplates, bundleCatalogState.bundles) {
+        bundleTemplates.filter {
+            GitHubBundleManager.resolveGameType(it.bundleId, bundleCatalogState.bundles) == BundleGameType.JIGSAW
+        }
+    }
     var editingPlayerNameIndex by remember { mutableStateOf<Int?>(null) }
     var showTimerDialog by remember { mutableStateOf(false) }
     var showInGameQuickSettings by remember { mutableStateOf(false) }
@@ -206,11 +218,9 @@ private fun DrawableAppRoot(
                         selectedMultiplayerCount = uiState.lastMultiplayerCount,
                         savedArtworkCount = savedArtworks.size,
                         installedBundleDrawingCount = bundleTemplates.size,
-                        toolbarDragResizeEnabled = soundSettings.toolbarDragResizeEnabled,
-                        onToggleToolbarDragResize = viewModel::toggleToolbarDragResize,
                         onStartSinglePlayer = viewModel::selectSinglePlayerMode,
                         onOpenMultiplayerCountSelect = viewModel::openMultiplayerCountSelect,
-                        onOpenPackages = viewModel::navigateToPackages,
+                        onOpenPackages = { viewModel.navigateToPackages() },
                         onOpenGallery = viewModel::navigateToGallery,
                         onOpenSettings = viewModel::navigateToSettings
                     )
@@ -259,15 +269,13 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_FILL_THE_COLOR -> {
                                 FillTheColorStageScreen(
                                     uiState = uiState,
-                                    templates = templates,
                                     laneSessions = viewModel.laneSessions,
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },
                                     onTimerClick = { showTimerDialog = true },
                                     onToggleReferencePreview = viewModel::toggleReferencePreview,
-                                    onSelectTemplate = viewModel::selectTemplate,
-                                    onDeleteImportedTemplate = viewModel::deleteImportedTemplate,
+                                    onOpenDrawingPicker = viewModel::openDrawingPickerFromStage,
                                     onImportDrawingClick = launchImportPicker,
                                     onSaveAllClick = viewModel::saveAllActiveArtworks,
                                     onResetAllBoardsAndPresets = viewModel::clearAllActiveLanesAndResetPresets,
@@ -294,7 +302,7 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_COLOR_BY_NUMBER -> {
                                 ColorByNumberStageScreen(
                                     uiState = uiState,
-                                    bundleTemplates = bundleTemplates,
+                                    bundleTemplates = colorFillBundleTemplates,
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },
@@ -341,7 +349,7 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_SPEED_COLOR -> {
                                 SpeedColorStageScreen(
                                     uiState = uiState,
-                                    bundleTemplates = bundleTemplates,
+                                    bundleTemplates = colorFillBundleTemplates,
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },
@@ -357,7 +365,7 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_TRACE_SHAPES -> {
                                 TraceShapesStageScreen(
                                     uiState = uiState,
-                                    bundleTemplates = bundleTemplates,
+                                    bundleTemplates = colorFillBundleTemplates,
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },
@@ -587,6 +595,14 @@ private fun DrawableAppRoot(
                             DrawableGameRegistry.GAME_JIGSAW_PUZZLE -> {
                                 JigsawPuzzleStageScreen(
                                     uiState = uiState,
+                                    jigsawBundleTemplates = jigsawBundleTemplates,
+                                    initialSelectedPictureId = uiState.selectedJigsawTemplateId,
+                                    onOpenJigsawPackages = {
+                                        viewModel.navigateToPackages(
+                                            initialGameType = BundleGameType.JIGSAW,
+                                            returnToJigsaw = true
+                                        )
+                                    },
                                     onNavigateBack = viewModel::navigateBackFromStage,
                                     onPlayerCountChange = viewModel::setPlayerCount,
                                     onEditPlayerName = { editingPlayerNameIndex = it },
@@ -624,13 +640,18 @@ private fun DrawableAppRoot(
                 DrawableScreen.PACKAGES -> {
                     PackagesScreen(
                         bundleTemplates = bundleTemplates,
-                        selectedTemplateId = uiState.selectedTemplate?.id,
+                        selectedTemplateId = if (uiState.packagesInitialGameType == BundleGameType.JIGSAW) {
+                            uiState.selectedJigsawTemplateId
+                        } else {
+                            uiState.selectedTemplate?.id
+                        },
                         catalogState = bundleCatalogState,
+                        initialGameType = uiState.packagesInitialGameType,
                         onRefreshCatalog = viewModel::refreshBundleCatalog,
                         onInstallBundle = viewModel::installBundle,
                         onRemoveBundle = viewModel::removeBundle,
                         onSelectTemplateAndPlay = viewModel::openTemplateFromPackages,
-                        onNavigateBack = viewModel::navigateToModeSelect
+                        onNavigateBack = viewModel::navigateBackFromPackages
                     )
                 }
 
